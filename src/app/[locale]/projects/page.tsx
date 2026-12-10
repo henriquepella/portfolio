@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectFilter } from "@/components/projects/project-filter";
+import { PageTransition } from "@/components/shared/page-transition";
 import { SectionHeader } from "@/components/shared/section-header";
 import { publicProjects } from "@/content/projects";
 import { getDictionary, isLocale } from "@/content/translations";
@@ -35,9 +36,9 @@ export default async function ProjectsPage({ params }: Props) {
     .map((id) => ({ id, label: dict.filters[id] }));
 
   return (
-    <div className="container-page pt-12 pb-24 md:pt-20 md:pb-36">
+    <PageTransition className="container-page pt-12 pb-[var(--section-space)] md:pt-20">
       <SectionHeader as="h1" title={dict.title} description={dict.intro} />
-      <div className="mt-12 md:mt-16">
+      <div className="mt-10 md:mt-14">
         <ProjectFilter
           options={options}
           labels={{
@@ -61,6 +62,6 @@ export default async function ProjectsPage({ params }: Props) {
           }))}
         />
       </div>
-    </div>
+    </PageTransition>
   );
 }

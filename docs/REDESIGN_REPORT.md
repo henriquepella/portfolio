@@ -235,7 +235,7 @@ Uma entrada em `src/content/projects.ts` e as imagens em `public/projects/<slug>
 
 ## 17. Branch e estado do git
 
-- Branch: `redesign/v2`, 6 commits à frente de `main`, só local.
+- Branch: `redesign/v2`, só local. A V2.1 (seção 20) é o commit mais recente.
 - `main` não foi tocada. Nada foi enviado (push), mesclado ou publicado.
 - Árvore de trabalho limpa depois do commit desta documentação.
 - `core.autocrlf=input` foi definido só neste repositório, porque o global (`true`) marcava todos os arquivos como alterados.
@@ -263,9 +263,9 @@ Não inventei nada. Onde as fontes divergiam, segui o currículo atualizado, ou 
 | 6 | **Serviços** em Contato | Citam Spring Boot, procedures e triggers em Oracle, e QA, que não estão nas tecnologias do currículo. Vieram da V1; mantenho, ajusto ou removo? |
 | 7 | **Ensino médio no Brasil e curso de inglês** | Estão na trajetória (vieram da V1), mas não no currículo novo |
 | 8 | **Responsabilidades** | Só DemandaTrack e Aldino têm. Os outros projetos ganhariam muito com 2–3 linhas sobre o que foi seu |
-| 9 | **DemandaTrack** | Sem imagens nem repositório; aparece com placeholder. Se puder, mande capturas |
+| 9 | **DemandaTrack** | Sem imagens nem repositório. Desde a V2.1 aparece com um diagrama de arquitetura montado só com as responsabilidades descritas, rotulado como diagrama. Capturas reais substituem o diagrama automaticamente |
 | 10 | **Capas ilustrativas** | Aldino e Biblioteca usam ilustrações, marcadas como tal no site |
-| 11 | **Foto** | É uma selfie de 640px. Uma foto com luz melhor e fundo neutro valorizaria a página Sobre |
+| 11 | **Foto** | É uma selfie de 640px, e desde a V2.1 está no hero (em tons de cinza, cor no hover). Uma foto com luz melhor, fundo neutro e pelo menos 1000px valorizaria muito a primeira tela |
 
 ## 19. Recomendações
 
@@ -274,3 +274,56 @@ Não inventei nada. Onde as fontes divergiam, segui o currículo atualizado, ou 
 3. Escrever as responsabilidades dos projetos sem elas. É o que um recrutador mais procura num estudo de caso.
 4. Se o spam aparecer, trocar o rate limit em memória por Vercel KV ou Upstash.
 5. Com domínio próprio, definir `NEXT_PUBLIC_SITE_URL` e enviar o sitemap ao Google Search Console.
+
+## 20. V2.1: refinamento visual
+
+A V2 foi aprovada na estrutura, mas lida como minimalista demais: pouca personalidade, vãos grandes, todas as seções com o mesmo desenho. A V2.1 mexe só na camada visual. Arquitetura, rotas, i18n, temas, formulário e conteúdo ficaram iguais, e não entrou nenhuma dependência (os ícones de tecnologia vêm do `react-icons`, que já estava no projeto).
+
+### O que mudou
+
+| Área | V2 | V2.1 |
+|---|---|---|
+| Hero | Nome a 248px ocupando a primeira tela inteira; CTAs abaixo da dobra em 1440×900 | Duas colunas 7/5. Nome a 150px (−40%), cargo em destaque, introdução, CTAs, GitHub, LinkedIn e e-mail, tudo na primeira tela em 1024×768, 1440×900 e 1920×1080. Retrato emoldurado com marcas de registro e legenda de formação; grade de linhas finas e uma luz índigo atrás |
+| Identidade | Fundo único, linhas finas | Faixas `subtle` em Projetos e Tecnologias, painel iluminado no Contato, grade com máscara, `--glow` e `--frame-shadow`. Monograma, paleta e Geist mantidos |
+| Projetos | Imagem solta, mesmo cinza para todos | Vitrine: cada projeto tem cor própria (Fluxo esmeralda, DemandaTrack azul, Aldino violeta), painel tingido com grade, captura em moldura que sangra pela borda e sobe no hover, linhas alternadas na home, tecnologias em etiquetas, links com seta |
+| DemandaTrack sem imagem | Placeholder com o nome | Diagrama de arquitetura em HTML (interface → API Express → banco SQL, API de feriados), feito só com o que o projeto já descreve e rotulado "Diagrama" |
+| Trajetória | Tabela | Linha do tempo com trilho, ícone por tipo (freelance, graduação, intercâmbio, escola, curso), período como marcador, descrição curta e link para o projeto. Título fixo na lateral |
+| Tecnologias | Lista com níveis | Bento de 4 áreas (Front-end, Back-end, Banco de dados, Engenharia de software) com ícones e os projetos onde cada área foi usada. Os níveis do currículo saíram da home e continuam na página Sobre |
+| Sobre (home) | Foto + parágrafos | Sem foto (foi para o hero): título lateral, primeiro parágrafo como declaração, fatos em 4 colunas com ícones |
+| Ritmo | 144px entre seções e 64px até o conteúdo | 112px e 56px; seções seguidas no mesmo fundo dividem o vão; cada seção com composição própria |
+| Movimento | Entrada do nome, revelação de imagens | Também: entrada do retrato (só transform), marcas de registro, revelação na rolagem de blocos e itens da trajetória, moldura que sobe no hover, botões que afundam ao clicar e setas que avançam, transição entre páginas com `ViewTransition` do React. Tudo desligado com movimento reduzido |
+
+Textos novos: só descrições curtas da trajetória e das áreas de tecnologia, tiradas do que o site e o currículo já dizem (por exemplo, "mais de 50 visualizações" do Aldino, "conclusão prevista para dezembro de 2027" da página Sobre). Nenhum projeto, métrica ou experiência nova.
+
+### Antes e depois
+
+| Tamanho | Antes | Depois |
+|---|---|---|
+| 1440×900 | `screenshots/v21-before-home-1440.jpg` | `screenshots/v21-after-home-1440.jpg` |
+| 1920×1080 | `screenshots/v21-before-home-1920.jpg` | `screenshots/v21-after-home-1920.jpg` |
+| 390×844 | `screenshots/v21-before-home-390.jpg` | `screenshots/v21-after-home-390-light.jpg` |
+
+Páginas inteiras: `v21-home-full-1440-dark.jpg`, `v21-home-full-1440-light.jpg`, `v21-home-full-390-dark.jpg`, `v21-projects-1440-dark.jpg`, `v21-case-demandatrack-1440-dark.jpg`.
+
+Altura da home: 5827 → 6455px (1440), 5855 → 6525px (1920), 6932 → 8875px (390). Os vãos diminuíram, mas a página cresceu porque ganhou conteúdo: o diagrama, as descrições da trajetória, o bento com os projetos de cada área e, no celular, o retrato. Nenhuma página vaza horizontalmente em nenhum dos três tamanhos.
+
+Também conferi no navegador: 768×1024 e 1024×768, temas claro e escuro, hover nos projetos, três navegações seguidas com transição de página e o console sem erros nem avisos.
+
+### Verificação
+
+| Verificação | Resultado |
+|---|---|
+| `npm run typecheck` | 0 erros |
+| `npm run lint` | 0 problemas |
+| `npm run build` | OK, 30 rotas estáticas |
+| `npm test` | 89 passaram, 1 pulado de propósito (o mesmo da V2) |
+| Lighthouse `/pt` celular | 93 / 100 / 100 / 100 (V2: 89), LCP 3,2 s simulado, TBT 80 ms, CLS 0 |
+| Lighthouse `/pt` desktop | 100 / 100 / 100 / 100, LCP 0,7 s |
+
+O axe apontou dois problemas na primeira rodada, ambos corrigidos: o texto `faint` do tema escuro dava 4.4:1 sobre os novos painéis `surface` (passou de `#7E7E87` para `#85858E`, 4.85:1) e a lista de fatos tinha um `div` a mais dentro do `dl`. O elemento LCP agora é o retrato, carregado com `preload`.
+
+### Para decidir
+
+- **Retrato em cinza.** Escolhi tons de cinza para casar com a paleta e reduzir o peso do fundo claro da selfie no tema escuro; a cor volta no hover. Se preferir colorido, é tirar `grayscale-[0.85]` em `hero.tsx`.
+- **Foto**: com o retrato na primeira tela, a qualidade da foto (item 11 da seção 18) pesa mais do que antes.
+- **Diagrama do DemandaTrack**: confira se a divisão em três camadas corresponde ao sistema. Ela segue as responsabilidades descritas, mas não vi o código.

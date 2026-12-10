@@ -1,4 +1,4 @@
-import type { SkillCategory } from "@/types/content";
+import type { SkillCategory, StackArea } from "@/types/content";
 
 /**
  * Mirrors the "Programação" block of the résumé
@@ -26,5 +26,34 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "tools",
     groups: [{ items: ["Git", "GitHub", "Pandas", "FastAPI"] }],
+  },
+];
+
+/**
+ * The home page overview: the same technologies grouped by area, plus the
+ * ones each project actually used (React, NestJS, Prisma… come from Fluxo).
+ * No levels here: those stay on the About page, next to the résumé.
+ * `projects` lists only projects whose stack includes an item of the area.
+ */
+export const stackAreas: StackArea[] = [
+  {
+    id: "frontend",
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+    projects: ["fluxo", "demandatrack"],
+  },
+  {
+    id: "backend",
+    items: ["Node.js", "Express", "NestJS", "APIs REST", "Python", "Pandas", "FastAPI", "Java"],
+    projects: ["fluxo", "demandatrack", "aldino", "fut360", "biblioteca-java"],
+  },
+  {
+    id: "data",
+    items: ["SQL", "PostgreSQL", "MySQL", "Prisma", "Firebase"],
+    projects: ["fluxo", "demandatrack", "fut360", "biblioteca-java", "registro-riscos"],
+  },
+  {
+    id: "engineering",
+    items: ["Git", "GitHub", "Clean Architecture", "DDD", "MVC + DAO", "JUnit 5", "Turborepo"],
+    projects: ["fluxo", "demandatrack", "biblioteca-java"],
   },
 ];

@@ -4,7 +4,8 @@ import { ContactCta } from "@/components/sections/contact-cta";
 import { Experience } from "@/components/sections/experience";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
-import { TechStack } from "@/components/sections/tech-stack";
+import { TechBento } from "@/components/sections/tech-bento";
+import { PageTransition } from "@/components/shared/page-transition";
 import { getDictionary, isLocale } from "@/content/translations";
 import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
@@ -26,15 +27,13 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
 
   return (
-    <>
+    <PageTransition>
       <Hero locale={locale} />
       <FeaturedProjects locale={locale} />
       <AboutPreview locale={locale} />
       <Experience locale={locale} />
-      <div className="container-page pb-24 md:pb-36">
-        <TechStack locale={locale} />
-      </div>
+      <TechBento locale={locale} />
       <ContactCta locale={locale} />
-    </>
+    </PageTransition>
   );
 }

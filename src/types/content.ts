@@ -26,6 +26,18 @@ export interface ProjectImage {
 }
 
 /**
+ * A schematic of how a system fits together, drawn by the site in place of
+ * a screenshot when none exists. Built only from what the project entry
+ * already says: never add a layer the owner has not described.
+ */
+export interface ArchitectureDiagram {
+  /** Left to right: what the user sees, the server, the data. */
+  layers: { title: Localized; stack: string; items: Localized<string[]> }[];
+  /** A third-party service the server calls. */
+  external?: { title: Localized; note: Localized };
+}
+
+/**
  * One entry in src/content/projects.ts. Every optional field maps to a
  * case-study section that is simply omitted when the field is absent:
  * never fill one with guesses.
@@ -48,8 +60,15 @@ export interface Project {
   status: ProjectStatus;
   /** `draft` hides the project from every public page, sitemap included. */
   visibility: "public" | "draft";
+  /**
+   * Identity color (hex) for the project's panels and markers. Decorative
+   * only, never used for text.
+   */
+  accent?: string;
   /** Omit until real images exist: the UI shows a labelled placeholder. */
   cover?: ProjectImage;
+  /** Drawn instead of the placeholder when there is no cover. */
+  diagram?: ArchitectureDiagram;
   gallery: ProjectImage[];
   /** Omit for private repositories, a 404 link costs more than no link. */
   repositoryUrl?: string;
@@ -82,6 +101,10 @@ export interface TimelineItem {
   title: Localized;
   place: Localized;
   ongoing?: boolean;
+  /** One or two plain sentences, taken from what the site already says. */
+  description?: Localized;
+  /** Case study that came out of this entry. */
+  projectSlug?: string;
   /** Optional attached document (e.g. a diploma) opened in a lightbox. */
   image?: { src: string; alt: Localized; width: number; height: number };
 }
@@ -93,6 +116,14 @@ export interface SkillCategory {
   id: "backend" | "frontend" | "tools";
   /** A group without `level` is listed without one (the résumé gives none). */
   groups: { level?: SkillLevel; items: string[] }[];
+}
+
+/** One tile of the home page's technology overview. */
+export interface StackArea {
+  id: "frontend" | "backend" | "data" | "engineering";
+  items: string[];
+  /** Slugs of the projects where these technologies were used. */
+  projects: string[];
 }
 
 export interface Service {

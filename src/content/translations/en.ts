@@ -57,8 +57,8 @@ export const en: Dictionary = {
     },
     stack: {
       title: "Technologies.",
-      description:
-        "Each level is my own assessment, the same one on my resume.",
+      description: "Grouped by area, with the projects where each one was used.",
+      usedIn: "Used in",
     },
     contact: {
       title: "Let's build something together?",
@@ -68,6 +68,24 @@ export const en: Dictionary = {
     },
   },
   stack: {
+    areas: {
+      frontend: {
+        title: "Front end",
+        text: "Screens in HTML, CSS and JavaScript. In Fluxo, React and Next.js with TypeScript and Tailwind.",
+      },
+      backend: {
+        title: "Back end",
+        text: "APIs in Node.js, Express and NestJS, systems in Java and data analysis in Python.",
+      },
+      data: {
+        title: "Databases",
+        text: "Relational modeling in MySQL and PostgreSQL, Prisma as the ORM and real-time Firebase.",
+      },
+      engineering: {
+        title: "Software engineering",
+        text: "Clean Architecture and DDD, MVC with DAO, JUnit tests and teamwork through pull requests.",
+      },
+    },
     levels: {
       intermediate: "Intermediate",
       basic: "Basic",
@@ -81,6 +99,7 @@ export const en: Dictionary = {
   timeline: {
     ongoing: "Ongoing",
     viewDiploma: "View diploma",
+    viewProject: "View the project",
     kinds: {
       freelance: "Freelance",
       degree: "Degree",
@@ -118,6 +137,9 @@ export const en: Dictionary = {
     demo: "Live demo",
     illustration: "Illustration",
     noImages: "No images published yet",
+    diagram: "Diagram",
+    diagramNote:
+      "Diagram drawn from the responsibilities described: not a capture of the running system.",
     illustrationNote:
       "Illustrative image: not a capture of the running software.",
     back: "All projects",
@@ -178,6 +200,7 @@ export const en: Dictionary = {
       },
     ],
     stackTitle: "Technologies.",
+    stackDescription: "Each level is my own assessment, the same one on my resume.",
     github: {
       title: "On GitHub.",
       description:

@@ -61,7 +61,8 @@ export const pt = {
     stack: {
       title: "Tecnologias.",
       description:
-        "O nível de cada uma é a minha própria avaliação, a mesma do currículo.",
+        "Agrupadas por área, com os projetos em que cada uma foi usada.",
+      usedIn: "Usado em",
     },
     contact: {
       title: "Vamos construir algo juntos?",
@@ -71,6 +72,24 @@ export const pt = {
     },
   },
   stack: {
+    areas: {
+      frontend: {
+        title: "Front-end",
+        text: "Telas em HTML, CSS e JavaScript. No Fluxo, React e Next.js com TypeScript e Tailwind.",
+      },
+      backend: {
+        title: "Back-end",
+        text: "APIs em Node.js, Express e NestJS, sistemas em Java e análise de dados em Python.",
+      },
+      data: {
+        title: "Banco de dados",
+        text: "Modelagem relacional em MySQL e PostgreSQL, Prisma como ORM e Firebase em tempo real.",
+      },
+      engineering: {
+        title: "Engenharia de software",
+        text: "Clean Architecture e DDD, MVC com DAO, testes com JUnit e trabalho em equipe com pull requests.",
+      },
+    },
     levels: {
       intermediate: "Intermediário",
       basic: "Básico",
@@ -84,6 +103,7 @@ export const pt = {
   timeline: {
     ongoing: "Em andamento",
     viewDiploma: "Ver diploma",
+    viewProject: "Ver o projeto",
     kinds: {
       freelance: "Freelance",
       degree: "Graduação",
@@ -121,6 +141,9 @@ export const pt = {
     demo: "Demonstração",
     illustration: "Ilustração",
     noImages: "Sem imagens publicadas",
+    diagram: "Diagrama",
+    diagramNote:
+      "Diagrama montado a partir das responsabilidades descritas: não é uma captura do sistema.",
     illustrationNote:
       "Imagem ilustrativa: não é uma captura do sistema em funcionamento.",
     back: "Todos os projetos",
@@ -181,6 +204,8 @@ export const pt = {
       },
     ],
     stackTitle: "Tecnologias.",
+    stackDescription:
+      "O nível de cada uma é a minha própria avaliação, a mesma do currículo.",
     github: {
       title: "No GitHub.",
       description:

@@ -73,7 +73,7 @@ export function ProjectFilter({
       </p>
 
       {visible.length > 0 ? (
-        <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-20 md:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 md:gap-y-20">
           {visible.map((entry) => (
             <li key={entry.key}>{entry.node}</li>
           ))}

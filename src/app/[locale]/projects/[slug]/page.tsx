@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ExternalLink } from "@/components/shared/external-link";
 import { Lightbox } from "@/components/shared/lightbox";
+import { PageTransition } from "@/components/shared/page-transition";
 import { getNextProject, getProject, publicProjects } from "@/content/projects";
 import { fill, getDictionary, isLocale, locales } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
@@ -93,13 +94,25 @@ export default async function CaseStudyPage({ params }: Props) {
   ].filter((fact) => fact !== null);
 
   return (
-    <article className="pt-10 pb-24 md:pt-14 md:pb-36">
+    <PageTransition>
+    <article
+      style={{ "--project": project.accent } as React.CSSProperties}
+      className="relative isolate pt-10 pb-[var(--section-space)] md:pt-14"
+    >
+      {/* Ambient light in the project's color behind the header. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] overflow-hidden">
+        <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_70%_at_20%_0%,black,transparent)]" />
+        <div className="absolute -top-64 -left-48 size-[48rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--project)_22%,transparent),transparent)]" />
+      </div>
       <div className="container-page">
         <Link
           href={localePath(locale, "/projects")}
-          className="inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-foreground"
+          className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-foreground"
         >
-          <ArrowLeft aria-hidden="true" className="size-4" />
+          <ArrowLeft
+            aria-hidden="true"
+            className="size-4 transition-transform duration-300 group-hover:-translate-x-1"
+          />
           {t.back}
         </Link>
 
@@ -114,10 +127,15 @@ export default async function CaseStudyPage({ params }: Props) {
         </header>
 
         <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-4 md:mt-14">
-          {facts.map((fact) => (
+          {facts.map((fact, index) => (
             <div key={fact.term} className="border-b border-border py-4 pr-4">
               <dt className="text-label text-faint">{fact.term}</dt>
-              <dd className="mt-1 text-caption">{fact.value}</dd>
+              <dd className="mt-1 inline-flex items-center gap-2 text-caption">
+                {index === 0 ? (
+                  <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
+                ) : null}
+                {fact.value}
+              </dd>
             </div>
           ))}
           {project.repositoryUrl || project.demoUrl ? (
@@ -141,20 +159,20 @@ export default async function CaseStudyPage({ params }: Props) {
 
         <div className="mt-10 md:mt-14">
           <ProjectMedia
-            image={project.cover}
-            title={title}
+            project={project}
             locale={locale}
             preload
-            sizes="(min-width: 1360px) 1264px, 100vw"
-            labels={{ illustration: t.illustration, noImages: t.noImages }}
-            className="aspect-[16/9]"
+            sizes="(min-width: 1360px) 1090px, 90vw"
+            className={project.cover ? "aspect-[4/3] sm:aspect-[16/9]" : "sm:aspect-[21/9]"}
           />
           {project.cover?.illustration ? (
             <p className="mt-3 text-label text-faint">{t.illustrationNote}</p>
+          ) : !project.cover && project.diagram ? (
+            <p className="mt-3 text-label text-faint">{t.diagramNote}</p>
           ) : null}
         </div>
 
-        <div className="mt-16 md:mt-24">
+        <div className="mt-14 md:mt-20">
           <Block title={t.sections.overview}>
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
@@ -230,14 +248,23 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
 
       {next.slug !== project.slug ? (
-        <nav aria-label={t.next} className="container-page mt-24 md:mt-36">
+        <nav aria-label={t.next} className="container-page mt-20 md:mt-28">
           <Link
             href={localePath(locale, `/projects/${next.slug}`)}
+            style={{ "--project": next.accent } as React.CSSProperties}
             className="group block border-t border-border pt-8"
           >
-            <span className="text-label text-faint">{t.next}</span>
+            <span className="inline-flex items-center gap-2 text-label text-faint">
+              <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
+              {t.next}
+            </span>
             <span className="mt-3 block text-h1 transition-colors duration-300 group-hover:text-accent">
               {next.title[locale]}
+              {/* Inline, so it wraps with the title on a narrow screen. */}
+              <ArrowRight
+                aria-hidden="true"
+                className="ml-[0.2em] inline size-[0.55em] align-[-0.02em] transition-transform duration-300 group-hover:translate-x-2"
+              />
             </span>
             <span className="mt-3 block max-w-[52ch] text-muted">
               {next.summary[locale]}
@@ -246,5 +273,6 @@ export default async function CaseStudyPage({ params }: Props) {
         </nav>
       ) : null}
     </article>
+    </PageTransition>
   );
 }

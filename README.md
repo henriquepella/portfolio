@@ -15,7 +15,7 @@ V2: editorial e minimalista, em português e inglês, com estudos de caso para c
 - lucide-react (ícones de interface) e react-icons (marcas: GitHub, LinkedIn)
 - [Playwright](https://playwright.dev) para testes de ponta a ponta
 
-Animações são CSS puro e respeitam `prefers-reduced-motion`. Não há biblioteca de animação nem smooth scroll.
+Animações são CSS e View Transitions nativas (troca de tema e navegação entre páginas) e respeitam `prefers-reduced-motion`. Não há biblioteca de animação nem smooth scroll.
 
 ## Rodando localmente
 

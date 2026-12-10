@@ -14,6 +14,11 @@ export const timeline: TimelineItem[] = [
       pt: "Análise geoespacial, remoto",
       en: "Geospatial analysis, remote",
     },
+    description: {
+      pt: "Sistema em Python que processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
+      en: "Python system that processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
+    },
+    projectSlug: "aldino",
   },
   {
     id: "puc-campinas",
@@ -25,6 +30,10 @@ export const timeline: TimelineItem[] = [
     },
     place: { pt: "PUC-Campinas", en: "PUC-Campinas" },
     ongoing: true,
+    description: {
+      pt: "Conclusão prevista para dezembro de 2027. Projetos integradores em equipe, entre eles DemandaTrack, Fut360 e Registro de Riscos.",
+      en: "Expected to finish in December 2027. Team integrative projects, including DemandaTrack, Fut360 and Risk Reporter.",
+    },
   },
   {
     id: "intercambio-eua",
@@ -37,6 +46,10 @@ export const timeline: TimelineItem[] = [
     place: {
       pt: "Lassen High School, Califórnia, EUA",
       en: "Lassen High School, California, USA",
+    },
+    description: {
+      pt: "Um ano de ensino médio na Califórnia, concluído com o diploma da Lassen High School.",
+      en: "A year of high school in California, completed with a Lassen High School diploma.",
     },
     image: {
       src: "/timeline/lassen-diploma.jpg",

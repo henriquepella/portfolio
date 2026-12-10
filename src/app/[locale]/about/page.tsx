@@ -5,6 +5,7 @@ import { GithubEvidence } from "@/components/sections/github-evidence";
 import { ProfileFacts } from "@/components/sections/profile-facts";
 import { TechStack } from "@/components/sections/tech-stack";
 import { TimelineList } from "@/components/sections/timeline-list";
+import { PageTransition } from "@/components/shared/page-transition";
 import { SectionHeader } from "@/components/shared/section-header";
 import { timeline } from "@/content/timeline";
 import { getDictionary, isLocale } from "@/content/translations";
@@ -33,12 +34,12 @@ export default async function AboutPage({ params }: Props) {
   const dict = getDictionary(locale).about;
 
   return (
-    <div className="container-page pt-12 pb-24 md:pt-20 md:pb-36">
+    <PageTransition className="container-page pt-12 pb-[var(--section-space)] md:pt-20">
       <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-12">
         <h1 className="text-h1 md:col-span-12">{dict.title}</h1>
 
         <div className="md:col-span-4 lg:col-span-3">
-          <div className="relative aspect-square w-full max-w-80 overflow-hidden rounded-md border border-border bg-subtle">
+          <div className="relative aspect-square w-full max-w-80 overflow-hidden rounded-md border border-border bg-subtle shadow-[var(--frame-shadow)]">
             <Image
               src="/avatar.jpg"
               alt={dict.portraitAlt}
@@ -60,17 +61,17 @@ export default async function AboutPage({ params }: Props) {
       <section
         id="trajetoria"
         aria-labelledby="journey-title"
-        className="mt-24 md:mt-36"
+        className="mt-20 md:mt-28"
       >
         <SectionHeader id="journey-title" title={dict.journey} />
-        <div className="mt-12 md:mt-16">
+        <div className="mt-10 md:mt-14 lg:ml-[calc(100%/12*4)]">
           <TimelineList items={timeline} locale={locale} />
         </div>
       </section>
 
-      <section aria-labelledby="languages-title" className="mt-24 md:mt-36">
+      <section aria-labelledby="languages-title" className="mt-20 md:mt-28">
         <SectionHeader id="languages-title" title={dict.languagesTitle} />
-        <dl className="mt-12 border-t border-border md:mt-16">
+        <dl className="mt-10 border-t border-border md:mt-14">
           {dict.languages.map((language) => (
             <div
               key={language.name}
@@ -88,13 +89,18 @@ export default async function AboutPage({ params }: Props) {
         </dl>
       </section>
 
-      <div className="mt-24 md:mt-36">
-        <TechStack locale={locale} id="stack" title={dict.stackTitle} />
+      <div className="mt-20 md:mt-28">
+        <TechStack
+          locale={locale}
+          id="stack"
+          title={dict.stackTitle}
+          description={dict.stackDescription}
+        />
       </div>
 
-      <div className="mt-24 md:mt-36">
+      <div className="mt-20 md:mt-28">
         <GithubEvidence locale={locale} />
       </div>
-    </div>
+    </PageTransition>
   );
 }

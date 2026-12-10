@@ -2,9 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Link that leaves the site. The ↗ glyph is the only arrow used in the
- * interface, so it always means "opens elsewhere"; screen readers get the
- * same information as text.
+ * Link that leaves the site. The ↗ glyph always means "opens elsewhere"
+ * (in-site arrows point right or down); screen readers get the same
+ * information as text.
  */
 export function ExternalLink({
   href,

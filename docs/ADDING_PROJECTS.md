@@ -6,12 +6,12 @@ Um projeto novo é uma entrada em `src/content/projects.ts` e uma pasta de image
 
 Crie `public/projects/<slug>/` e coloque as imagens:
 
-- **Capa**: proporção próxima de 16:10, pelo menos 1600px de largura. PNG para telas de interface, JPG para fotos. O recorte da capa é ancorado no topo.
+- **Capa**: proporção próxima de 16:10, pelo menos 1600px de largura. PNG para telas de interface, JPG para fotos. A capa aparece numa moldura dentro de um painel na cor do projeto, recortada a partir do topo e cortada na borda inferior: deixe a parte importante da tela no alto.
 - **Galeria**: outras telas do sistema. Não repita a capa.
 - Antes de publicar, confira se a captura não mostra dados pessoais de outras pessoas (nomes, e-mails, RA, telefones).
 - Se a imagem não for uma captura real do sistema (diagrama, arte, mock), marque `illustration: true`. O site mostra o rótulo "Ilustração" e uma nota no estudo de caso.
 
-Sem imagens? Deixe `cover` de fora e `gallery: []`. O card mostra um placeholder com o nome do projeto.
+Sem imagens? Deixe `cover` de fora e `gallery: []`. O card mostra um placeholder com o nome do projeto, ou um diagrama de arquitetura se você preencher `diagram` (veja abaixo).
 
 ## 2. Dados
 
@@ -36,6 +36,7 @@ Copie este modelo para o fim do array `projects`:
   featured: false,                     // true para aparecer na home (só os 3 primeiros por `order`)
   order: 8,                            // posição na listagem, crescente
   technologies: ["TypeScript", "Node.js"],
+  accent: "#0EA5E9",                 // opcional: cor de identidade (hex) do painel e dos marcadores
   cover: {
     src: "/projects/meu-projeto/cover.png",
     alt: { pt: "O que a imagem mostra", en: "What the image shows" },
@@ -71,9 +72,31 @@ Inclua só o que for verdade e tiver conteúdo. Seção sem dado não aparece.
 
 Texto é `{ pt: "…", en: "…" }`; lista é `{ pt: ["…"], en: ["…"] }`.
 
+### Diagrama no lugar da capa
+
+Sem capturas, `diagram` desenha a arquitetura no painel do card e do estudo de caso, com o rótulo "Diagrama" e uma nota de que não é captura do sistema. Use só camadas e itens que já estão descritos em `role`, `solution` ou `technologies`; o DemandaTrack é o exemplo:
+
+```ts
+diagram: {
+  layers: [                            // da esquerda para a direita; o diagrama foi pensado para 3
+    { title: { pt: "Interface web", en: "Web interface" }, stack: "HTML, CSS, JavaScript",
+      items: { pt: ["Login e cadastro"], en: ["Login and sign-up"] } },
+    // …servidor, banco
+  ],
+  external: {                          // opcional: serviço externo, desenhado sob a 2ª camada
+    title: { pt: "API de feriados", en: "Holidays API" },
+    note: { pt: "Validação de prazo", en: "Deadline validation" },
+  },
+},
+```
+
+Quando a capa real existir, ela tem prioridade e o diagrama deixa de aparecer.
+
 ## 3. Destaque na home
 
-A home mostra os três projetos públicos com `featured: true` de menor `order`. Para trocar o destaque, ajuste `featured` e `order`; o primeiro vira o card grande.
+A home mostra os três projetos públicos com `featured: true` de menor `order`, em linhas que alternam o lado da imagem. Para trocar o destaque, ajuste `featured` e `order`.
+
+Para o projeto aparecer no bloco "Tecnologias" da home, acrescente o slug em `projects` das áreas certas de `stackAreas` (`src/content/skills.ts`).
 
 ## 4. Conferir e publicar
 

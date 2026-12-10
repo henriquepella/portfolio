@@ -1,107 +1,175 @@
+import Image from "next/image";
+import { ArrowDown, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
 import { getDictionary } from "@/content/translations";
 import type { Locale } from "@/types/content";
 
+/** Corner registration marks around the portrait, like a print proof. */
+const marks = [
+  "-top-3 -left-3 border-t border-l",
+  "-top-3 -right-3 border-t border-r",
+  "-bottom-3 -left-3 border-b border-l",
+  "-right-3 -bottom-3 border-r border-b border-accent",
+];
+
 /**
- * The masthead. The name is the one loud element on the site: two lines
- * rising out of their masks, a rule drawing across, then the details. All
- * CSS, all under a second, nothing blocks reading or clicking; with reduced
- * motion it is simply static.
+ * First screen: who, what, and the two actions, next to a framed portrait.
+ * The name still rises out of its masks, the portrait settles in with a
+ * transform only (it stays an LCP candidate), and with reduced motion all
+ * of it is static. Everything fits the first screen on common desktops.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
+  const linkClass = "text-muted transition-colors hover:text-foreground";
+  // "Course, School, 2024–2027": the years go on their own, top right.
+  const education = dict.about.facts.educationValue;
+  const cut = education.lastIndexOf(", ");
 
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="container-page pt-12 pb-20 md:pt-20 md:pb-28"
+      className="relative isolate overflow-hidden border-b border-border"
     >
-      {/* Pull the cap H back onto the grid line: its side bearing reads as an indent at this size. */}
-      <h1 id="hero-title" className="-ml-[0.07em] text-display">
-        <span className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]">
-          <span className="block">Henrique</span>
-        </span>
-        <span
-          className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]"
-          style={{ "--line": 1 } as React.CSSProperties}
-        >
-          <span className="block">
-            Pella<span className="mask-dot inline-block text-accent">.</span>
-          </span>
-        </span>
-      </h1>
+      {/* Backdrop: a hairline grid fading out around the portrait and one
+          source of indigo light behind it. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_75%_at_72%_45%,black,transparent)]" />
+        <div className="absolute top-1/2 right-[-12rem] size-[56rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] md:right-[-16rem]" />
+      </div>
 
-      <div className="mt-10 md:mt-16">
-        <div aria-hidden="true" className="draw-rule h-px bg-border-strong" />
-
-        <div className="grid grid-cols-1 gap-10 pt-6 md:grid-cols-12 md:gap-6 md:pt-8">
-          <div
-            className="enter md:col-span-5"
-            style={{ "--delay": "380ms" } as React.CSSProperties}
+      <div className="container-page grid grid-cols-1 items-center gap-x-6 gap-y-14 pt-10 pb-16 md:grid-cols-12 md:pt-14 md:pb-20 lg:min-h-[min(calc(100svh-4rem),56rem)] lg:py-12">
+        <div className="md:col-span-7">
+          <p
+            className="enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-label backdrop-blur-sm"
+            style={{ "--delay": "300ms" } as React.CSSProperties}
           >
-            <p className="text-lead font-medium">{siteConfig.role[locale]}</p>
-            <p className="mt-1 text-caption text-muted">
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 rounded-full bg-success ring-4 ring-success/15"
+            />
+            {dict.hero.status}
+          </p>
+
+          {/* Pull the cap H back onto the grid line: its side bearing reads as an indent at this size. */}
+          <h1 id="hero-title" className="mt-7 -ml-[0.06em] text-display md:mt-9">
+            <span className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]">
+              <span className="block">Henrique</span>
+            </span>
+            <span
+              className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]"
+              style={{ "--line": 1 } as React.CSSProperties}
+            >
+              <span className="block">
+                Pella<span className="mask-dot inline-block text-accent">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <div
+            className="enter mt-8 md:mt-10"
+            style={{ "--delay": "420ms" } as React.CSSProperties}
+          >
+            <p className="text-h3">{siteConfig.role[locale]}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-caption text-muted">
+              <MapPin aria-hidden="true" className="size-3.5" />
               {siteConfig.location[locale]}
             </p>
-            <p className="mt-6 inline-flex items-center gap-2.5 text-caption">
-              <span
-                aria-hidden="true"
-                className="size-2 shrink-0 rounded-full bg-success"
-              />
-              {dict.hero.status}
-            </p>
+            <p className="mt-5 max-w-[54ch] text-muted">{dict.hero.intro}</p>
           </div>
 
           <div
-            className="enter md:col-span-7 lg:col-span-6 lg:col-start-7"
-            style={{ "--delay": "480ms" } as React.CSSProperties}
+            className="enter mt-8 flex flex-wrap items-center gap-3"
+            style={{ "--delay": "520ms" } as React.CSSProperties}
           >
-            <p className="max-w-[54ch] text-lead text-muted">{dict.hero.intro}</p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild>
-                <a href="#projetos">{dict.hero.primaryCta}</a>
-              </Button>
-              <Button asChild variant="secondary">
-                <a href={siteConfig.cv[locale]} download>
-                  {dict.hero.resumeCta}
-                  <span className="text-faint">{dict.common.pdf}</span>
-                </a>
-              </Button>
-            </div>
-
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-caption">
-              <li>
-                <ExternalLink
-                  href={siteConfig.links.github}
-                  newTabLabel={dict.common.newTab}
-                  className="text-muted transition-colors hover:text-foreground"
-                >
-                  GitHub
-                </ExternalLink>
-              </li>
-              <li>
-                <ExternalLink
-                  href={siteConfig.links.linkedin}
-                  newTabLabel={dict.common.newTab}
-                  className="text-muted transition-colors hover:text-foreground"
-                >
-                  LinkedIn
-                </ExternalLink>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-muted transition-colors hover:text-foreground"
-                >
-                  {siteConfig.email}
-                </a>
-              </li>
-            </ul>
+            <Button asChild>
+              <a href="#projetos">
+                {dict.hero.primaryCta}
+                <ArrowDown
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover/button:translate-y-0.5"
+                />
+              </a>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href={siteConfig.cv[locale]} download>
+                <Download aria-hidden="true" />
+                {dict.hero.resumeCta}
+                <span className="text-faint">{dict.common.pdf}</span>
+              </a>
+            </Button>
           </div>
+
+          <ul
+            className="enter mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption"
+            style={{ "--delay": "600ms" } as React.CSSProperties}
+          >
+            <li>
+              <ExternalLink
+                href={siteConfig.links.github}
+                newTabLabel={dict.common.newTab}
+                className={linkClass}
+              >
+                GitHub
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink
+                href={siteConfig.links.linkedin}
+                newTabLabel={dict.common.newTab}
+                className={linkClass}
+              >
+                LinkedIn
+              </ExternalLink>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className={`inline-flex items-center gap-1.5 ${linkClass}`}
+              >
+                <Mail aria-hidden="true" className="size-3.5" />
+                {siteConfig.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[18rem] md:col-span-5 md:mr-0 md:max-w-[26rem]">
+          {marks.map((position) => (
+            <span
+              key={position}
+              aria-hidden="true"
+              className={`mark-in absolute size-5 border-border-strong ${position}`}
+            />
+          ))}
+
+          <figure className="photo-in group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-subtle shadow-[var(--frame-shadow)]">
+            {/* Source is a 640px square: the frame stays at most 416px wide. */}
+            <Image
+              src="/avatar.jpg"
+              alt={dict.about.portraitAlt}
+              fill
+              preload
+              sizes="(min-width: 768px) 416px, 288px"
+              className="object-cover grayscale-[0.85] transition-[filter] duration-700 group-hover:grayscale-0"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent"
+            />
+            <figcaption className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-md border border-white/15 bg-black/45 p-3 text-white backdrop-blur-md">
+              <GraduationCap aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-white/75" />
+              <span className="min-w-0 flex-1 text-caption leading-snug">
+                <span className="flex justify-between gap-3 text-label text-white/75">
+                  {dict.about.facts.education}
+                  <span className="tabular-nums">{education.slice(cut + 2)}</span>
+                </span>
+                {education.slice(0, cut)}
+              </span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

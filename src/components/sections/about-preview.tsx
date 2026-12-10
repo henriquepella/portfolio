@@ -1,49 +1,44 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ProfileFacts } from "@/components/sections/profile-facts";
-import { SectionHeader } from "@/components/shared/section-header";
 import { getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/types/content";
 
+/**
+ * Short introduction in an editorial layout: the title in a narrow left
+ * column, the first paragraph set large as a statement, then the facts.
+ * The portrait lives in the hero now.
+ */
 export function AboutPreview({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
 
   return (
-    <section
-      id="sobre"
-      aria-labelledby="about-title"
-      className="container-page pb-24 md:pb-36"
-    >
-      <SectionHeader id="about-title" title={dict.home.about.title} />
-
-      <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-12 md:gap-6">
-        <div className="md:col-span-4 lg:col-span-3">
-          {/* Source is 640px square: shown at most 320px wide to stay sharp. */}
-          <div className="relative aspect-square w-full max-w-80 overflow-hidden rounded-md border border-border bg-subtle">
-            <Image
-              src="/avatar.jpg"
-              alt={dict.about.portraitAlt}
-              fill
-              sizes="320px"
-              className="object-cover"
-            />
+    <section id="sobre" aria-labelledby="about-title" className="section-space">
+      <div className="container-page">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-12">
+          <h2 id="about-title" className="text-h2 md:col-span-4 lg:col-span-3">
+            {dict.home.about.title}
+          </h2>
+          <div className="md:col-span-8 lg:col-start-5">
+            <p className="text-h3 font-medium tracking-[-0.02em] text-pretty">
+              {dict.about.paragraphs[0]}
+            </p>
+            <p className="mt-6 max-w-[64ch] text-muted">{dict.about.paragraphs[1]}</p>
+            <Link
+              href={localePath(locale, "/about")}
+              className="group mt-6 inline-flex items-center gap-1.5 text-caption font-medium link"
+            >
+              {dict.home.about.more}
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
           </div>
         </div>
 
-        <div className="md:col-span-8 lg:col-span-7 lg:col-start-6">
-          <p className="max-w-[60ch] text-lead">{dict.about.paragraphs[0]}</p>
-          <p className="mt-5 max-w-[60ch] text-muted">{dict.about.paragraphs[1]}</p>
-
-          <ProfileFacts locale={locale} className="mt-10" />
-
-          <Link
-            href={localePath(locale, "/about")}
-            className="mt-10 inline-block text-caption font-medium link"
-          >
-            {dict.home.about.more}
-          </Link>
-        </div>
+        <ProfileFacts locale={locale} wide className="mt-12 md:mt-16" />
       </div>
     </section>
   );

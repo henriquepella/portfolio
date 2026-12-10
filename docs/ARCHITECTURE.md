@@ -95,8 +95,10 @@ A CSP da V1 liberava formsubmit.co, api.github.com, jogruber.de e github-readme-
 Tudo em CSS (`globals.css`), dentro de `@media (prefers-reduced-motion: no-preference)`:
 
 - Entrada do nome na home: máscara de linha (850 ms) e o ponto final (450 ms, depois de 760 ms).
-- Imagens de projeto: revelação leve guiada pela rolagem (`animation-timeline: view()`), só onde o navegador suporta.
-- Microinterações de 150 a 250 ms (hover, foco, botões).
+- Retrato do hero: entrada só com transform (sem opacidade), para continuar candidato a LCP.
+- Imagens de projeto, blocos de tecnologia e itens da trajetória: revelação guiada pela rolagem (`animation-timeline: view()`), só onde o navegador suporta. Em texto a revelação usa só transform, nunca opacidade.
+- Microinterações de 150 a 300 ms (hover, foco, botões).
 - Troca de tema com View Transitions, quando disponível.
+- Transição entre páginas: cada `page.tsx` envolve o conteúdo em `PageTransition` (`<ViewTransition>` do React, exportado pela build do React que vem com o Next; os tipos vêm de `src/types/react-canary.d.ts`). Fica na página, não no layout, porque layouts não entram nem saem. Navegação pelo histórico do navegador não anima, por decisão do React.
 
 Sem JavaScript, ou com movimento reduzido, todo o conteúdo aparece no lugar final. Não há sequestro de rolagem.

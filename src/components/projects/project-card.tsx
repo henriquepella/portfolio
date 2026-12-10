@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ExternalLink } from "@/components/shared/external-link";
 import { getDictionary } from "@/content/translations";
@@ -7,20 +8,23 @@ import { cn } from "@/lib/utils";
 import type { Locale, Project } from "@/types/content";
 
 /**
- * A project as an editorial entry, not a boxed card: image, a quiet meta
- * line, title, one-line summary, stack and links. `lead` lays it out side
- * by side for the first featured project.
+ * A project as a product showcase: the framed media in the project's own
+ * color, then category, title, one-line summary, stack and links. `row`
+ * sets media and text side by side (home page); `reverse` mirrors it so
+ * consecutive rows alternate.
  */
 export function ProjectCard({
   project,
   locale,
   layout = "stacked",
+  reverse = false,
   headingLevel = "h3",
   preload = false,
 }: {
   project: Project;
   locale: Locale;
-  layout?: "stacked" | "lead";
+  layout?: "stacked" | "row";
+  reverse?: boolean;
   headingLevel?: "h2" | "h3";
   preload?: boolean;
 }) {
@@ -29,13 +33,14 @@ export function ProjectCard({
   const href = localePath(locale, `/projects/${project.slug}`);
   const Heading = headingLevel;
   const title = project.title[locale];
-  const lead = layout === "lead";
+  const row = layout === "row";
 
   return (
     <article
+      style={{ "--project": project.accent } as React.CSSProperties}
       className={cn(
         "group grid grid-cols-1 gap-6",
-        lead && "md:grid-cols-12 md:items-end md:gap-6",
+        row && "md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-14",
       )}
     >
       {/* Duplicate of the title link, so it stays out of the tab order. */}
@@ -43,32 +48,30 @@ export function ProjectCard({
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className={cn("block", lead && "md:col-span-8")}
+        className={cn("block", row && "md:col-span-7", row && reverse && "md:order-last")}
       >
         <ProjectMedia
-          image={project.cover}
-          title={title}
+          project={project}
           locale={locale}
           preload={preload}
           sizes={
-            lead
-              ? "(min-width: 1360px) 870px, (min-width: 768px) 66vw, 100vw"
-              : "(min-width: 1360px) 650px, (min-width: 768px) 50vw, 100vw"
+            row
+              ? "(min-width: 1360px) 700px, (min-width: 768px) 55vw, 100vw"
+              : "(min-width: 1360px) 560px, (min-width: 768px) 45vw, 90vw"
           }
-          labels={{
-            illustration: dict.illustration,
-            noImages: dict.noImages,
-          }}
         />
       </Link>
 
-      <div className={cn("flex flex-col", lead && "md:col-span-4")}>
+      <div className={cn("flex flex-col", row && "md:col-span-5")}>
         <div className="flex items-center justify-between gap-4 text-label text-faint">
-          <span>{dict.categories[project.category]}</span>
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
+            {dict.categories[project.category]}
+          </span>
           {project.year ? <span className="tabular-nums">{project.year}</span> : null}
         </div>
 
-        <Heading className={cn("mt-3", lead ? "text-h2" : "text-h3")}>
+        <Heading className={cn("mt-3", row ? "text-h2" : "text-h3")}>
           <Link
             href={href}
             className="rounded-sm transition-colors duration-200 hover:text-accent"
@@ -85,21 +88,29 @@ export function ProjectCard({
           </p>
         ) : null}
 
-        <p className="mt-3 max-w-[52ch] text-muted">{project.summary[locale]}</p>
+        <p className={cn("mt-3 max-w-[50ch] text-muted", row && "md:text-lead")}>
+          {project.summary[locale]}
+        </p>
 
-        <ul
-          aria-label={dict.sections.technologies}
-          className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-tech text-faint"
-        >
+        <ul aria-label={dict.sections.technologies} className="mt-5 flex flex-wrap gap-1.5">
           {project.technologies.map((tech) => (
-            <li key={tech}>{tech}</li>
+            <li
+              key={tech}
+              className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-mono text-tech text-muted"
+            >
+              {tech}
+            </li>
           ))}
         </ul>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption">
-          <Link href={href} className="font-medium link">
+          <Link href={href} className="inline-flex items-center gap-1.5 font-medium link">
             {dict.caseStudy}
             <span className="sr-only">: {title}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+            />
           </Link>
           {project.repositoryUrl ? (
             <ExternalLink

@@ -17,6 +17,7 @@ export const projects: Project[] = [
       pt: "Aplicação full-stack de finanças pessoais construída como monorepo (Next.js + NestJS): dashboard com gráficos de fluxo de caixa, lançamentos, orçamentos por categoria, múltiplas contas e exportação — tudo navegável por mês.",
       en: "Full-stack personal finance app built as a monorepo (Next.js + NestJS): cash-flow dashboard with charts, transactions, per-category budgets, multiple accounts and export — all navigable by month.",
     },
+    accent: "#10b981",
     category: "personal",
     year: 2026,
     status: "completed",
@@ -83,6 +84,7 @@ export const projects: Project[] = [
       pt: "Sistema web de acompanhamento de demandas de desenvolvimento, criado no Projeto Integrador II da PUC-Campinas por uma equipe de cinco pessoas, com Node.js, TypeScript, Express, SQL, HTML, CSS e JavaScript.",
       en: "Web system for tracking development requests, built for Integrative Project II at PUC-Campinas by a team of five, with Node.js, TypeScript, Express, SQL, HTML, CSS and JavaScript.",
     },
+    accent: "#3b82f6",
     category: "academic",
     year: 2026,
     // Aug–Dec 2026 per the résumé: still running at the time of writing.
@@ -107,7 +109,52 @@ export const projects: Project[] = [
       "CSS",
       "JavaScript",
     ],
-    // No public images or repository yet: the UI shows a labelled placeholder.
+    // No public images or repository yet. The diagram is built only from the
+    // role and stack above, and the UI labels it as a diagram.
+    diagram: {
+      layers: [
+        {
+          title: { pt: "Interface web", en: "Web interface" },
+          stack: "HTML, CSS, JavaScript",
+          items: {
+            pt: ["Login e cadastro", "Acompanhamento de demandas"],
+            en: ["Login and sign-up", "Request tracking"],
+          },
+        },
+        {
+          title: { pt: "API REST", en: "REST API" },
+          stack: "Node.js, Express, TypeScript",
+          items: {
+            pt: [
+              "GET /demandas/:id",
+              "PATCH /demandas/:id",
+              "Comentários",
+              "Permissões por perfil",
+              "Regras de status",
+            ],
+            en: [
+              "GET /demandas/:id",
+              "PATCH /demandas/:id",
+              "Comments",
+              "Role-based permissions",
+              "Status rules",
+            ],
+          },
+        },
+        {
+          title: { pt: "Banco SQL", en: "SQL database" },
+          stack: "SQL",
+          items: {
+            pt: ["Demandas e comentários", "Histórico automático"],
+            en: ["Requests and comments", "Automatic history"],
+          },
+        },
+      ],
+      external: {
+        title: { pt: "API de feriados", en: "Holidays API" },
+        note: { pt: "Validação de prazo", en: "Deadline validation" },
+      },
+    },
     gallery: [],
   },
   {
@@ -121,6 +168,7 @@ export const projects: Project[] = [
       pt: "Sistema de análise geoespacial em Python, desenvolvido como freelancer: processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
       en: "Geospatial analysis system built in Python as a freelance project: processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
     },
+    accent: "#8b5cf6",
     category: "freelance",
     year: 2025,
     status: "completed",
@@ -175,6 +223,7 @@ export const projects: Project[] = [
       pt: "Sistema completo para gerenciamento de dados esportivos, desenvolvido como Projeto Integrador na PUC Campinas. Gestão de atletas, calendário de jogos, controle financeiro e relatórios detalhados em um só lugar.",
       en: "Complete sports data management system, developed as an Integrative Project at PUC Campinas. Athlete management, match calendar, financial control and detailed reports in one place.",
     },
+    accent: "#f59e0b",
     category: "academic",
     year: 2025,
     status: "completed",
@@ -237,6 +286,7 @@ export const projects: Project[] = [
       pt: "Aplicativo Android nativo em Kotlin para reporte de riscos urbanos com localização, desenvolvido em equipe como Projeto Integrador na PUC Campinas. O usuário registra ocorrências com tipo, descrição, foto e localização e acompanha o status de cada uma no histórico.",
       en: "Native Android app built in Kotlin for reporting urban risks with location, developed as a team Integrative Project at PUC Campinas. Users register occurrences with type, description, photo and location, and track each report's status in the history.",
     },
+    accent: "#f43f5e",
     category: "academic",
     year: 2025,
     status: "completed",
@@ -301,6 +351,7 @@ export const projects: Project[] = [
       pt: "Sistema de gerenciamento de biblioteca em Java 17, em desenvolvimento: aplicação de console para livros, usuários e empréstimos, com persistência via JDBC puro em MySQL e arquitetura em camadas (MVC + DAO).",
       en: "Library management system in Java 17, under development: a console application for books, users and loans, persisted with pure JDBC on MySQL and organized in a layered architecture (MVC + DAO).",
     },
+    accent: "#06b6d4",
     category: "personal",
     year: 2026,
     status: "in-progress",
@@ -342,6 +393,7 @@ export const projects: Project[] = [
       pt: "Jogo RPG completo desenvolvido em Java com interface gráfica Swing: criação de personagem com classes, combate por turnos, inventário e progressão de nível com narrativa imersiva.",
       en: "Complete RPG game built in Java with a Swing GUI: character creation with classes, turn-based combat, inventory and level progression with an immersive narrative.",
     },
+    accent: "#84cc16",
     category: "personal",
     status: "completed",
     visibility: "public",

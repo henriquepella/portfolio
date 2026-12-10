@@ -27,7 +27,7 @@ export function TechStack({
         title={title ?? dict.home.stack.title}
         description={description ?? dict.home.stack.description}
       />
-      <dl className="mt-12 border-t border-border md:mt-16">
+      <dl className="mt-10 border-t border-border md:mt-14">
         {skillCategories.map((category) => (
           <div
             key={category.id}
