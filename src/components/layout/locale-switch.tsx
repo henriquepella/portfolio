@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
 import {
@@ -15,6 +14,10 @@ import { switchLocalePath } from "@/lib/i18n";
  * The link's visible code is part of its accessible name (WCAG 2.5.3), with
  * the full instruction added for screen readers. Keeps the visitor on the
  * same page and remembers the choice (the proxy reads the cookie on "/").
+ *
+ * A plain <a>, not next/link: changing locale swaps the root layout, and a
+ * client-side swap re-creates its inline scripts (theme, JSON-LD), which
+ * React flags. A full load also renews <html lang> and the metadata.
  */
 export function LocaleSwitch({
   locale,
@@ -42,7 +45,7 @@ export function LocaleSwitch({
           {l === locale ? (
             <span className="px-2 font-medium text-foreground">{l.toUpperCase()}</span>
           ) : (
-            <Link
+            <a
               href={switchLocalePath(pathname, l)}
               hrefLang={localeTags[l]}
               onClick={() => {
@@ -54,7 +57,7 @@ export function LocaleSwitch({
               <span lang={localeTags[l]} className="sr-only">
                 , {labels.switchTo}
               </span>
-            </Link>
+            </a>
           )}
         </Fragment>
       ))}
