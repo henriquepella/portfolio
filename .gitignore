@@ -71,3 +71,9 @@ Desktop.ini
 
 # documentos pessoais que não devem ir para um repo publico
 /private/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
