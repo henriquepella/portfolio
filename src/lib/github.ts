@@ -1,141 +1,60 @@
 import { siteConfig } from "@/content/site";
 
-export interface GithubLanguage {
-  name: string;
-  /** Share of total bytes across non-fork repos, 0–100 with one decimal. */
-  percent: number;
-  color: string;
-}
-
-export interface GithubStatsData {
+export interface GithubProfile {
   publicRepos: number;
-  followers: number;
-  stars: number;
-  commits: number | null;
-  pullRequests: number | null;
-  languages: GithubLanguage[];
-}
-
-interface GithubUser {
-  public_repos: number;
-  followers: number;
+  /** Primary language of each owned, non-fork repository, most common first. */
+  languages: { name: string; count: number }[];
 }
 
 interface GithubRepo {
-  name: string;
   fork: boolean;
-  stargazers_count: number;
-}
-
-/** Official GitHub (linguist) colors for the languages likely to show up. */
-const languageColors: Record<string, string> = {
-  TypeScript: "#3178c6",
-  JavaScript: "#f1e05a",
-  CSS: "#663399",
-  HTML: "#e34c26",
-  Java: "#b07219",
-  Python: "#3572a5",
-  C: "#555555",
-  "C++": "#f34b7d",
-  "C#": "#178600",
-  PHP: "#4f5d95",
-  Shell: "#89e051",
-  Go: "#00add8",
-  Rust: "#dea584",
-  Kotlin: "#a97bff",
-  Swift: "#f05138",
-  Dart: "#00b4ab",
-  Ruby: "#701516",
-  Vue: "#41b883",
-  SCSS: "#c6538c",
-  Dockerfile: "#384d54",
-  "Jupyter Notebook": "#da5b0b",
-};
-
-const fallbackLanguageColor = "#94a3b8";
-
-async function ghFetch<T>(path: string): Promise<T | null> {
-  try {
-    const res = await fetch(`https://api.github.com${path}`, {
-      headers: {
-        Accept: "application/vnd.github+json",
-        // Optional: raises the API rate limit. Set in Vercel/`.env.local`.
-        ...(process.env.GITHUB_TOKEN
-          ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
-          : {}),
-      },
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
+  language: string | null;
 }
 
 /**
- * Aggregates profile stats and language usage straight from the GitHub API,
- * cached for an hour. Returns null when the API is unreachable so the UI can
- * fall back to plain profile links.
+ * One request, cached for a day. V1 made one call per repository plus two
+ * search calls on every revalidation; the primary-language count from the
+ * repository list is enough for a "supporting evidence" block.
+ *
+ * Returns null on any failure: the page renders a plain profile link instead
+ * of zeros or a broken widget. The token, when set, stays on the server.
  */
-export async function getGithubStats(): Promise<GithubStatsData | null> {
-  const username = siteConfig.githubUsername;
+export async function getGithubProfile(): Promise<GithubProfile | null> {
+  try {
+    const res = await fetch(
+      // ponytail: first 100 repositories only; paginate if that ever matters.
+      `https://api.github.com/users/${siteConfig.githubUsername}/repos?per_page=100&type=owner`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          ...(process.env.GITHUB_TOKEN
+            ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+            : {}),
+        },
+        next: { revalidate: 86_400 },
+        signal: AbortSignal.timeout(5_000),
+      },
+    );
+    if (!res.ok) return null;
 
-  const [user, repos] = await Promise.all([
-    ghFetch<GithubUser>(`/users/${username}`),
-    ghFetch<GithubRepo[]>(`/users/${username}/repos?per_page=100&type=owner`),
-  ]);
-  if (!user) return null;
+    const repos = ((await res.json()) as GithubRepo[]).filter((r) => !r.fork);
+    if (repos.length === 0) return null;
 
-  const ownRepos = (repos ?? []).filter((repo) => !repo.fork);
-  const stars = ownRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-
-  // Query languages for every owned repo. We intentionally do NOT skip repos
-  // by `size`, because GitHub reports size 0 for a just-pushed repo until it
-  // recomputes it (minutes to hours later) — which would hide brand-new repos.
-  // Empty repos simply return {}, so the extra calls are cheap and harmless.
-  const languageTotals = new Map<string, number>();
-  const perRepoLanguages = await Promise.all(
-    ownRepos.map((repo) =>
-      ghFetch<Record<string, number>>(
-        `/repos/${username}/${repo.name}/languages`,
-      ),
-    ),
-  );
-  for (const repoLanguages of perRepoLanguages) {
-    for (const [language, bytes] of Object.entries(repoLanguages ?? {})) {
-      languageTotals.set(language, (languageTotals.get(language) ?? 0) + bytes);
+    const counts = new Map<string, number>();
+    for (const repo of repos) {
+      if (repo.language) {
+        counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
+      }
     }
+
+    return {
+      publicRepos: repos.length,
+      languages: [...counts]
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+        .slice(0, 6),
+    };
+  } catch {
+    return null;
   }
-
-  const totalBytes = [...languageTotals.values()].reduce((a, b) => a + b, 0);
-  const languages: GithubLanguage[] =
-    totalBytes === 0
-      ? []
-      : [...languageTotals.entries()]
-          .sort(([, a], [, b]) => b - a)
-          .slice(0, 6)
-          .map(([name, bytes]) => ({
-            name,
-            percent: Math.round((bytes / totalBytes) * 1000) / 10,
-            color: languageColors[name] ?? fallbackLanguageColor,
-          }));
-
-  const [commitSearch, prSearch] = await Promise.all([
-    ghFetch<{ total_count: number }>(
-      `/search/commits?q=${encodeURIComponent(`author:${username}`)}`,
-    ),
-    ghFetch<{ total_count: number }>(
-      `/search/issues?q=${encodeURIComponent(`author:${username} type:pr`)}`,
-    ),
-  ]);
-
-  return {
-    publicRepos: user.public_repos,
-    followers: user.followers,
-    stars,
-    commits: commitSearch?.total_count ?? null,
-    pullRequests: prSearch?.total_count ?? null,
-    languages,
-  };
 }

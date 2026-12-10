@@ -1,13 +1,33 @@
-import type { Locale } from "@/types/content";
+import type { Locale, Localized } from "@/types/content";
+
+/**
+ * Canonical origin used by metadata, sitemap, robots and JSON-LD.
+ * Order: explicit override → Vercel's production domain (exposed at build
+ * time) → the current production URL. The previous hard-coded
+ * henriquepella.vercel.app returned 404, so every canonical pointed at a
+ * dead domain.
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+  return "https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app";
+}
 
 export const siteConfig = {
   name: "Henrique Pella",
   fullName: "Henrique Aguiar de Souza Pella",
-  initials: "HP",
-  role: "Software Engineer",
+  role: {
+    pt: "Desenvolvedor de software",
+    en: "Software developer",
+  } satisfies Localized,
+  location: {
+    pt: "Campinas, SP, Brasil",
+    en: "Campinas, SP, Brazil",
+  } satisfies Localized,
   email: "henriquepella34@gmail.com",
-  /** Update when a custom domain is configured. */
-  url: "https://henriquepella.vercel.app",
+  url: resolveSiteUrl(),
   githubUsername: "henriquepella",
   links: {
     github: "https://github.com/henriquepella",
@@ -15,20 +35,23 @@ export const siteConfig = {
       "https://www.linkedin.com/in/henrique-aguiar-de-souza-pella-16009b328",
     whatsapp: "https://wa.me/5519997378470",
   },
-  whatsappDisplay: "(19) 99737-8470",
+  whatsappDisplay: "+55 19 99737-8470",
   cv: {
     pt: "/cv/Curriculo_Henrique_Pella_PT.pdf",
     en: "/cv/Resume_Henrique_Pella_EN.pdf",
   } satisfies Record<Locale, string>,
 } as const;
 
-export const navSections = [
-  { id: "home", href: "#home" },
-  { id: "about", href: "#sobre" },
-  { id: "experience", href: "#experiencia" },
-  { id: "projects", href: "#projetos" },
-  { id: "skills", href: "#skills" },
-  { id: "contact", href: "#contato" },
+/** Primary navigation. `href` is relative to the locale root. */
+export const navigation = [
+  { id: "home", href: "" },
+  { id: "projects", href: "/projects" },
+  { id: "about", href: "/about" },
+  { id: "contact", href: "/contact" },
 ] as const;
 
-export type NavSectionId = (typeof navSections)[number]["id"];
+export type NavId = (typeof navigation)[number]["id"];
+
+/** Only production is indexed: preview deployments must not compete with it. */
+export const isIndexable =
+  !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
