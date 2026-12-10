@@ -1,0 +1,88 @@
+# Adicionando um projeto
+
+Um projeto novo é uma entrada em `src/content/projects.ts` e uma pasta de imagens. Não é preciso mexer em componente, rota, sitemap ou tradução da interface: a listagem, o filtro, o estudo de caso, a navegação "próximo projeto", o sitemap e os metadados saem dos dados.
+
+## 1. Imagens
+
+Crie `public/projects/<slug>/` e coloque as imagens:
+
+- **Capa**: proporção próxima de 16:10, pelo menos 1600px de largura. PNG para telas de interface, JPG para fotos. O recorte da capa é ancorado no topo.
+- **Galeria**: outras telas do sistema. Não repita a capa.
+- Antes de publicar, confira se a captura não mostra dados pessoais de outras pessoas (nomes, e-mails, RA, telefones).
+- Se a imagem não for uma captura real do sistema (diagrama, arte, mock), marque `illustration: true`. O site mostra o rótulo "Ilustração" e uma nota no estudo de caso.
+
+Sem imagens? Deixe `cover` de fora e `gallery: []`. O card mostra um placeholder com o nome do projeto.
+
+## 2. Dados
+
+Copie este modelo para o fim do array `projects`:
+
+```ts
+{
+  slug: "meu-projeto",                 // URL: /pt/projects/meu-projeto (minúsculas, hífens)
+  title: { pt: "Meu Projeto", en: "My Project" },
+  summary: {                           // uma frase; aparece nos cards
+    pt: "…",
+    en: "…",
+  },
+  description: {                       // parágrafo de visão geral do estudo de caso
+    pt: "…",
+    en: "…",
+  },
+  category: "personal",                // "personal" | "freelance" | "academic"
+  year: 2026,                          // opcional
+  status: "completed",                 // "completed" | "in-progress" | "archived"
+  visibility: "public",                // "draft" esconde o projeto do site inteiro
+  featured: false,                     // true para aparecer na home (só os 3 primeiros por `order`)
+  order: 8,                            // posição na listagem, crescente
+  technologies: ["TypeScript", "Node.js"],
+  cover: {
+    src: "/projects/meu-projeto/cover.png",
+    alt: { pt: "O que a imagem mostra", en: "What the image shows" },
+  },
+  gallery: [
+    {
+      src: "/projects/meu-projeto/tela.png",
+      alt: { pt: "…", en: "…" },
+      caption: { pt: "…", en: "…" },   // opcional
+    },
+  ],
+  repositoryUrl: "https://github.com/henriquepella/meu-projeto",  // opcional, só se for público
+  demoUrl: "https://…",                                            // opcional
+},
+```
+
+### Seções opcionais do estudo de caso
+
+Inclua só o que for verdade e tiver conteúdo. Seção sem dado não aparece.
+
+| Campo | Tipo | Seção |
+|---|---|---|
+| `context` | texto | Contexto (disciplina, equipe, prazo, cliente) |
+| `role` | texto | Responsabilidades: o que você fez, não o que a equipe fez |
+| `problem` | texto | Problema |
+| `solution` | texto | Solução |
+| `architecture` | texto | Arquitetura |
+| `features` | lista | Funcionalidades |
+| `decisions` | lista | Decisões técnicas |
+| `challenges` | lista | Desafios |
+| `results` | lista | Resultados (só números reais e verificáveis) |
+| `learnings` | texto | Aprendizados |
+
+Texto é `{ pt: "…", en: "…" }`; lista é `{ pt: ["…"], en: ["…"] }`.
+
+## 3. Destaque na home
+
+A home mostra os três projetos públicos com `featured: true` de menor `order`. Para trocar o destaque, ajuste `featured` e `order`; o primeiro vira o card grande.
+
+## 4. Conferir e publicar
+
+```bash
+npm run dev            # confira /pt/projects/meu-projeto e /en/projects/meu-projeto
+npm run typecheck      # o TypeScript acusa campo faltando ou tipo errado
+npm run build
+npm test               # inclui: slug único, textos nos dois idiomas, imagens existentes,
+                       # estudo de caso renderiza, nada vaza horizontalmente em 320px
+```
+
+Para guardar um projeto ainda incompleto sem publicá-lo, use `visibility: "draft"`. Rascunhos não aparecem na listagem, não geram página (nem no `npm run dev`) e não entram no sitemap. Para pré-visualizar, troque para `"public"` localmente e volte antes do commit.
