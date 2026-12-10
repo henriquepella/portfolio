@@ -58,6 +58,18 @@ test("Open Graph image renders", async ({ request }) => {
   }
 });
 
+test("icons are served", async ({ request }) => {
+  for (const [path, type] of [
+    ["/favicon.ico", "image/x-icon"],
+    ["/icon.svg", "image/svg+xml"],
+    ["/apple-icon.png", "image/png"],
+  ]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["content-type"], path).toBe(type);
+  }
+});
+
 test("security headers are sent", async ({ request }) => {
   const headers = (await request.get("/pt")).headers();
   expect(headers["content-security-policy"]).toContain("default-src 'self'");
