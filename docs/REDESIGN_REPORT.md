@@ -326,7 +326,7 @@ O axe apontou dois problemas na primeira rodada, ambos corrigidos: o texto `fain
 
 - **Retrato em cinza.** Escolhi tons de cinza para casar com a paleta e reduzir o peso do fundo claro da selfie no tema escuro; a cor volta no hover. Se preferir colorido, é tirar `grayscale-[0.85]` em `hero.tsx`.
 - **Foto**: com o retrato na primeira tela, a qualidade da foto (item 11 da seção 18) pesa mais do que antes.
-- **Diagrama do DemandaTrack**: confira se a divisão em três camadas corresponde ao sistema. Ela segue as responsabilidades descritas, mas não vi o código.
+- **Diagrama do DemandaTrack**: confira se a divisão em três camadas corresponde ao sistema. Ela segue as responsabilidades descritas, mas não vi o código. (Conferido no código na V2.2; veja a seção 21.)
 
 ## 21. V2.2: polimento final
 
@@ -337,10 +337,10 @@ Polimento sobre a V2.1, sem redesenho: identidade HP., paleta, navbar, vitrine a
 | Área | Mudança |
 |---|---|
 | Capturas do Fluxo | `cover.png`, `lancamentos.png`, `orcamentos.png` e `categorias.png` recortadas para dentro da borda cinza e do fundo escuro que vinham embutidos (a moldura agora é só a do site). A capa mostrava o selo "N" do modo dev do Next.js no canto inferior esquerdo: cobri com um quadrado na cor da sidebar. Os originais continuam no histórico do git |
-| Captura do Fut360 | `relatorios.png` perdeu os 36px de baixo, que eram a barra de status do navegador |
+| Capturas do Fut360 | O nome de um colega de turma e o avatar com a inicial dele apareciam no canto superior direito das cinco telas (em `atletas.png`, desfocado atrás de um modal, mas legível). Foram cobertos com a cor do fundo; fica só o ícone de sair. O rodapé de `dashboard.png` listava os cinco integrantes com os números de RA; a linha saiu e ficou só "Projeto Integrador - Fut360". A barra de status do navegador ("localhost:8080/…") saiu do rodapé de `relatorios.png`, `calendario.png` e `financeiro.png` |
 | Mídia dos projetos | Painel 16:9; no hover, luz na cor do projeto sobe por trás da moldura e a imagem cresce 2%. Captura mais larga que a moldura fica ancorada à esquerda, onde está a navegação do app |
 | Galeria do estudo de caso | Miniaturas com `object-contain` sobre o painel tingido: a imagem aparece inteira. Prepara o Aldino para mapas, gráficos e páginas de relatório (a galeria dele continua vazia até existirem imagens reais; veja `ADDING_PROJECTS.md`) |
-| Diagrama do DemandaTrack | O banco dizia "Demandas, comentários, histórico". Comentários no banco não está descrito em lugar nenhum, então ficou "Demandas, histórico automático". Os itens de cada camada só aparecem quando o painel tem largura para eles |
+| Diagrama do DemandaTrack | Conferido no repositório da equipe (`Nathan-Kenzo/PI-II-Time2`): o banco tem as tabelas `comentario` e `historico`, e o servidor Express consulta a BrasilAPI de feriados ao criar e editar demandas (o front também consulta, para avisar antes de enviar). O diagrama já desenhava a API sob o servidor; o banco passou a dizer "Demandas e comentários, Histórico automático". Os itens de cada camada só aparecem quando o painel tem largura para eles |
 | Tipografia | `h1` 112 → 88px no máximo, `h2` 64 → 56px, `h3` 32 → 28px, com entrelinha um pouco mais aberta. A declaração do Sobre saiu de `h3` para 24px com largura de 44 caracteres |
 | Contraste | `muted` e `faint` mais claros no escuro e mais escuros no claro (tabela em `DESIGN_SYSTEM.md`): `faint` vai de 4.9 para 5.5:1 no pior caso do escuro e de 4.6 para 5.5:1 no claro |
 | Ritmo | `--section-space` = `clamp(3.5rem, 2rem + 5vw, 6.5rem)`: 56px no celular, ~70px no tablet, 104px no desktop. Hero sem altura mínima fixa; menos vão entre projetos (112 → 80px), até "Ver todos", entre contato e rodapé |
@@ -378,5 +378,5 @@ Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px 
 ### Para decidir
 
 - **Capturas do Fluxo.** O recorte e o quadrado sobre o selo do Next.js são remendos. Capturas novas feitas no build de produção, na mesma proporção da moldura (cerca de 16:9), ficam melhores e dispensam os dois.
-- **Fut360.** `relatorios.png` ainda mostra o nome de um colega de turma. Confirme se ele concorda ou troque a captura.
-- **Diagrama do DemandaTrack.** A API de feriados aparece sob o servidor; o site diz que ela valida prazos, mas não diz de qual lado é chamada. Confira.
+- **Versões antigas do Fut360.** As telas com nomes e RAs continuam na `main` (e no site em produção, que sai da `main`) até o merge, e no histórico do git depois dele. Apagar do histórico exige reescrevê-lo e um force push, o que só faço com autorização explícita.
+- **Banco do DemandaTrack.** O repositório usa Oracle (`sqlplus`, `xepdb1` no README). O site diz "SQL" e "Banco SQL", o que está certo, mas "Oracle" seria mais específico se você quiser citar no texto.

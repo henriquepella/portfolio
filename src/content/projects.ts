@@ -111,6 +111,9 @@ export const projects: Project[] = [
     ],
     // No public images or repository yet. The diagram is built only from the
     // role and stack above, and the UI labels it as a diagram.
+    // Checked against the team repo (github.com/Nathan-Kenzo/PI-II-Time2): the
+    // `comentario` and `historico` tables in database/schema.sql, and BrasilAPI
+    // holidays called by the Express server on create/edit (apoioDemandas.ts).
     diagram: {
       layers: [
         {
@@ -145,8 +148,8 @@ export const projects: Project[] = [
           title: { pt: "Banco SQL", en: "SQL database" },
           stack: "SQL",
           items: {
-            pt: ["Demandas", "Histórico automático"],
-            en: ["Requests", "Automatic history"],
+            pt: ["Demandas e comentários", "Histórico automático"],
+            en: ["Requests and comments", "Automatic history"],
           },
         },
       ],
