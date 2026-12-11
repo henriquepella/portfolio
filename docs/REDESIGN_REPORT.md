@@ -327,3 +327,56 @@ O axe apontou dois problemas na primeira rodada, ambos corrigidos: o texto `fain
 - **Retrato em cinza.** Escolhi tons de cinza para casar com a paleta e reduzir o peso do fundo claro da selfie no tema escuro; a cor volta no hover. Se preferir colorido, é tirar `grayscale-[0.85]` em `hero.tsx`.
 - **Foto**: com o retrato na primeira tela, a qualidade da foto (item 11 da seção 18) pesa mais do que antes.
 - **Diagrama do DemandaTrack**: confira se a divisão em três camadas corresponde ao sistema. Ela segue as responsabilidades descritas, mas não vi o código.
+
+## 21. V2.2: polimento final
+
+Polimento sobre a V2.1, sem redesenho: identidade HP., paleta, navbar, vitrine alternada, cores dos projetos, linha do tempo, bento, contato, rodapé, i18n e os dois temas continuam. Nenhuma dependência nova, nenhum projeto, métrica ou dado profissional novo.
+
+### O que mudou
+
+| Área | Mudança |
+|---|---|
+| Capturas do Fluxo | `cover.png`, `lancamentos.png`, `orcamentos.png` e `categorias.png` recortadas para dentro da borda cinza e do fundo escuro que vinham embutidos (a moldura agora é só a do site). A capa mostrava o selo "N" do modo dev do Next.js no canto inferior esquerdo: cobri com um quadrado na cor da sidebar. Os originais continuam no histórico do git |
+| Captura do Fut360 | `relatorios.png` perdeu os 36px de baixo, que eram a barra de status do navegador |
+| Mídia dos projetos | Painel 16:9; no hover, luz na cor do projeto sobe por trás da moldura e a imagem cresce 2%. Captura mais larga que a moldura fica ancorada à esquerda, onde está a navegação do app |
+| Galeria do estudo de caso | Miniaturas com `object-contain` sobre o painel tingido: a imagem aparece inteira. Prepara o Aldino para mapas, gráficos e páginas de relatório (a galeria dele continua vazia até existirem imagens reais; veja `ADDING_PROJECTS.md`) |
+| Diagrama do DemandaTrack | O banco dizia "Demandas, comentários, histórico". Comentários no banco não está descrito em lugar nenhum, então ficou "Demandas, histórico automático". Os itens de cada camada só aparecem quando o painel tem largura para eles |
+| Tipografia | `h1` 112 → 88px no máximo, `h2` 64 → 56px, `h3` 32 → 28px, com entrelinha um pouco mais aberta. A declaração do Sobre saiu de `h3` para 24px com largura de 44 caracteres |
+| Contraste | `muted` e `faint` mais claros no escuro e mais escuros no claro (tabela em `DESIGN_SYSTEM.md`): `faint` vai de 4.9 para 5.5:1 no pior caso do escuro e de 4.6 para 5.5:1 no claro |
+| Ritmo | `--section-space` = `clamp(3.5rem, 2rem + 5vw, 6.5rem)`: 56px no celular, ~70px no tablet, 104px no desktop. Hero sem altura mínima fixa; menos vão entre projetos (112 → 80px), até "Ver todos", entre contato e rodapé |
+| Bento | Cada tecnologia aponta para os projetos em que foi usada; "Usado em" virou links. Ponteiro ou foco de teclado num projeto acende as tecnologias dele e esmaece as outras. Luz que segue o ponteiro e borda iluminada no hover (`spotlight`). Ícones numa caixa fixa de 16px |
+| Contato | Botão de copiar ao lado do e-mail (home e página Contato): check por 2s e "E-mail copiado" anunciado para leitor de tela; em inglês, "Copy email" / "Email copied" |
+| Navegação | Hover nos itens mostra uma prévia do traço do item ativo |
+
+Já existiam e foram conferidos, sem mudança: lightbox da galeria, `demoUrl` (vira o link "Demonstração" no card e no estudo de caso quando preenchido), indicador do item ativo, setas que avançam, botões que afundam ao clicar e transição entre páginas.
+
+### Antes e depois
+
+| Página | V2.1 | V2.2 |
+|---|---|---|
+| Home 1440×900 | `v21-after-home-1440.jpg` | `v22-home-1440-dark.jpg` |
+| Home 390×844 | `v21-after-home-390-light.jpg` | `v22-home-390-light.jpg` |
+| Home inteira 1440 | `v21-home-full-1440-light.jpg` | `v22-home-full-1440-light.jpg` |
+| Home inteira 390 | `v21-home-full-390-dark.jpg` | `v22-home-full-390-dark.jpg` |
+
+Também: `v22-home-768-light.jpg` (tablet), `v22-case-fluxo-1440-light.jpg` (capturas recortadas e galeria), `v22-project-hover-dark.jpg`, `v22-bento-hover-dark.jpg` (ponteiro em "Fluxo" acende NestJS), `v22-contact-copied-light.jpg`.
+
+Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px (390). Primeira tela: nome, cargo, introdução, disponibilidade, os dois botões e GitHub, LinkedIn e e-mail aparecem inteiros em 1440×900, 1920×1080, 768×1024 e 390×844.
+
+### Verificação
+
+| Verificação | Resultado |
+|---|---|
+| `npm run typecheck` | 0 erros |
+| `npm run lint` | 0 problemas |
+| `npm run build` | OK, 30 rotas estáticas |
+| `npm test` | 89 passaram, 1 pulado de propósito. Com 3 workers; com o padrão (6) e o servidor de desenvolvimento aberto ao lado, alguns testes estouraram o tempo de 30s por carga da máquina e passaram ao rodar de novo |
+| Lighthouse `/pt` | Acessibilidade, boas práticas e SEO 100 em todas as rodadas. Desempenho não comparável: a máquina estava sob carga (índice de benchmark do Lighthouse entre 197 e 740; na medição da V2.1 era 2263) e cada rodada saiu pior que a anterior (celular 47 e depois 33, desktop 72). O JavaScript enviado é o mesmo da V2.1 (178 KB) e o chunk do React demorou 2,8× mais, a mesma proporção da queda do benchmark. Refazer no preview da Vercel ou no PageSpeed Insights antes de publicar |
+| Navegador | Capturas em 1440, 1920, 768 e 390, claro e escuro, PT e EN; nenhuma página vaza horizontalmente |
+| Interações | Ponteiro e foco de teclado no bento, hover do projeto, copiar e-mail (área de transferência conferida), movimento reduzido sem nenhuma animação rodando; console sem erros nem avisos nos dois temas |
+
+### Para decidir
+
+- **Capturas do Fluxo.** O recorte e o quadrado sobre o selo do Next.js são remendos. Capturas novas feitas no build de produção, na mesma proporção da moldura (cerca de 16:9), ficam melhores e dispensam os dois.
+- **Fut360.** `relatorios.png` ainda mostra o nome de um colega de turma. Confirme se ele concorda ou troque a captura.
+- **Diagrama do DemandaTrack.** A API de feriados aparece sob o servidor; o site diz que ela valida prazos, mas não diz de qual lado é chamada. Confira.

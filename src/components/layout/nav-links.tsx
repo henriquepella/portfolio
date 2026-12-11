@@ -35,7 +35,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
                 "after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-300",
                 active
                   ? "text-foreground after:scale-x-100"
-                  : "text-muted after:scale-x-0 hover:text-foreground",
+                  : "text-muted after:scale-x-0 after:opacity-40 hover:text-foreground hover:after:scale-x-100",
               )}
             >
               {item.label}

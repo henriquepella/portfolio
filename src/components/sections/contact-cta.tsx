@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CopyEmail } from "@/components/shared/copy-email";
 import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
 import { getDictionary } from "@/content/translations";
@@ -16,7 +17,11 @@ export function ContactCta({ locale }: { locale: Locale }) {
   const linkClass = "text-muted transition-colors hover:text-foreground";
 
   return (
-    <section id="contato" aria-labelledby="contact-cta-title" className="section-space">
+    <section
+      id="contato"
+      aria-labelledby="contact-cta-title"
+      className="pt-[var(--section-space)] pb-[calc(var(--section-space)*0.75)]"
+    >
       <div className="container-page">
         <div className="relative isolate overflow-hidden rounded-md border border-border bg-surface px-6 py-12 shadow-[var(--frame-shadow)] sm:px-10 md:py-16 lg:px-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -35,12 +40,19 @@ export function ContactCta({ locale }: { locale: Locale }) {
             </div>
 
             <div className="lg:col-span-5">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-h3 break-all link"
-              >
-                {siteConfig.email}
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="min-w-0 text-h3 break-all link"
+                >
+                  {siteConfig.email}
+                </a>
+                <CopyEmail
+                  email={siteConfig.email}
+                  label={dict.common.copyEmail}
+                  copiedLabel={dict.common.emailCopied}
+                />
+              </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button asChild>

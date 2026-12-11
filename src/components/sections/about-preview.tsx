@@ -21,10 +21,10 @@ export function AboutPreview({ locale }: { locale: Locale }) {
             {dict.home.about.title}
           </h2>
           <div className="md:col-span-8 lg:col-start-5">
-            <p className="text-h3 font-medium tracking-[-0.02em] text-pretty">
+            <p className="max-w-[44ch] text-xl font-medium tracking-[-0.015em] text-pretty md:text-[1.5rem] md:leading-[1.45]">
               {dict.about.paragraphs[0]}
             </p>
-            <p className="mt-6 max-w-[64ch] text-muted">{dict.about.paragraphs[1]}</p>
+            <p className="mt-5 max-w-[62ch] text-muted">{dict.about.paragraphs[1]}</p>
             <Link
               href={localePath(locale, "/about")}
               className="group mt-6 inline-flex items-center gap-1.5 text-caption font-medium link"
@@ -38,7 +38,7 @@ export function AboutPreview({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <ProfileFacts locale={locale} wide className="mt-12 md:mt-16" />
+        <ProfileFacts locale={locale} wide className="mt-10 md:mt-14" />
       </div>
     </section>
   );

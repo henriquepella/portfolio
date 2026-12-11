@@ -145,8 +145,8 @@ export const projects: Project[] = [
           title: { pt: "Banco SQL", en: "SQL database" },
           stack: "SQL",
           items: {
-            pt: ["Demandas e comentários", "Histórico automático"],
-            en: ["Requests and comments", "Automatic history"],
+            pt: ["Demandas", "Histórico automático"],
+            en: ["Requests", "Automatic history"],
           },
         },
       ],
@@ -209,6 +209,9 @@ export const projects: Project[] = [
       },
       illustration: true,
     },
+    // Ready for real outputs: maps, LISA/Moran charts and report pages as
+    // { src, alt, caption } (see docs/ADDING_PROJECTS.md). Thumbnails use
+    // object-contain, so tall report pages and wide maps are never cropped.
     gallery: [],
     repositoryUrl: "https://github.com/henriquepella/Aldino2",
   },

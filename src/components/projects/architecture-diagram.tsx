@@ -33,7 +33,7 @@ export function ArchitectureDiagram({
               <p className="mt-0.5 font-mono text-[0.6875rem] leading-snug text-faint @3xl:text-tech">
                 {layer.stack}
               </p>
-              <ul className="mt-3 hidden space-y-1.5 border-t border-border pt-3 @lg:block">
+              <ul className="mt-3 hidden space-y-1.5 border-t border-border pt-3 @2xl:block">
                 {layer.items[locale].map((item) => (
                   <li key={item} className="flex gap-2 font-mono text-[0.6875rem] leading-snug text-muted @3xl:text-tech">
                     <span aria-hidden="true" className="project-dot mt-[0.45em] size-1 shrink-0" />

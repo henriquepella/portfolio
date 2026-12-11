@@ -35,7 +35,7 @@ export function ProjectMedia({
     <div
       style={{ "--project": project.accent } as React.CSSProperties}
       className={cn(
-        "project-panel relative aspect-[16/10] overflow-hidden rounded-md border border-border",
+        "project-panel relative aspect-[16/9] overflow-hidden rounded-md border border-border",
         // A diagram needs more height than a screenshot on a phone.
         diagram && "max-sm:aspect-[4/3]",
         className,
@@ -45,16 +45,22 @@ export function ProjectMedia({
         aria-hidden="true"
         className="grid-lines absolute inset-0 [--grid-size:2rem] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
       />
+      {/* On hover, light in the project's color rises behind the frame. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_100%,color-mix(in_oklab,var(--project,var(--accent))_32%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
 
       {image ? (
-        <div className="lift absolute inset-x-[7%] top-[12%] -bottom-px overflow-hidden rounded-t-md border border-b-0 border-border-strong bg-subtle shadow-[var(--frame-shadow)]">
+        <div className="lift absolute inset-x-[6%] top-[11%] -bottom-px overflow-hidden rounded-t-md border border-b-0 border-border-strong bg-subtle shadow-[var(--frame-shadow)]">
+          {/* A shot wider than the frame keeps its left edge, where app navigation lives. */}
           <Image
             src={image.src}
             alt={image.alt[locale]}
             fill
             sizes={sizes}
             preload={preload}
-            className="media-reveal object-cover object-top"
+            className="media-reveal zoom-on-hover object-cover object-left-top"
           />
         </div>
       ) : diagram ? (

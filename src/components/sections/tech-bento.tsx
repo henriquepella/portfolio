@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   Boxes,
   Database,
   GitBranch,
@@ -111,63 +112,67 @@ export function TechBento({ locale }: { locale: Locale }) {
           rule={false}
         />
 
-        <ul className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-12">
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-12">
           {stackAreas.map((area) => {
             const AreaIcon = areaIcons[area.id];
             const copy = dict.stack.areas[area.id];
-            const projects = area.projects.flatMap((slug) => getProject(slug) ?? []);
+            const slugs = [...new Set(area.items.flatMap((item) => item.projects))];
+            const projects = slugs.flatMap((slug) => getProject(slug) ?? []);
             return (
               <li
                 key={area.id}
+                data-stack-tile
                 className={cn(
-                  "reveal group/tile relative flex flex-col overflow-hidden rounded-md border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--frame-shadow)] sm:p-6 md:p-8",
+                  "reveal spotlight flex flex-col overflow-hidden rounded-md border border-border bg-surface p-5 transition-[border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--frame-shadow)] sm:p-6 md:p-8",
                   spans[area.id],
                 )}
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-32 -left-32 size-80 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] opacity-0 transition-opacity duration-500 group-hover/tile:opacity-100"
-                />
-
-                <div className="relative flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-md border border-border bg-background text-accent">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-accent">
                     <AreaIcon aria-hidden className="size-[1.125rem]" />
                   </span>
                   <h3 className="text-xl font-semibold tracking-[-0.02em] md:text-2xl">
                     {copy.title}
                   </h3>
                 </div>
-                <p className="relative mt-4 max-w-[56ch] text-muted">{copy.text}</p>
+                <p className="mt-4 max-w-[56ch] text-muted">{copy.text}</p>
 
-                <ul className="relative mt-5 mb-6 flex flex-wrap gap-1.5 md:mt-6 md:mb-7 md:gap-2">
-                  {area.items.map((name) => {
-                    const TechIcon = techIcons[name];
+                <ul className="mt-5 mb-6 flex flex-wrap gap-1.5 md:mt-6 md:mb-7 md:gap-2">
+                  {area.items.map((item) => {
+                    const TechIcon = techIcons[item.name];
                     return (
                       <li
-                        key={name}
-                        className="inline-flex items-center gap-2 rounded-md border border-border bg-background/70 px-2.5 py-1 text-caption md:px-3 md:py-1.5"
+                        key={item.name}
+                        data-for={item.projects.join(" ")}
+                        className="inline-flex items-center gap-2 rounded-md border border-border bg-background/70 px-2.5 py-1 text-caption transition-[opacity,border-color] duration-200 md:px-3 md:py-1.5"
                       >
-                        {TechIcon ? (
-                          <TechIcon aria-hidden className="size-4 shrink-0 text-muted" />
-                        ) : null}
-                        {name}
+                        {/* Fixed box: brand marks have different aspect ratios. */}
+                        <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center text-muted">
+                          {TechIcon ? <TechIcon aria-hidden className="max-h-4 max-w-4" /> : null}
+                        </span>
+                        {item.name}
                       </li>
                     );
                   })}
                 </ul>
 
-                <div className="relative mt-auto flex flex-wrap items-baseline gap-x-4 gap-y-1.5 border-t border-border pt-4 text-label">
-                  <span className="text-faint">{dict.home.stack.usedIn}</span>
-                  <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+                <div className="mt-auto border-t border-border pt-4">
+                  <p className="text-label text-faint">{dict.home.stack.usedIn}</p>
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {projects.map((project) => (
                       <li key={project.slug}>
                         <Link
                           href={localePath(locale, `/projects/${project.slug}`)}
+                          data-project={project.slug}
                           style={{ "--project": project.accent } as React.CSSProperties}
-                          className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-foreground"
+                          className="group/project inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-label text-muted transition-colors duration-200 hover:border-border-strong hover:text-foreground"
                         >
                           <span aria-hidden="true" className="project-dot size-1.5 rounded-[1px]" />
                           {project.title[locale]}
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="-ml-0.5 size-3 opacity-0 transition-[opacity,translate] duration-200 group-hover/project:translate-x-0.5 group-hover/project:opacity-100 group-focus-visible/project:opacity-100"
+                          />
                         </Link>
                       </li>
                     ))}

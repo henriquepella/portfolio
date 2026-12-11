@@ -121,9 +121,8 @@ export interface SkillCategory {
 /** One tile of the home page's technology overview. */
 export interface StackArea {
   id: "frontend" | "backend" | "data" | "engineering";
-  items: string[];
-  /** Slugs of the projects where these technologies were used. */
-  projects: string[];
+  /** Each technology with the slugs of the projects that used it. */
+  items: { name: string; projects: string[] }[];
 }
 
 export interface Service {

@@ -14,17 +14,18 @@
   --border: #e4e4e7;
   --border-strong: #d4d4d8;
   --foreground: #18181b;
-  --muted: #52525b;
-  /* Zinc-500 (#71717a) is only 4.4:1 on the subtle surface; #6e6e77 keeps
-     AA on every light background (4.6:1 on #f4f4f5, 4.8:1 on #fafafa). */
-  --faint: #6e6e77;
+  --muted: #46464e;
+  /* Secondary text with headroom on every light surface: faint is 5.5:1 on
+     #f4f4f5 and 6:1 on white, muted 8.5:1 or more. */
+  --faint: #62626b;
   --accent: #4f46e5;
   --accent-strong: #4338ca;
   --success: #15803d;
   --danger: #b91c1c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* Vertical rhythm between top-level sections. */
-  --section-space: clamp(4.5rem, 8vw, 7rem);
+  /* 56px on phones, about 70–85px on tablets, 104px on desktops. */
+  --section-space: clamp(3.5rem, 2rem + 5vw, 6.5rem);
   /* Surfaces with depth: hairline grid, ambient glow, framed media. */
   --grid-line: rgb(24 24 27 / 0.07);
   --glow: rgb(79 70 229 / 0.16);
@@ -39,11 +40,11 @@
   --border: #27272a;
   --border-strong: #3f3f46;
   --foreground: #fafafa;
-  --muted: #a1a1aa;
+  --muted: #b1b1ba;
   /* Brief asked for #71717a, which is 4.1:1 on #09090b (fails AA).
-     #85858e keeps AA on every dark surface, raised panels included
-     (4.8:1 on #18181b, 5.4:1 on #09090b). */
-  --faint: #85858e;
+     #8f8f99 keeps AA on every dark surface, chips included (5.5:1 on
+     #18181b, 4.65:1 on #27272a, 6.2:1 on #09090b). */
+  --faint: #8f8f99;
   --accent: #818cf8;
   --accent-strong: #6366f1;
   --success: #4ade80;
@@ -81,18 +82,18 @@
   --text-display--letter-spacing: -0.06em;
   --text-display--font-weight: 600;
 
-  --text-h1: clamp(2.5rem, 8vw, 7rem);
-  --text-h1--line-height: 0.92;
-  --text-h1--letter-spacing: -0.05em;
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.045em;
   --text-h1--font-weight: 600;
 
-  --text-h2: clamp(2.25rem, 4.6vw, 4rem);
-  --text-h2--line-height: 0.98;
-  --text-h2--letter-spacing: -0.04em;
+  --text-h2: clamp(2rem, 3.6vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
   --text-h2--font-weight: 600;
 
-  --text-h3: clamp(1.5rem, 2.2vw, 2rem);
-  --text-h3--line-height: 1.1;
+  --text-h3: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-h3--line-height: 1.15;
   --text-h3--letter-spacing: -0.025em;
   --text-h3--font-weight: 600;
 
@@ -212,8 +213,63 @@
   transition: text-decoration-color 200ms ease, color 200ms ease;
 
   &:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--accent);
   }
+}
+
+/* Card spotlight: a soft light that follows the pointer, and the border
+   lighting up under it. --spot-x/--spot-y come from PointerEffects; until
+   the pointer moves the light sits at the top left. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    background: radial-gradient(
+      var(--spot-size, 22rem) circle at var(--spot-x, 0%) var(--spot-y, 0%),
+      var(--spot-color, var(--glow)),
+      transparent 70%
+    );
+  }
+
+  &::before {
+    z-index: -1;
+  }
+
+  /* Same light, masked to a 1px ring: the border glows where the pointer is. */
+  &::after {
+    padding: 1px;
+    --spot-color: color-mix(in oklab, var(--accent) 70%, transparent);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) {
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Stack tiles: pointing at a project link (PointerEffects) dims the
+   technologies that project did not use. */
+[data-relating] [data-for] {
+  opacity: 0.4;
+}
+
+[data-relating] [data-for][data-related] {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
 }
 
 /* ------------------------------------------------------------------ */

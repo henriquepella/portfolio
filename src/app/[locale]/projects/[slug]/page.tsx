@@ -226,14 +226,14 @@ export default async function CaseStudyPage({ params }: Props) {
                       alt={image.alt[locale]}
                       triggerLabel={fill(dict.lightbox.open, { alt: image.alt[locale] })}
                       closeLabel={dict.lightbox.close}
-                      triggerClassName="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-md border border-border bg-subtle"
+                      triggerClassName="project-panel group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-md border border-border transition-[border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--frame-shadow)]"
                     >
                       <Image
                         src={image.src}
                         alt=""
                         fill
                         sizes="(min-width: 1360px) 620px, (min-width: 640px) 50vw, 100vw"
-                        className="zoom-on-hover object-cover object-top"
+                        className="zoom-on-hover object-contain p-3 sm:p-4"
                       />
                     </Lightbox>
                     <figcaption className="mt-3 text-caption text-muted">

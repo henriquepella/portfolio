@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact/contact-form";
+import { CopyEmail } from "@/components/shared/copy-email";
 import { ExternalLink } from "@/components/shared/external-link";
 import { PageTransition } from "@/components/shared/page-transition";
 import { SectionHeader } from "@/components/shared/section-header";
@@ -34,9 +35,16 @@ export default async function ContactPage({ params }: Props) {
     {
       term: t.labels.email,
       node: (
-        <a href={`mailto:${siteConfig.email}`} className={`${linkClass} break-all`}>
-          {siteConfig.email}
-        </a>
+        <span className="flex items-center gap-3">
+          <a href={`mailto:${siteConfig.email}`} className={`${linkClass} min-w-0 break-all`}>
+            {siteConfig.email}
+          </a>
+          <CopyEmail
+            email={siteConfig.email}
+            label={dict.common.copyEmail}
+            copiedLabel={dict.common.emailCopied}
+          />
+        </span>
       ),
     },
     {

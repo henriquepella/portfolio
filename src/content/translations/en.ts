@@ -31,6 +31,8 @@ export const en: Dictionary = {
   common: {
     newTab: "(opens in a new tab)",
     pdf: "PDF",
+    copyEmail: "Copy email",
+    emailCopied: "Email copied",
   },
   hero: {
     status: "Available for an afternoon internship, 12:00 to 18:00 (BRT)",

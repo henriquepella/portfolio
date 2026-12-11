@@ -29,7 +29,7 @@ export function FeaturedProjects({ locale }: { locale: Locale }) {
           rule={false}
         />
 
-        <div className="mt-12 space-y-20 md:mt-16 md:space-y-28">
+        <div className="mt-10 space-y-14 md:mt-14 md:space-y-20">
           {featuredProjects.map((project, index) => (
             <ProjectCard
               key={project.slug}
@@ -41,7 +41,7 @@ export function FeaturedProjects({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <div className="mt-16 flex justify-end border-t border-border pt-6 md:mt-24">
+        <div className="mt-12 flex justify-end border-t border-border pt-6 md:mt-16">
           <Link
             href={localePath(locale, "/projects")}
             className="group inline-flex items-center gap-2 text-lead font-medium link"

@@ -7,7 +7,9 @@ Um projeto novo é uma entrada em `src/content/projects.ts` e uma pasta de image
 Crie `public/projects/<slug>/` e coloque as imagens:
 
 - **Capa**: proporção próxima de 16:10, pelo menos 1600px de largura. PNG para telas de interface, JPG para fotos. A capa aparece numa moldura dentro de um painel na cor do projeto, recortada a partir do topo e cortada na borda inferior: deixe a parte importante da tela no alto.
-- **Galeria**: outras telas do sistema. Não repita a capa.
+- **Galeria**: outras telas do sistema, mapas, gráficos ou páginas de relatório. Não repita a capa. As miniaturas usam `object-contain` sobre o painel tingido, então nada é cortado: uma página de relatório em pé e um mapa largo aparecem inteiros. Escreva `caption` dizendo o que a imagem mostra ("Mapa LISA de …", "Página 3 do relatório técnico").
+- Capture em build de produção (`npm run build && npm start`) ou no sistema publicado: em modo dev o Next.js mostra um selo "N" no canto da tela.
+- Ao trocar uma imagem mantendo o mesmo nome, apague `.next/cache/images` antes de conferir localmente; o otimizador guarda a versão antiga pela URL.
 - Antes de publicar, confira se a captura não mostra dados pessoais de outras pessoas (nomes, e-mails, RA, telefones).
 - Se a imagem não for uma captura real do sistema (diagrama, arte, mock), marque `illustration: true`. O site mostra o rótulo "Ilustração" e uma nota no estudo de caso.
 
@@ -96,7 +98,13 @@ Quando a capa real existir, ela tem prioridade e o diagrama deixa de aparecer.
 
 A home mostra os três projetos públicos com `featured: true` de menor `order`, em linhas que alternam o lado da imagem. Para trocar o destaque, ajuste `featured` e `order`.
 
-Para o projeto aparecer no bloco "Tecnologias" da home, acrescente o slug em `projects` das áreas certas de `stackAreas` (`src/content/skills.ts`).
+Para o projeto aparecer no bloco "Tecnologias" da home, acrescente o slug em `projects` de cada tecnologia que ele usa em `stackAreas` (`src/content/skills.ts`):
+
+```ts
+{ name: "NestJS", projects: ["fluxo", "meu-projeto"] },
+```
+
+O rodapé "Usado em" de cada área é a união desses slugs, e passar o ponteiro num projeto acende só as tecnologias que o listam.
 
 ## 4. Conferir e publicar
 

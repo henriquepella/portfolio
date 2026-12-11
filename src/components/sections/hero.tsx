@@ -40,7 +40,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="absolute top-1/2 right-[-12rem] size-[56rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] md:right-[-16rem]" />
       </div>
 
-      <div className="container-page grid grid-cols-1 items-center gap-x-6 gap-y-14 pt-10 pb-16 md:grid-cols-12 md:pt-14 md:pb-20 lg:min-h-[min(calc(100svh-4rem),56rem)] lg:py-12">
+      <div className="container-page grid grid-cols-1 items-center gap-x-6 gap-y-14 pt-10 pb-14 md:grid-cols-12 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
         <div className="md:col-span-7">
           <p
             className="enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-label backdrop-blur-sm"

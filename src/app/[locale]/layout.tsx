@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { PointerEffects } from "@/components/shared/pointer-effects";
 import { isIndexable, siteConfig } from "@/content/site";
 import {
   getDictionary,
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} />
+          <PointerEffects />
         </ThemeProvider>
         <script
           type="application/ld+json"

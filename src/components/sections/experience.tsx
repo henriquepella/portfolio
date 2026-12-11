@@ -20,7 +20,7 @@ export function Experience({ locale }: { locale: Locale }) {
       className="pb-[var(--section-space)]"
     >
       <div className="container-page">
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 border-t border-border pt-8 md:pt-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 border-t border-border pt-8 md:pt-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <h2 id="experience-title" className="text-h2">

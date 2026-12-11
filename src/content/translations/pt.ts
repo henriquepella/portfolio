@@ -34,6 +34,8 @@ export const pt = {
   common: {
     newTab: "(abre em nova aba)",
     pdf: "PDF",
+    copyEmail: "Copiar e-mail",
+    emailCopied: "E-mail copiado",
   },
   hero: {
     status: "Disponível para estágio à tarde, das 12h às 18h",
