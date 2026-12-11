@@ -381,9 +381,9 @@ Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px 
 
 ### Para decidir
 
-- **Capturas do Fluxo.** O recorte e o quadrado sobre o selo do Next.js são remendos. Capturas novas feitas no build de produção, na mesma proporção da moldura (cerca de 16:9), ficam melhores e dispensam os dois.
+- **Capturas do Fluxo.** ~~O recorte e o quadrado sobre o selo do Next.js são remendos.~~ Resolvido: substituídas por capturas novas do build de produção (veja docs/IMAGE_AUDIT_REPORT.md).
 - **Versões antigas do Fut360.** As telas com nomes e RAs continuam na `main` (e no site em produção, que sai da `main`) até o merge, e no histórico do git depois dele. Apagar do histórico exige reescrevê-lo e um force push, o que só faço com autorização explícita.
 - **Banco do DemandaTrack.** O repositório usa Oracle (`sqlplus`, `xepdb1` no README). O site diz "SQL" e "Banco SQL", o que está certo, mas "Oracle" seria mais específico se você quiser citar no texto.
-- **Capturas novas na pasta.** 65 imagens novas apareceram em `public/projects/` durante esta etapa (Aldino com mapas, LISA e relatório em PDF; Fluxo; Fut360; Registro de Riscos; Biblioteca), sem estarem no git. Não entraram em nenhum commit nem no preview. Usá-las no site exige revisar dados pessoais em cada uma, escrever texto alternativo e legenda em PT e EN e reduzir o peso (25 MB no total).
-- **Aldino.** A galeria continua vazia de propósito: nenhuma imagem fictícia. As capturas reais acima podem preenchê-la.
+- **Capturas novas na pasta.** Resolvido na auditoria de imagens (docs/IMAGE_AUDIT_REPORT.md): 39 selecionadas, tratadas e em WebP/JPEG; o resto saiu de `public/` com backup local.
+- **Aldino.** A galeria agora tem dez capturas reais do sistema (base de demonstração). Falta confirmar a descrição "dados urbanos" (veja docs/IMAGE_AUDIT_REPORT.md).
 - **Formulário de contato.** Falta um envio real a partir do preview (seção 14).

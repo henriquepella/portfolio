@@ -6,7 +6,8 @@ Um projeto novo é uma entrada em `src/content/projects.ts` e uma pasta de image
 
 Crie `public/projects/<slug>/` e coloque as imagens:
 
-- **Capa**: proporção próxima de 16:10, pelo menos 1600px de largura. PNG para telas de interface, JPG para fotos. A capa aparece numa moldura dentro de um painel na cor do projeto, recortada a partir do topo e cortada na borda inferior: deixe a parte importante da tela no alto.
+- **Capa**: `cover.jpg`, proporção próxima de 16:10, de 1600 a 1920px de largura. JPEG (qualidade ~88) porque a capa também é a imagem de Open Graph do estudo de caso e o LinkedIn não exibe WebP de forma confiável; no site o `next/image` converte para AVIF/WebP de qualquer jeito. A capa aparece numa moldura dentro de um painel na cor do projeto, recortada a partir do topo e cortada na borda inferior: deixe a parte importante da tela no alto.
+- **Nomes e formato**: a pasta tem o nome do slug e cada arquivo um nome que diz o que mostra (`transactions.webp`, `lisa-map.webp`), não a ordem da captura. Galeria em WebP (qualidade ~86), no máximo 1920px de largura; capturas 2× costumam cair para metade do peso sem perder legibilidade. Não deixe em `public/projects/` arquivo que nenhum projeto usa: o teste `every file in public/projects is used by a project` falha.
 - **Galeria**: outras telas do sistema, mapas, gráficos ou páginas de relatório. Não repita a capa. As miniaturas usam `object-contain` sobre o painel tingido, então nada é cortado: uma página de relatório em pé e um mapa largo aparecem inteiros. Escreva `caption` dizendo o que a imagem mostra ("Mapa LISA de …", "Página 3 do relatório técnico").
 - Capture em build de produção (`npm run build && npm start`) ou no sistema publicado: em modo dev o Next.js mostra um selo "N" no canto da tela.
 - Ao trocar uma imagem mantendo o mesmo nome, apague `.next/cache/images` antes de conferir localmente; o otimizador guarda a versão antiga pela URL.
@@ -40,12 +41,12 @@ Copie este modelo para o fim do array `projects`:
   technologies: ["TypeScript", "Node.js"],
   accent: "#0EA5E9",                 // opcional: cor de identidade (hex) do painel e dos marcadores
   cover: {
-    src: "/projects/meu-projeto/cover.png",
+    src: "/projects/meu-projeto/cover.jpg",
     alt: { pt: "O que a imagem mostra", en: "What the image shows" },
   },
   gallery: [
     {
-      src: "/projects/meu-projeto/tela.png",
+      src: "/projects/meu-projeto/tela.webp",
       alt: { pt: "…", en: "…" },
       caption: { pt: "…", en: "…" },   // opcional
     },

@@ -47,27 +47,75 @@ export const projects: Project[] = [
       "Turborepo",
     ],
     cover: {
-      src: "/projects/fluxo/cover.png",
+      src: "/projects/fluxo/cover.jpg",
       alt: {
-        pt: "Dashboard do Fluxo com receitas, despesas e gráfico dos últimos seis meses",
-        en: "Fluxo dashboard showing income, expenses and a six-month chart",
+        pt: "Dashboard do Fluxo no tema escuro com receitas, despesas e saldo do mês e o gráfico dos últimos seis meses",
+        en: "Fluxo dashboard in dark theme with the month's income, expenses and balance and a six-month chart",
       },
     },
     gallery: [
       {
-        src: "/projects/fluxo/lancamentos.png",
-        alt: { pt: "Lançamentos e filtros", en: "Transactions and filters" },
-      },
-      {
-        src: "/projects/fluxo/orcamentos.png",
-        alt: { pt: "Orçamentos por categoria", en: "Per-category budgets" },
-      },
-      {
-        src: "/projects/fluxo/categorias.png",
+        src: "/projects/fluxo/transactions.webp",
         alt: {
-          pt: "Categorias de receitas e despesas",
-          en: "Income and expense categories",
+          pt: "Lista de lançamentos do mês com filtros por tipo, categoria e conta",
+          en: "The month's transactions with filters by type, category and account",
         },
+        caption: {
+          pt: "Lançamentos com busca, filtros e exportação em CSV",
+          en: "Transactions with search, filters and CSV export",
+        },
+      },
+      {
+        src: "/projects/fluxo/new-transaction.webp",
+        alt: {
+          pt: "Formulário de novo lançamento com tipo, descrição, valor, data, conta e categoria",
+          en: "New transaction form with type, description, amount, date, account and category",
+        },
+        caption: {
+          pt: "Novo lançamento em um modal, sem sair da lista",
+          en: "A new transaction in a modal, without leaving the list",
+        },
+      },
+      {
+        src: "/projects/fluxo/budgets.webp",
+        alt: {
+          pt: "Orçamentos por categoria com o valor gasto e o limite de cada uma",
+          en: "Per-category budgets showing the amount spent against each limit",
+        },
+        caption: {
+          pt: "Orçamentos mensais por categoria; o que passa do limite fica em vermelho",
+          en: "Monthly per-category budgets; overspending shows in red",
+        },
+      },
+      {
+        src: "/projects/fluxo/accounts.webp",
+        alt: {
+          pt: "Contas com saldo: carteira, conta corrente, poupança, cartão de crédito e investimento",
+          en: "Accounts with balances: wallet, checking, savings, credit card and investment",
+        },
+        caption: {
+          pt: "Várias contas, cada uma com o próprio saldo",
+          en: "Several accounts, each with its own balance",
+        },
+      },
+      {
+        src: "/projects/fluxo/dashboard-light.webp",
+        alt: {
+          pt: "Página inteira do dashboard no tema claro, com orçamentos, despesas por categoria e lançamentos recentes",
+          en: "The whole dashboard page in light theme, with budgets, spending by category and recent transactions",
+        },
+        caption: {
+          pt: "Dashboard completo no tema claro",
+          en: "The full dashboard in light theme",
+        },
+      },
+      {
+        src: "/projects/fluxo/mobile-dashboard.webp",
+        alt: {
+          pt: "Dashboard do Fluxo na tela de um celular",
+          en: "Fluxo dashboard on a phone screen",
+        },
+        caption: { pt: "Layout responsivo no celular", en: "Responsive layout on a phone" },
       },
     ],
     // Renamed on GitHub from controle-financeiro; this is the canonical URL.
@@ -204,18 +252,113 @@ export const projects: Project[] = [
       "ReportLab",
       "PyKrige",
     ],
+    // Captures of the web app running on its demo dataset (demo_soil.xlsx,
+    // "Análise de Solo 2026"), not client data: the captions say so.
     cover: {
       src: "/projects/aldino/cover.jpg",
       alt: {
-        pt: "Ilustração abstrata de pontos e raios de influência espacial",
-        en: "Abstract illustration of points and spatial influence radii",
+        pt: "Painel de resultados da análise geoestatística no tema escuro, com número de pontos, I de Moran e o melhor método de interpolação",
+        en: "Geostatistical analysis results panel in dark theme, with point count, Moran's I and the best interpolation method",
       },
-      illustration: true,
     },
-    // Ready for real outputs: maps, LISA/Moran charts and report pages as
-    // { src, alt, caption } (see docs/ADDING_PROJECTS.md). Thumbnails use
-    // object-contain, so tall report pages and wide maps are never cropped.
-    gallery: [],
+    gallery: [
+      {
+        src: "/projects/aldino/column-mapping.webp",
+        alt: {
+          pt: "Assistente de importação confirmando as colunas de coordenadas, o sistema de referência e as variáveis a analisar",
+          en: "Import wizard confirming the coordinate columns, the reference system and the variables to analyze",
+        },
+        caption: {
+          pt: "Colunas detectadas na planilha, para o usuário confirmar",
+          en: "Columns detected in the spreadsheet, for the user to confirm",
+        },
+      },
+      {
+        src: "/projects/aldino/data-diagnostics.webp",
+        alt: {
+          pt: "Diagnóstico da base: registros, duplicidades, pontos coincidentes, coordenadas inválidas e valores ausentes",
+          en: "Dataset diagnostics: records, duplicates, coincident points, invalid coordinates and missing values",
+        },
+        caption: {
+          pt: "Diagnóstico da base de demonstração antes da análise",
+          en: "Diagnostics of the demo dataset before the analysis",
+        },
+      },
+      {
+        src: "/projects/aldino/analysis-pipeline.webp",
+        alt: {
+          pt: "Tela para executar a análise completa, com a lista das etapas que serão calculadas",
+          en: "Screen to run the full analysis, listing the steps that will be computed",
+        },
+        caption: {
+          pt: "Análise completa em sequência: estatística descritiva, ESDA, Moran, IDW, krigagem, GWR e comparação de métodos",
+          en: "The full analysis in sequence: descriptive statistics, ESDA, Moran, IDW, kriging, GWR and method comparison",
+        },
+      },
+      {
+        src: "/projects/aldino/kriging-maps.webp",
+        alt: {
+          pt: "Resultados da krigagem: métricas de validação, variograma experimental com modelos ajustados e mapa interpolado",
+          en: "Kriging results: validation metrics, experimental variogram with fitted models and interpolated map",
+        },
+        caption: {
+          pt: "Krigagem ordinária: variograma e superfície estimada",
+          en: "Ordinary kriging: variogram and estimated surface",
+        },
+      },
+      {
+        src: "/projects/aldino/moran-scatter.webp",
+        alt: {
+          pt: "Resumo do diagrama de dispersão de Moran por variável, com os gráficos de dispersão",
+          en: "Moran scatter plot summary per variable, with the scatter charts",
+        },
+        caption: {
+          pt: "Autocorrelação espacial global (I de Moran) por variável",
+          en: "Global spatial autocorrelation (Moran's I) per variable",
+        },
+      },
+      {
+        src: "/projects/aldino/method-comparison.webp",
+        alt: {
+          pt: "Comparação dos métodos de interpolação por validação cruzada, com o método vencedor e o ranking por RMSE",
+          en: "Cross-validated comparison of interpolation methods, with the winning method and the RMSE ranking",
+        },
+        caption: {
+          pt: "Método escolhido pela validação cruzada (RMSE, MAE e R²)",
+          en: "Method chosen by cross-validation (RMSE, MAE and R²)",
+        },
+      },
+      {
+        src: "/projects/aldino/external-drift-kriging-map.webp",
+        alt: {
+          pt: "Mapa da estimativa final por krigagem com deriva externa para o teor de argila",
+          en: "Final estimate map from kriging with external drift for clay content",
+        },
+        caption: {
+          pt: "Mapa final gerado: krigagem com deriva externa",
+          en: "Generated final map: kriging with external drift",
+        },
+      },
+      {
+        src: "/projects/aldino/lisa-map.webp",
+        alt: {
+          pt: "Mapa LISA (Moran local) com agrupamentos Alto-Alto e Baixo-Baixo e pontos sem significância",
+          en: "LISA (local Moran) map with High-High and Low-Low clusters and non-significant points",
+        },
+        caption: { pt: "Agrupamentos locais (LISA)", en: "Local clusters (LISA)" },
+      },
+      {
+        src: "/projects/aldino/generated-report.webp",
+        alt: {
+          pt: "Páginas do relatório técnico em PDF: capa, sumário, estatística descritiva e diagrama de Moran",
+          en: "Technical PDF report pages: cover, contents, descriptive statistics and Moran scatter plot",
+        },
+        caption: {
+          pt: "Relatório técnico em PDF gerado automaticamente",
+          en: "Automatically generated technical PDF report",
+        },
+      },
+    ],
     repositoryUrl: "https://github.com/henriquepella/Aldino2",
   },
   {
@@ -253,29 +396,59 @@ export const projects: Project[] = [
       en: "Relational database modeling, layered architecture, Java + JDBC integration and agile teamwork on a full-cycle project.",
     },
     technologies: ["Java", "Swing", "MySQL", "JDBC"],
+    // A classmate's name and avatar were painted out of the header of every
+    // capture (docs/IMAGE_AUDIT_REPORT.md).
     cover: {
-      src: "/projects/fut360/relatorios.png",
+      src: "/projects/fut360/cover.jpg",
       alt: {
-        pt: "Central de relatórios do Fut360: fluxo de caixa, custos por categoria e relatório pós-jogo",
-        en: "Fut360 report center: cash flow, costs by category and post-match report",
+        pt: "Dashboard do Fut360 com saldo em caixa, folha salarial, próximos eventos e desempenho recente no treino",
+        en: "Fut360 dashboard with cash balance, payroll, upcoming events and recent training performance",
       },
     },
     gallery: [
       {
-        src: "/projects/fut360/dashboard.png",
-        alt: { pt: "Dashboard com métricas", en: "Metrics dashboard" },
+        src: "/projects/fut360/athletes.webp",
+        alt: {
+          pt: "Gestão de atletas: elenco em cards com posição e categoria, busca e filtros",
+          en: "Athlete management: squad cards with position and category, search and filters",
+        },
+        caption: {
+          pt: "Elenco com busca e filtros por categoria e posição",
+          en: "The squad, with search and filters by category and position",
+        },
       },
       {
-        src: "/projects/fut360/atletas.png",
-        alt: { pt: "Gestão de atletas", en: "Athlete management" },
+        src: "/projects/fut360/athlete-performance.webp",
+        alt: {
+          pt: "Ficha do atleta na aba Desempenho, com notas tática, técnica e física e estatísticas do último treino",
+          en: "Athlete profile on the Performance tab, with tactical, technical and physical ratings and last-training stats",
+        },
+        caption: {
+          pt: "Desempenho do atleta no último treino",
+          en: "An athlete's performance in the last training session",
+        },
       },
       {
-        src: "/projects/fut360/calendario.png",
-        alt: { pt: "Calendário de jogos", en: "Match calendar" },
+        src: "/projects/fut360/calendar.webp",
+        alt: {
+          pt: "Calendário mensal de eventos com jogos, treinos e reuniões",
+          en: "Monthly event calendar with matches, training sessions and meetings",
+        },
+        caption: {
+          pt: "Calendário de jogos, treinos e reuniões",
+          en: "Calendar of matches, training sessions and meetings",
+        },
       },
       {
-        src: "/projects/fut360/financeiro.png",
-        alt: { pt: "Controle financeiro", en: "Financial control" },
+        src: "/projects/fut360/finances.webp",
+        alt: {
+          pt: "Gestão financeira com receitas, despesas, balanço e histórico de transações",
+          en: "Financial management with income, expenses, balance and transaction history",
+        },
+        caption: {
+          pt: "Fluxo de caixa e histórico de transações",
+          en: "Cash flow and transaction history",
+        },
       },
     ],
     // Repository (Kouqui/SI-PI4-2025-T101-G03) is private: public visitors
@@ -324,24 +497,42 @@ export const projects: Project[] = [
       "Location Services",
     ],
     cover: {
-      src: "/projects/riscos/cover.png",
+      src: "/projects/registro-riscos/cover.jpg",
       alt: {
-        pt: "Telas de login, registro de risco e cadastro do aplicativo",
-        en: "Login, risk report and sign-up screens of the app",
+        pt: "Quatro telas do aplicativo: login, registro de risco, histórico e detalhes de uma ocorrência",
+        en: "Four app screens: login, risk report, history and report details",
       },
     },
     gallery: [
       {
-        src: "/projects/riscos/registro.png",
-        alt: { pt: "Tela de registro de risco", en: "Risk report screen" },
+        src: "/projects/registro-riscos/risk-report.webp",
+        alt: {
+          pt: "Tela de registro de risco preenchida com tipo, localização, descrição e botão de foto",
+          en: "Risk report screen filled in with type, location, description and a photo button",
+        },
+        caption: {
+          pt: "Registro de um risco com localização e foto",
+          en: "Reporting a risk with location and photo",
+        },
       },
       {
-        src: "/projects/riscos/login.png",
-        alt: { pt: "Tela de login", en: "Login screen" },
+        src: "/projects/registro-riscos/history.webp",
+        alt: {
+          pt: "Histórico de ocorrências com identificador, data e status",
+          en: "Report history with ID, date and status",
+        },
+        caption: {
+          pt: "Histórico com o status de cada ocorrência",
+          en: "History with each report's status",
+        },
       },
       {
-        src: "/projects/riscos/cadastro.png",
-        alt: { pt: "Tela de cadastro", en: "Sign-up screen" },
+        src: "/projects/registro-riscos/risk-details.webp",
+        alt: {
+          pt: "Detalhes de uma ocorrência: tipo, descrição, status, data e coordenadas",
+          en: "Report details: type, description, status, date and coordinates",
+        },
+        caption: { pt: "Detalhes de uma ocorrência", en: "Details of one report" },
       },
     ],
     repositoryUrl: "https://github.com/GuilhermePFA/ProjetoIntegrador_3_2025",
@@ -378,65 +569,229 @@ export const projects: Project[] = [
     },
     technologies: ["Java", "JDBC", "MySQL", "Maven", "BCrypt", "JUnit 5"],
     cover: {
-      src: "/projects/biblioteca/cover.png",
+      src: "/projects/biblioteca/cover.jpg",
       alt: {
-        pt: "Trecho do modelo de domínio em Java: Pessoa, Funcionario, Livro e Emprestimo",
-        en: "Excerpt of the Java domain model: Pessoa, Funcionario, Livro and Emprestimo",
+        pt: "Saída do JShell executando as classes do modelo: permissões por perfil, multa por atraso e regra de disponibilidade do acervo",
+        en: "JShell output running the model classes: role permissions, late fee and the catalog availability rule",
       },
-      illustration: true,
     },
-    gallery: [],
+    gallery: [
+      {
+        src: "/projects/biblioteca/class-diagram.webp",
+        alt: {
+          pt: "Diagrama de classes do pacote com.biblioteca.model: Pessoa, Funcionario e perfis, Membro, Livro e Emprestimo",
+          en: "Class diagram of the com.biblioteca.model package: Pessoa, Funcionario and roles, Membro, Livro and Emprestimo",
+        },
+        caption: {
+          pt: "Diagrama de classes: herança de Pessoa e Funcionario",
+          en: "Class diagram: the Pessoa and Funcionario hierarchy",
+        },
+      },
+      {
+        src: "/projects/biblioteca/database-model.webp",
+        alt: {
+          pt: "Modelo do banco MySQL com as tabelas livros, membros, funcionarios e emprestimos",
+          en: "MySQL database model with the livros, membros, funcionarios and emprestimos tables",
+        },
+        caption: { pt: "Modelo relacional do schema.sql", en: "Relational model from schema.sql" },
+      },
+      {
+        src: "/projects/biblioteca/catalog-and-loans.webp",
+        alt: {
+          pt: "Consultas SQL no terminal listando o acervo e os empréstimos carregados pelo seed",
+          en: "SQL queries in the terminal listing the catalog and the loans loaded by the seed",
+        },
+        caption: {
+          pt: "Banco carregado com schema.sql e seed.sql",
+          en: "Database loaded from schema.sql and seed.sql",
+        },
+      },
+      {
+        src: "/projects/biblioteca/loan-and-fine-code.webp",
+        alt: {
+          pt: "Código da classe Emprestimo com os métodos de dias de atraso, multa e status efetivo",
+          en: "Emprestimo class code with the late-days, fine and effective-status methods",
+        },
+        caption: {
+          pt: "Regras de atraso e multa em Emprestimo.java",
+          en: "Late and fine rules in Emprestimo.java",
+        },
+      },
+    ],
     repositoryUrl: "https://github.com/henriquepella/Biblioteca-java",
   },
   {
-    slug: "rpg-adventure",
-    title: { pt: "RPG Adventure", en: "RPG Adventure" },
+    // Replaces RPG Adventure. Every fact below comes from the repository's
+    // README (github.com/henriquepella/aurora-assistente, 2026).
+    slug: "aurora-assistente",
+    title: { pt: "Assistente Aurora", en: "Aurora Assistant" },
     summary: {
-      pt: "Jogo de RPG em Java Swing com classes, combate por turnos e inventário.",
-      en: "Java Swing RPG with character classes, turn-based combat and inventory.",
+      pt: "Assistente em Python e FastAPI que encaminha cada pergunta a um agente especializado e responde só com base em documentos.",
+      en: "Python and FastAPI assistant that routes each question to a specialized agent and answers only from documents.",
     },
     description: {
-      pt: "Jogo RPG completo desenvolvido em Java com interface gráfica Swing: criação de personagem com classes, combate por turnos, inventário e progressão de nível com narrativa imersiva.",
-      en: "Complete RPG game built in Java with a Swing GUI: character creation with classes, turn-based combat, inventory and level progression with an immersive narrative.",
+      pt: "Projeto de estudo: aplicação web em que um orquestrador identifica o domínio de cada pergunta e a encaminha para um de três agentes, Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o domínio usado e as fontes consultadas. Todas as bases são sintéticas e descrevem uma empresa fictícia.",
+      en: "Study project: a web app where an orchestrator identifies the domain of each question and routes it to one of three agents, Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the domain used and the sources consulted. Every base is synthetic and describes a fictional company.",
     },
     accent: "#84cc16",
     category: "personal",
+    year: 2026,
     status: "completed",
     visibility: "public",
     featured: false,
     order: 7,
     problem: {
-      pt: "Projetar um jogo com múltiplos sistemas interdependentes — classes (Guerreiro, Mago, Arqueiro), combate por turnos, inventário e progressão — mantendo o código organizado e extensível.",
-      en: "Design a game with multiple interdependent systems — classes (Warrior, Mage, Archer), turn-based combat, inventory and progression — while keeping the code organized and extensible.",
+      pt: "Em uma empresa, as dúvidas dos colaboradores se espalham por planilhas financeiras, políticas internas e registros de ouvidoria. Um chatbot genérico mistura essas fontes e pode inventar números, regras ou protocolos.",
+      en: "In a company, employees' questions are spread across financial spreadsheets, internal policies and ombudsman records. A generic chatbot mixes those sources and can make up numbers, rules or case numbers.",
     },
     solution: {
-      pt: "Arquitetura orientada a objetos com herança e polimorfismo para as classes de personagem, sistema de combate estratégico por turnos, inventário com itens consumíveis e narrativa com múltiplas escolhas.",
-      en: "Object-oriented architecture using inheritance and polymorphism for character classes, strategic turn-based combat system, inventory with consumable items and a branching narrative.",
+      pt: "Um orquestrador híbrido classifica a pergunta por regras com pesos (um modelo de linguagem opcional só desempata) e a entrega ao agente do domínio. Cada agente consulta apenas a própria base: busca BM25 escrita em Python puro, valores financeiros calculados de forma determinística com Decimal a partir dos CSVs e uma validação que exige que citações e valores existam nas fontes. Funciona sem chave de API; com uma, usa o SDK da Anthropic ou uma API compatível com OpenAI.",
+      en: "A hybrid orchestrator classifies the question with weighted rules (an optional language model only breaks ties) and hands it to the domain's agent. Each agent searches only its own base: BM25 search written in plain Python, financial values computed deterministically with Decimal from the CSVs, and a check that every citation and value exists in the sources. It works without an API key; with one, it uses the Anthropic SDK or an OpenAI-compatible API.",
+    },
+    features: {
+      pt: [
+        "Escolha do agente ou encaminhamento automático, com o domínio e a confiança visíveis",
+        "Fontes consultadas em cada resposta",
+        "Perguntas sugeridas geradas das bases e conversa guiada que pede só os dados que faltam",
+        "Pedido de esclarecimento em perguntas ambíguas",
+        "Recusa de pedidos de credenciais ou dados pessoais",
+        "Registro das interações com mascaramento de dados pessoais",
+      ],
+      en: [
+        "Pick an agent or let the orchestrator route, with the domain and confidence shown",
+        "The sources consulted, on every answer",
+        "Suggested questions generated from the bases, and a guided conversation that asks only for missing details",
+        "A clarification request when a question is ambiguous",
+        "Refusal of requests for credentials or personal data",
+        "Interaction logs with personal data masked",
+      ],
+    },
+    challenges: {
+      pt: [
+        "Sem Docker na máquina de desenvolvimento: um workflow do GitHub Actions segue o README, sobe o container e roda os testes dentro dele.",
+        "A busca devolvia trechos sem relação com a pergunta: a cobertura de termos passou a ser ponderada por IDF.",
+        "A avaliação com um modelo real não foi concluída, porque a API recusou a chamada por falta de crédito. Os resultados publicados são do modo sem modelo.",
+      ],
+      en: [
+        "No Docker on the development machine: a GitHub Actions workflow follows the README, starts the container and runs the tests inside it.",
+        "Search returned passages unrelated to the question: term coverage is now weighted by IDF.",
+        "Evaluation with a real model was not completed, because the API refused the call for lack of credit. The published results are from the no-model mode.",
+      ],
+    },
+    results: {
+      pt: [
+        "Roteamento 32/32 no conjunto de avaliação, que também serviu para ajustar regras; no conjunto de validação separado, nunca usado para ajuste, 11/15 no roteamento e 9/14 na recuperação",
+        "141 testes automatizados com pytest, sem rede e sem API paga",
+        "Execução com Docker Compose verificada no CI a cada push",
+      ],
+      en: [
+        "Routing 32/32 on the evaluation set, which was also used to tune rules; on the separate validation set, never used for tuning, 11/15 for routing and 9/14 for retrieval",
+        "141 automated pytest tests, with no network and no paid API",
+        "Docker Compose run verified in CI on every push",
+      ],
     },
     learnings: {
-      pt: "Aprofundamento em POO (herança, polimorfismo, encapsulamento), construção de interfaces com Swing e design de sistemas de jogo balanceados.",
-      en: "Deepened OOP skills (inheritance, polymorphism, encapsulation), building GUIs with Swing and designing balanced game systems.",
+      pt: "Montar o conjunto de avaliação antes de ajustar pesos, separando casos de ajuste e de teste, e configurar o CI com Docker desde o primeiro dia. O desenvolvimento foi assistido por IA e está registrado no repositório (AGENTS.md e diário de desenvolvimento).",
+      en: "Build the evaluation set before tuning weights, keeping tuning and test cases apart, and set up CI with Docker on day one. Development was AI-assisted and is logged in the repository (AGENTS.md and a development diary).",
     },
-    technologies: ["Java", "Swing", "POO"],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "BM25",
+      "pytest",
+      "Docker",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
     cover: {
-      src: "/projects/rpg/criacao.png",
-      alt: { pt: "Tela de criação de personagem", en: "Character creation screen" },
+      src: "/projects/aurora/cover.jpg",
+      alt: {
+        pt: "Assistente Aurora encaminhando uma pergunta sobre receitas ao Agente Financeiro, com a resposta, o critério do cálculo e as fontes",
+        en: "Aurora assistant routing a revenue question to the Financial Agent, with the answer, the calculation criteria and the sources",
+      },
     },
     gallery: [
       {
-        src: "/projects/rpg/gameplay.png",
-        alt: { pt: "Gameplay", en: "Gameplay" },
+        src: "/projects/aurora/agent-selection.webp",
+        alt: {
+          pt: "Tela inicial com a escolha entre os agentes Financeiro, Informações Internas e Ouvidoria",
+          en: "Home screen with the choice between the Financial, Internal Information and Ombudsman agents",
+        },
+        caption: {
+          pt: "Escolha do agente, ou pergunta livre para a Aurora encaminhar",
+          en: "Pick an agent, or ask freely and let Aurora route it",
+        },
       },
       {
-        src: "/projects/rpg/combate.png",
-        alt: { pt: "Combate por turnos", en: "Turn-based combat" },
+        src: "/projects/aurora/guided-questions.webp",
+        alt: {
+          pt: "Agente Financeiro com o menu de perguntas sugeridas e os dados que cada uma pede",
+          en: "Financial Agent with the menu of suggested questions and the details each one asks for",
+        },
+        caption: {
+          pt: "Perguntas sugeridas, geradas a partir das bases",
+          en: "Suggested questions, generated from the knowledge bases",
+        },
       },
       {
-        src: "/projects/rpg/inventario.png",
-        alt: { pt: "Inventário", en: "Inventory" },
+        src: "/projects/aurora/financial-agent-sources.webp",
+        alt: {
+          pt: "Resposta do Agente Financeiro com as fontes abertas: o CSV de lançamentos e o JSON de regras",
+          en: "Financial Agent answer with the sources open: the transactions CSV and the rules JSON",
+        },
+        caption: {
+          pt: "Valores calculados direto dos CSVs, com as fontes abertas",
+          en: "Values computed straight from the CSVs, with the sources open",
+        },
+      },
+      {
+        src: "/projects/aurora/internal-information-agent.webp",
+        alt: {
+          pt: "Agente de Informações Internas respondendo com trechos citados das políticas e do FAQ",
+          en: "Internal Information Agent answering with quoted excerpts from the policies and the FAQ",
+        },
+        caption: {
+          pt: "Respostas que citam os documentos de política",
+          en: "Answers that cite the policy documents",
+        },
+      },
+      {
+        src: "/projects/aurora/ombudsman-agent.webp",
+        alt: {
+          pt: "Agente de Ouvidoria explicando que não registra manifestações e indicando os canais de abertura",
+          en: "Ombudsman Agent explaining that it does not file complaints and pointing to the channels for opening one",
+        },
+        caption: {
+          pt: "Ouvidoria: diz claramente o que não pode fazer",
+          en: "Ombudsman: says plainly what it cannot do",
+        },
+      },
+      {
+        src: "/projects/aurora/sensitive-request-refusal.webp",
+        alt: {
+          pt: "Pedido da senha do administrador recusado com base na política de segurança",
+          en: "A request for the admin password, refused on the basis of the security policy",
+        },
+        caption: {
+          pt: "Recusa de pedidos de credenciais ou dados pessoais",
+          en: "Refusing requests for credentials or personal data",
+        },
+      },
+      {
+        src: "/projects/aurora/mobile-clarification.webp",
+        alt: {
+          pt: "Versão para celular: o Agente Financeiro pede mais detalhes e oferece opções de resposta",
+          en: "Mobile version: the Financial Agent asks for more details and offers answer options",
+        },
+        caption: {
+          pt: "No celular, pedido de esclarecimento com opções",
+          en: "On a phone, a clarification request with options",
+        },
       },
     ],
-    // Private repository: no link.
+    repositoryUrl: "https://github.com/henriquepella/aurora-assistente",
   },
 ];
 

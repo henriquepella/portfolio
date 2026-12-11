@@ -1,5 +1,5 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
 import { featuredProjects, projects, publicProjects } from "@/content/projects";
 import { HONEYPOT_FIELD, contactLimits, validateContact } from "@/lib/contact";
@@ -41,6 +41,17 @@ test.describe("project content", () => {
         expect(image!.alt.pt && image!.alt.en, `${p.slug}: alt text`).toBeTruthy();
       }
     }
+  });
+
+  test("every file in public/projects is used by a project", () => {
+    const used = new Set(
+      projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
+    );
+    const dir = join(process.cwd(), "public", "projects");
+    const files = readdirSync(dir, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => "/" + relative(join(process.cwd(), "public"), join(entry.parentPath, entry.name)).replaceAll("\\", "/"));
+    expect(files.filter((file) => !used.has(file))).toEqual([]);
   });
 });
 
