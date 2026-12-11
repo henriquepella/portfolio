@@ -1,0 +1,139 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ProjectMedia } from "@/components/projects/project-media";
+import { ExternalLink } from "@/components/shared/external-link";
+import { getDictionary } from "@/content/translations";
+import { localePath } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import type { Locale, Project } from "@/types/content";
+
+/**
+ * A project as a product showcase: the framed media in the project's own
+ * color, then category, title, one-line summary, stack and links. `row`
+ * sets media and text side by side (home page); `reverse` mirrors it so
+ * consecutive rows alternate.
+ */
+export function ProjectCard({
+  project,
+  locale,
+  layout = "stacked",
+  reverse = false,
+  headingLevel = "h3",
+  preload = false,
+}: {
+  project: Project;
+  locale: Locale;
+  layout?: "stacked" | "row";
+  reverse?: boolean;
+  headingLevel?: "h2" | "h3";
+  preload?: boolean;
+}) {
+  const dict = getDictionary(locale).projects;
+  const common = getDictionary(locale).common;
+  const href = localePath(locale, `/projects/${project.slug}`);
+  const Heading = headingLevel;
+  const title = project.title[locale];
+  const row = layout === "row";
+
+  return (
+    <article
+      style={{ "--project": project.accent } as React.CSSProperties}
+      className={cn(
+        "group grid grid-cols-1 gap-6",
+        row && "md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-14",
+      )}
+    >
+      {/* Duplicate of the title link, so it stays out of the tab order. */}
+      <Link
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={cn("block", row && "md:col-span-7", row && reverse && "md:order-last")}
+      >
+        <ProjectMedia
+          project={project}
+          locale={locale}
+          preload={preload}
+          sizes={
+            row
+              ? "(min-width: 1360px) 700px, (min-width: 768px) 55vw, 100vw"
+              : "(min-width: 1360px) 560px, (min-width: 768px) 45vw, 90vw"
+          }
+        />
+      </Link>
+
+      <div className={cn("flex flex-col", row && "md:col-span-5")}>
+        <div className="flex items-center justify-between gap-4 text-label text-faint">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
+            {dict.categories[project.category]}
+          </span>
+          {project.year ? <span className="tabular-nums">{project.year}</span> : null}
+        </div>
+
+        <Heading className={cn("mt-3", row ? "text-h2" : "text-h3")}>
+          <Link
+            href={href}
+            className="rounded-sm transition-colors duration-200 hover:text-accent"
+          >
+            {title}
+          </Link>
+        </Heading>
+
+        {project.status !== "completed" ? (
+          <p className="mt-3">
+            <span className="inline-block rounded-sm border border-border-strong px-1.5 py-px text-label text-muted">
+              {dict.status[project.status]}
+            </span>
+          </p>
+        ) : null}
+
+        <p className={cn("mt-3 max-w-[50ch] text-muted", row && "md:text-lead")}>
+          {project.summary[locale]}
+        </p>
+
+        <ul aria-label={dict.sections.technologies} className="mt-5 flex flex-wrap gap-1.5">
+          {project.technologies.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-mono text-tech text-muted"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption">
+          <Link href={href} className="inline-flex items-center gap-1.5 font-medium link">
+            {dict.caseStudy}
+            <span className="sr-only">: {title}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+          {project.repositoryUrl ? (
+            <ExternalLink
+              href={project.repositoryUrl}
+              newTabLabel={common.newTab}
+              className="text-muted transition-colors hover:text-foreground"
+            >
+              {dict.repository}
+              <span className="sr-only">: {title}</span>
+            </ExternalLink>
+          ) : null}
+          {project.demoUrl ? (
+            <ExternalLink
+              href={project.demoUrl}
+              newTabLabel={common.newTab}
+              className="text-muted transition-colors hover:text-foreground"
+            >
+              {dict.demo}
+              <span className="sr-only">: {title}</span>
+            </ExternalLink>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}

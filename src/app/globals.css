@@ -1,193 +1,448 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Theme class is set on <html> by next-themes. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-success: var(--success);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
+/* ------------------------------------------------------------------ */
+/* Design tokens: see docs/DESIGN_SYSTEM.md                            */
+/* ------------------------------------------------------------------ */
 
 :root {
   --background: #fafafa;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #8b5cf6;
-  --primary-hover: #a855f7;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #dc2626;
-  --success: #16a34a;
+  --background-subtle: #f4f4f5;
+  --surface: #ffffff;
   --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #8b5cf6;
-  --radius: 0.625rem;
+  --border-strong: #d4d4d8;
+  --foreground: #18181b;
+  --muted: #46464e;
+  /* Secondary text with headroom on every light surface: faint is 5.5:1 on
+     #f4f4f5 and 6:1 on white, muted 8.5:1 or more. */
+  --faint: #62626b;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Vertical rhythm between top-level sections. */
+  /* 56px on phones, about 70–85px on tablets, 104px on desktops. */
+  --section-space: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+  /* Surfaces with depth: hairline grid, ambient glow, framed media. */
+  --grid-line: rgb(24 24 27 / 0.07);
+  --glow: rgb(79 70 229 / 0.16);
+  --frame-shadow: 0 1px 2px rgb(24 24 27 / 0.06), 0 28px 56px -28px rgb(24 24 27 / 0.3);
+  color-scheme: light;
 }
 
 .dark {
   --background: #09090b;
-  --foreground: #ffffff;
-  --card: #111827;
-  --card-foreground: #ffffff;
-  --popover: #111827;
-  --popover-foreground: #ffffff;
-  --primary: #8b5cf6;
-  --primary-hover: #a855f7;
-  --primary-foreground: #ffffff;
-  --secondary: #18181b;
-  --secondary-foreground: #e4e4e7;
-  --muted: #18181b;
-  --muted-foreground: #94a3b8;
-  --accent: #1c1c22;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --success: #22c55e;
+  --background-subtle: #111113;
+  --surface: #18181b;
   --border: #27272a;
-  --input: #27272a;
-  --ring: #8b5cf6;
+  --border-strong: #3f3f46;
+  --foreground: #fafafa;
+  --muted: #b1b1ba;
+  /* Brief asked for #71717a, which is 4.1:1 on #09090b (fails AA).
+     #8f8f99 keeps AA on every dark surface, chips included (5.5:1 on
+     #18181b, 4.65:1 on #27272a, 6.2:1 on #09090b). */
+  --faint: #8f8f99;
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --success: #4ade80;
+  --danger: #f87171;
+  --grid-line: rgb(250 250 250 / 0.055);
+  --glow: rgb(129 140 248 / 0.18);
+  --frame-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 32px 64px -32px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
 }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-subtle: var(--background-subtle);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Type scale. Display and headings use tight tracking; text stays open. */
+  /* Sized to share the first screen with the photo and the actions. */
+  --text-display: clamp(3.75rem, 9vw + 1.25rem, 9.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.06em;
+  --text-display--font-weight: 600;
+
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.045em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: clamp(2rem, 3.6vw, 3.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.025em;
+  --text-h3--font-weight: 600;
+
+  --text-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.011em;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.45;
+
+  --text-tech: 0.8125rem;
+  --text-tech--line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border);
   }
 
   html {
-    @apply font-sans scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-background text-foreground;
-    text-rendering: optimizeLegibility;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* A single long word (a project name at display size) breaks instead of
+       pushing the page sideways on a 320px screen. */
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
     color: var(--foreground);
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
-    border-radius: 999px;
-    border: 2px solid var(--background);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in srgb, var(--muted-foreground) 50%, transparent);
+  p {
+    text-wrap: pretty;
   }
 }
 
-@utility text-gradient {
-  background: linear-gradient(120deg, var(--foreground) 20%, var(--primary) 55%, var(--primary-hover) 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Page container: 1360px max, fluid gutters. */
+@utility container-page {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-@utility text-gradient-purple {
-  background: linear-gradient(120deg, #a855f7, #8b5cf6 50%, #6d28d9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Vertical rhythm between top-level sections. */
+@utility section-space {
+  padding-block: var(--section-space);
 }
 
-@utility glass {
-  background: color-mix(in srgb, var(--background) 70%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-}
-
-@utility glass-card {
-  background: color-mix(in srgb, var(--card) 65%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-@utility glow-primary {
-  box-shadow:
-    0 0 24px color-mix(in srgb, var(--primary) 35%, transparent),
-    0 0 64px color-mix(in srgb, var(--primary) 15%, transparent);
-}
-
-@utility glow-primary-sm {
-  box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 28%, transparent);
-}
-
-@utility section-padding {
-  padding-block: clamp(4.5rem, 10vh, 8rem);
-}
-
-/* Radial spotlight used behind hero / section headings */
-@utility bg-spotlight {
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 0%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
-}
-
-/* Subtle grid pattern for hero background */
-@utility bg-grid {
+/* Hairline grid: the site's drafting-paper texture. Fade it with a mask
+   where it is used, never as a flat full-bleed pattern. */
+@utility grid-lines {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size, 56px) var(--grid-size, 56px);
+}
+
+/* Project media panel, tinted with the project's own color (--project, set
+   inline; the site accent otherwise). */
+@utility project-panel {
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--project, var(--accent)) 24%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in oklab, var(--project, var(--accent)) 10%, transparent), transparent 70%),
+    var(--surface);
+}
+
+/* Small square in the project color, next to the project's category. */
+@utility project-dot {
+  background: var(--project, var(--accent));
+}
+
+/* Inline text link: quiet underline that firms up on hover. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--border-strong);
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+
+  &:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* Card spotlight: a soft light that follows the pointer, and the border
+   lighting up under it. --spot-x/--spot-y come from PointerEffects; until
+   the pointer moves the light sits at the top left. */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    background: radial-gradient(
+      var(--spot-size, 22rem) circle at var(--spot-x, 0%) var(--spot-y, 0%),
+      var(--spot-color, var(--glow)),
+      transparent 70%
+    );
+  }
+
+  &::before {
+    z-index: -1;
+  }
+
+  /* Same light, masked to a 1px ring: the border glows where the pointer is. */
+  &::after {
+    padding: 1px;
+    --spot-color: color-mix(in oklab, var(--accent) 70%, transparent);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) {
+    &:hover::before,
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* Stack tiles: pointing at a project link (PointerEffects) dims the
+   technologies that project did not use. */
+[data-relating] [data-for] {
+  opacity: 0.4;
+}
+
+[data-relating] [data-for][data-related] {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion: everything below is opt-in. With reduced motion, or in a     */
+/* browser without these features, content is simply static and fully  */
+/* visible. No JavaScript is involved.                                 */
+/* ------------------------------------------------------------------ */
+
+@keyframes mask-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Uses the standalone `scale` property so it composes with the hover
+   `transform` instead of overriding it. */
+@keyframes media-in {
+  from {
+    opacity: 0.35;
+    scale: 1.06;
+  }
+}
+
+/* Transform only, no opacity: the portrait stays an LCP candidate. */
+@keyframes photo-in {
+  from {
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Transform only, so text is never painted half transparent. */
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Clicks pass through the snapshot while a page transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero masthead: each line rises out of its own mask. */
+  .mask-line > span {
+    animation: mask-up 850ms var(--ease-out) both;
+    animation-delay: calc(var(--line, 0) * 90ms + 60ms);
+  }
+
+  .mask-dot {
+    animation: dot-in 450ms var(--ease-out) 760ms both;
+  }
+
+  .enter {
+    animation: fade-up 600ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .photo-in {
+    animation: photo-in 1100ms var(--ease-out) 120ms both;
+  }
+
+  .mark-in {
+    animation: mark-in 600ms var(--ease-out) 700ms both;
+  }
+
+  /* Project frames lift a little towards the pointer. */
+  @media (hover: hover) {
+    .lift {
+      transition: translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+    }
+
+    .group:hover .lift {
+      translate: 0 -6px;
+    }
+  }
+
+  @media (hover: hover) {
+    .zoom-on-hover {
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .group:hover .zoom-on-hover {
+      transform: scale(1.02);
+    }
+  }
+
+  /* Project media settle as they scroll in. Progressive enhancement. */
+  @supports (animation-timeline: view()) {
+    .media-reveal {
+      animation: media-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    /* Blocks below the fold settle into place as they scroll in. */
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  /* Radix dialogs (mobile menu, lightbox). */
+  .dialog-overlay[data-state="open"],
+  .dialog-content[data-state="open"] {
+    animation: fade-in 220ms ease-out;
+  }
+
+  .dialog-overlay[data-state="closed"],
+  .dialog-content[data-state="closed"] {
+    animation: fade-out 160ms ease-in;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+  }
+
+  /* Page to page: the old page leaves quickly, the new one settles in. */
+  ::view-transition-old(.page-exit) {
+    animation: fade-out 140ms ease-in both;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation: page-in 420ms var(--ease-out) 100ms both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

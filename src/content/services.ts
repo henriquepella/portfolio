@@ -1,18 +1,13 @@
-import {
-  AppWindow,
-  Database,
-  Globe,
-  ShieldCheck,
-  Waypoints,
-  Workflow,
-} from "lucide-react";
 import type { Service } from "@/types/content";
 
+/**
+ * Kept from V1, moved off the home page: shown as a secondary list on
+ * /contact. The site positions Henrique as a developer, not an agency.
+ */
 export const services: Service[] = [
   {
     id: "web",
-    icon: Globe,
-    title: { pt: "Desenvolvimento Web", en: "Web Development" },
+    title: { pt: "Desenvolvimento web", en: "Web development" },
     description: {
       pt: "Aplicações web modernas, responsivas e performáticas com React, Next.js e Node.js.",
       en: "Modern, responsive and performant web applications with React, Next.js and Node.js.",
@@ -20,7 +15,6 @@ export const services: Service[] = [
   },
   {
     id: "apis",
-    icon: Waypoints,
     title: { pt: "APIs REST", en: "REST APIs" },
     description: {
       pt: "APIs bem documentadas e escaláveis com Java, Spring Boot e Node.js.",
@@ -29,8 +23,7 @@ export const services: Service[] = [
   },
   {
     id: "desktop",
-    icon: AppWindow,
-    title: { pt: "Aplicações Desktop", en: "Desktop Applications" },
+    title: { pt: "Aplicações desktop", en: "Desktop applications" },
     description: {
       pt: "Sistemas desktop completos em Java, do design da interface à persistência de dados.",
       en: "Complete desktop systems in Java, from UI design to data persistence.",
@@ -38,8 +31,7 @@ export const services: Service[] = [
   },
   {
     id: "databases",
-    icon: Database,
-    title: { pt: "Banco de Dados", en: "Databases" },
+    title: { pt: "Banco de dados", en: "Databases" },
     description: {
       pt: "Modelagem, procedures, functions e triggers em Oracle, PostgreSQL e MySQL.",
       en: "Modeling, procedures, functions and triggers in Oracle, PostgreSQL and MySQL.",
@@ -47,8 +39,7 @@ export const services: Service[] = [
   },
   {
     id: "qa",
-    icon: ShieldCheck,
-    title: { pt: "QA & Testes", en: "QA & Testing" },
+    title: { pt: "QA e testes", en: "QA and testing" },
     description: {
       pt: "Testes de qualidade para garantir software confiável e livre de regressões.",
       en: "Quality testing to ensure reliable, regression-free software.",
@@ -56,7 +47,6 @@ export const services: Service[] = [
   },
   {
     id: "automation",
-    icon: Workflow,
     title: { pt: "Automações", en: "Automation" },
     description: {
       pt: "Scripts e rotinas em Python para automatizar tarefas repetitivas e integrar sistemas.",

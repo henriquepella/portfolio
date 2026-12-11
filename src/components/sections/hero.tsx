@@ -1,170 +1,177 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, Download, Mail } from "lucide-react";
-import dynamic from "next/dynamic";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-import { useLocale } from "@/components/providers/locale-provider";
+import Image from "next/image";
+import { ArrowDown, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
+import { getDictionary } from "@/content/translations";
+import type { Locale } from "@/types/content";
 
-const ParticlesBackground = dynamic(
-  () =>
-    import("@/components/shared/particles-background").then(
-      (mod) => mod.ParticlesBackground,
-    ),
-  { ssr: false },
-);
+/** Corner registration marks around the portrait, like a print proof. */
+const marks = [
+  "-top-3 -left-3 border-t border-l",
+  "-top-3 -right-3 border-t border-r",
+  "-bottom-3 -left-3 border-b border-l",
+  "-right-3 -bottom-3 border-r border-b border-accent",
+];
 
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] as const },
-  },
-};
-
-export function Hero({ avatar }: { avatar: React.ReactNode }) {
-  const { dict, locale } = useLocale();
-  const reducedMotion = useReducedMotion();
-
-  const socialLinks = [
-    { label: "GitHub", href: siteConfig.links.github, icon: FaGithub },
-    { label: "LinkedIn", href: siteConfig.links.linkedin, icon: FaLinkedin },
-    { label: "Email", href: `mailto:${siteConfig.email}`, icon: Mail },
-    { label: "WhatsApp", href: siteConfig.links.whatsapp, icon: FaWhatsapp },
-  ];
+/**
+ * First screen: who, what, and the two actions, next to a framed portrait.
+ * The name still rises out of its masks, the portrait settles in with a
+ * transform only (it stays an LCP candidate), and with reduced motion all
+ * of it is static. Everything fits the first screen on common desktops.
+ */
+export function Hero({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const linkClass = "text-muted transition-colors hover:text-foreground";
+  // "Course, School, 2024–2027": the years go on their own, top right.
+  const education = dict.about.facts.educationValue;
+  const cut = education.lastIndexOf(", ");
 
   return (
     <section
       id="home"
-      className="relative flex min-h-svh items-center justify-center overflow-hidden"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden border-b border-border"
     >
-      {/* layered, very subtle background */}
-      <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-spotlight" />
-      <ParticlesBackground />
+      {/* Backdrop: a hairline grid fading out around the portrait and one
+          source of indigo light behind it. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_60%_75%_at_72%_45%,black,transparent)]" />
+        <div className="absolute top-1/2 right-[-12rem] size-[56rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] md:right-[-16rem]" />
+      </div>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 py-28 text-center sm:px-6"
-      >
-        <motion.div variants={item}>{avatar}</motion.div>
-
-        <motion.span
-          variants={item}
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-4 py-1.5 text-xs font-medium text-success"
-        >
-          <span className="relative flex size-2">
-            {!reducedMotion && (
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
-            )}
-            <span className="relative inline-flex size-2 rounded-full bg-success" />
-          </span>
-          {dict.hero.badge}
-        </motion.span>
-
-        <motion.h1
-          variants={item}
-          className="mt-6 text-5xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl"
-        >
-          {siteConfig.name.split(" ")[0]}{" "}
-          <span className="text-gradient-purple">
-            {siteConfig.name.split(" ").slice(1).join(" ")}
-          </span>
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mt-4 text-xl font-medium text-foreground/90 sm:text-2xl"
-        >
-          {dict.hero.role}
-        </motion.p>
-
-        <motion.p
-          variants={item}
-          className="mt-2 text-sm font-medium tracking-wide text-primary sm:text-base"
-        >
-          {dict.hero.tagline}
-        </motion.p>
-
-        <motion.p
-          variants={item}
-          className="mt-6 max-w-xl text-base text-muted-foreground text-balance sm:text-lg"
-        >
-          {dict.hero.description}
-        </motion.p>
-
-        <motion.div
-          variants={item}
-          className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
-        >
-          <Button
-            asChild
-            size="lg"
-            className="h-11 gap-2 px-6 text-sm glow-primary-sm hover:bg-primary-hover"
+      <div className="container-page grid grid-cols-1 items-center gap-x-6 gap-y-14 pt-10 pb-14 md:grid-cols-12 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
+        <div className="md:col-span-7">
+          <p
+            className="enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-label backdrop-blur-sm"
+            style={{ "--delay": "300ms" } as React.CSSProperties}
           >
-            <a href="#projetos">{dict.hero.viewProjects}</a>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="h-11 gap-2 px-6 text-sm"
-          >
-            <a href={siteConfig.cv[locale]} download>
-              <Download data-icon="inline-start" className="size-4" />
-              {dict.hero.downloadCv}
-            </a>
-          </Button>
-        </motion.div>
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 rounded-full bg-success ring-4 ring-success/15"
+            />
+            {dict.hero.status}
+          </p>
 
-        <motion.div variants={item} className="mt-10 flex items-center gap-2">
-          {socialLinks.map((social) => (
-            <Button
-              key={social.label}
-              asChild
-              variant="ghost"
-              size="icon-lg"
-              className="rounded-full text-muted-foreground hover:text-primary"
+          {/* Pull the cap H back onto the grid line: its side bearing reads as an indent at this size. */}
+          <h1 id="hero-title" className="mt-7 -ml-[0.06em] text-display md:mt-9">
+            <span className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]">
+              <span className="block">Henrique</span>
+            </span>
+            <span
+              className="mask-line -mb-[0.15em] block overflow-hidden pb-[0.15em]"
+              style={{ "--line": 1 } as React.CSSProperties}
             >
-              <a
-                href={social.href}
-                target={social.href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                aria-label={social.label}
-              >
-                <social.icon className="size-5" />
+              <span className="block">
+                Pella<span className="mask-dot inline-block text-accent">.</span>
+              </span>
+            </span>
+          </h1>
+
+          <div
+            className="enter mt-8 md:mt-10"
+            style={{ "--delay": "420ms" } as React.CSSProperties}
+          >
+            <p className="text-h3">{siteConfig.role[locale]}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-caption text-muted">
+              <MapPin aria-hidden="true" className="size-3.5" />
+              {siteConfig.location[locale]}
+            </p>
+            <p className="mt-5 max-w-[54ch] text-muted">{dict.hero.intro}</p>
+          </div>
+
+          <div
+            className="enter mt-8 flex flex-wrap items-center gap-3"
+            style={{ "--delay": "520ms" } as React.CSSProperties}
+          >
+            <Button asChild>
+              <a href="#projetos">
+                {dict.hero.primaryCta}
+                <ArrowDown
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover/button:translate-y-0.5"
+                />
               </a>
             </Button>
-          ))}
-        </motion.div>
-      </motion.div>
+            <Button asChild variant="secondary">
+              <a href={siteConfig.cv[locale]} download>
+                <Download aria-hidden="true" />
+                {dict.hero.resumeCta}
+                <span className="text-faint">{dict.common.pdf}</span>
+              </a>
+            </Button>
+          </div>
 
-      <motion.a
-        href="#sobre"
-        aria-label={dict.hero.scrollDown}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-muted-foreground transition-colors hover:text-primary"
-      >
-        <motion.span
-          animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="block"
-        >
-          <ArrowDown className="size-5" />
-        </motion.span>
-      </motion.a>
+          <ul
+            className="enter mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption"
+            style={{ "--delay": "600ms" } as React.CSSProperties}
+          >
+            <li>
+              <ExternalLink
+                href={siteConfig.links.github}
+                newTabLabel={dict.common.newTab}
+                className={linkClass}
+              >
+                GitHub
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink
+                href={siteConfig.links.linkedin}
+                newTabLabel={dict.common.newTab}
+                className={linkClass}
+              >
+                LinkedIn
+              </ExternalLink>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className={`inline-flex items-center gap-1.5 ${linkClass}`}
+              >
+                <Mail aria-hidden="true" className="size-3.5" />
+                {siteConfig.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[18rem] md:col-span-5 md:mr-0 md:max-w-[26rem]">
+          {marks.map((position) => (
+            <span
+              key={position}
+              aria-hidden="true"
+              className={`mark-in absolute size-5 border-border-strong ${position}`}
+            />
+          ))}
+
+          <figure className="photo-in group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-subtle shadow-[var(--frame-shadow)]">
+            {/* Source is a 640px square: the frame stays at most 416px wide. */}
+            <Image
+              src="/avatar.jpg"
+              alt={dict.about.portraitAlt}
+              fill
+              preload
+              sizes="(min-width: 768px) 416px, 288px"
+              className="object-cover grayscale-[0.85] transition-[filter] duration-700 group-hover:grayscale-0"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent"
+            />
+            <figcaption className="absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-md border border-white/15 bg-black/45 p-3 text-white backdrop-blur-md">
+              <GraduationCap aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-white/75" />
+              <span className="min-w-0 flex-1 text-caption leading-snug">
+                <span className="flex justify-between gap-3 text-label text-white/75">
+                  {dict.about.facts.education}
+                  <span className="tabular-nums">{education.slice(cut + 2)}</span>
+                </span>
+                {education.slice(0, cut)}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,186 +1,132 @@
-import type { IconType } from "react-icons";
-import type { LucideIcon } from "lucide-react";
-
 export type Locale = "pt" | "en";
 
 /** A value with one variant per supported locale. */
 export type Localized<T = string> = Record<Locale, T>;
 
-export interface Dictionary {
-  nav: {
-    home: string;
-    about: string;
-    experience: string;
-    projects: string;
-    skills: string;
-    contact: string;
-    downloadCv: string;
-  };
-  hero: {
-    badge: string;
-    role: string;
-    tagline: string;
-    description: string;
-    viewProjects: string;
-    downloadCv: string;
-    scrollDown: string;
-  };
-  about: {
-    eyebrow: string;
-    heading: string;
-    paragraphs: string[];
-    stats: {
-      projects: string;
-      years: string;
-      commits: string;
-      technologies: string;
-    };
-  };
-  timeline: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-    ongoing: string;
-    viewCertificate: string;
-  };
-  skills: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-    groups: {
-      solid: string;
-      learning: string;
-    };
-  };
-  projects: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-    viewCaseStudy: string;
-    about: string;
-    challenge: string;
-    solution: string;
-    learnings: string;
-    technologies: string;
-    github: string;
-    demo: string;
-    inDevelopment: string;
-  };
-  github: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-    contributions: string;
-    stats: string;
-    topLanguages: string;
-    streak: string;
-    viewProfile: string;
-    statLabels: {
-      repos: string;
-      followers: string;
-      stars: string;
-      commits: string;
-      pullRequests: string;
-    };
-  };
-  services: {
-    eyebrow: string;
-    heading: string;
-    description: string;
-  };
-  contact: {
-    eyebrow: string;
-    heading: string;
-    headingHighlight: string;
-    subtitle: string;
-    labels: {
-      email: string;
-      linkedin: string;
-      github: string;
-      whatsapp: string;
-      location: string;
-    };
-    locationValue: string;
-    form: {
-      name: string;
-      namePlaceholder: string;
-      email: string;
-      emailPlaceholder: string;
-      subject: string;
-      subjectPlaceholder: string;
-      message: string;
-      messagePlaceholder: string;
-      send: string;
-      sending: string;
-      success: string;
-      error: string;
-      validation: {
-        nameMin: string;
-        emailInvalid: string;
-        subjectMin: string;
-        messageMin: string;
-      };
-    };
-  };
-  footer: {
-    role: string;
-    rights: string;
-    quickLinks: string;
-    social: string;
-    backToTop: string;
-  };
-  a11y: {
-    toggleTheme: string;
-    toggleLanguage: string;
-    openMenu: string;
-    skipToContent: string;
-  };
+/* ------------------------------------------------------------------ */
+/* Projects                                                            */
+/* ------------------------------------------------------------------ */
+
+/** Where the work came from. Doubles as the filter on /projects. */
+export type ProjectCategory = "personal" | "freelance" | "academic";
+
+export type ProjectStatus = "completed" | "in-progress" | "archived";
+
+export interface ProjectImage {
+  /** Path under /public. */
+  src: string;
+  alt: Localized;
+  caption?: Localized;
+  /**
+   * Composed artwork (a diagram, a code card, an abstract cover) rather than
+   * a capture of the running software. The UI labels it as such, so it can
+   * never be mistaken for a real screenshot.
+   */
+  illustration?: boolean;
 }
 
-export interface Project {
-  id: string;
-  title: string;
-  description: Localized;
-  challenge: Localized;
-  solution: Localized;
-  learnings: Localized;
-  technologies: string[];
-  cover: string;
-  gallery: { src: string; alt: Localized }[];
-  /** Marks a work-in-progress project — shows an "in development" badge. */
-  status?: "in-progress";
-  /** Omit for private repositories — the GitHub button is hidden. */
-  githubUrl?: string;
-  demoUrl?: string;
+/**
+ * A schematic of how a system fits together, drawn by the site in place of
+ * a screenshot when none exists. Built only from what the project entry
+ * already says: never add a layer the owner has not described.
+ */
+export interface ArchitectureDiagram {
+  /** Left to right: what the user sees, the server, the data. */
+  layers: { title: Localized; stack: string; items: Localized<string[]> }[];
+  /** A third-party service the server calls. */
+  external?: { title: Localized; note: Localized };
 }
+
+/**
+ * One entry in src/content/projects.ts. Every optional field maps to a
+ * case-study section that is simply omitted when the field is absent:
+ * never fill one with guesses.
+ */
+export interface Project {
+  /** URL segment: /[locale]/projects/[slug]. Must be unique. */
+  slug: string;
+  title: Localized;
+  /** One line, shown under the title everywhere. */
+  summary: Localized;
+  /** Overview paragraph for the case study. */
+  description: Localized;
+  category: ProjectCategory;
+  technologies: string[];
+  /** Shown in "Selected work" on the home page (first three by `order`). */
+  featured: boolean;
+  /** Ascending sort order across the site. */
+  order: number;
+  year?: number;
+  status: ProjectStatus;
+  /** `draft` hides the project from every public page, sitemap included. */
+  visibility: "public" | "draft";
+  /**
+   * Identity color (hex) for the project's panels and markers. Decorative
+   * only, never used for text.
+   */
+  accent?: string;
+  /** Omit until real images exist: the UI shows a labelled placeholder. */
+  cover?: ProjectImage;
+  /** Drawn instead of the placeholder when there is no cover. */
+  diagram?: ArchitectureDiagram;
+  gallery: ProjectImage[];
+  /** Omit for private repositories, a 404 link costs more than no link. */
+  repositoryUrl?: string;
+  demoUrl?: string;
+  /** Individual responsibilities. Matters most on team projects. */
+  role?: Localized;
+  context?: Localized;
+  problem?: Localized;
+  solution?: Localized;
+  architecture?: Localized;
+  features?: Localized<string[]>;
+  decisions?: Localized<string[]>;
+  challenges?: Localized<string[]>;
+  /** Verifiable outcomes only: never invented metrics. */
+  results?: Localized<string[]>;
+  learnings?: Localized;
+}
+
+/* ------------------------------------------------------------------ */
+/* Timeline, skills, services                                          */
+/* ------------------------------------------------------------------ */
+
+/** Keeps freelance work visibly apart from education. */
+export type TimelineKind = "freelance" | "degree" | "exchange" | "school" | "course";
 
 export interface TimelineItem {
   id: string;
-  year: string;
+  kind: TimelineKind;
   period: Localized;
   title: Localized;
   place: Localized;
   ongoing?: boolean;
-  /** Optional attached image (e.g., a diploma) opened in a lightbox on click. */
-  image?: { src: string; alt: Localized };
+  /** One or two plain sentences, taken from what the site already says. */
+  description?: Localized;
+  /** Case study that came out of this entry. */
+  projectSlug?: string;
+  /** Optional attached document (e.g. a diploma) opened in a lightbox. */
+  image?: { src: string; alt: Localized; width: number; height: number };
 }
 
-export interface Skill {
-  name: string;
-  icon: IconType;
-  color: string;
+/** The owner's own self-assessment, as written on the résumé. */
+export type SkillLevel = "intermediate" | "basic";
+
+export interface SkillCategory {
+  id: "backend" | "frontend" | "tools";
+  /** A group without `level` is listed without one (the résumé gives none). */
+  groups: { level?: SkillLevel; items: string[] }[];
 }
 
-export interface SkillGroup {
-  id: "solid" | "learning";
-  icon: LucideIcon;
-  skills: Skill[];
+/** One tile of the home page's technology overview. */
+export interface StackArea {
+  id: "frontend" | "backend" | "data" | "engineering";
+  /** Each technology with the slugs of the projects that used it. */
+  items: { name: string; projects: string[] }[];
 }
 
 export interface Service {
   id: string;
-  icon: LucideIcon;
   title: Localized;
   description: Localized;
 }
-

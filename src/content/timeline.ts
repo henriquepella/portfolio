@@ -1,53 +1,71 @@
 import type { TimelineItem } from "@/types/content";
 
-/** Reverse-chronological — most recent first. */
+/** Reverse-chronological: most recent first. */
 export const timeline: TimelineItem[] = [
   {
     id: "aldino-freelance",
-    year: "2025",
-    period: { pt: "Fev 2025 – Concluído", en: "Feb 2025 – Completed" },
+    kind: "freelance",
+    period: { pt: "Fev – Mar 2025", en: "Feb – Mar 2025" },
     title: {
-      pt: "Desenvolvedor Freelancer — Projeto Aldino",
-      en: "Freelance Developer — Aldino Project",
+      pt: "Desenvolvedor freelancer, Projeto Aldino",
+      en: "Freelance developer, Aldino Project",
     },
     place: {
-      pt: "Análise Geoespacial · Remoto",
-      en: "Geospatial Analysis · Remote",
+      pt: "Análise geoespacial, remoto",
+      en: "Geospatial analysis, remote",
     },
+    description: {
+      pt: "Sistema em Python que processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
+      en: "Python system that processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
+    },
+    projectSlug: "aldino",
   },
   {
     id: "puc-campinas",
-    year: "2024",
+    kind: "degree",
     period: { pt: "2024 – 2027", en: "2024 – 2027" },
     title: {
       pt: "Bacharelado em Engenharia de Software",
       en: "B.Sc. in Software Engineering",
     },
-    place: { pt: "PUC Campinas", en: "PUC Campinas" },
+    place: { pt: "PUC-Campinas", en: "PUC-Campinas" },
     ongoing: true,
+    description: {
+      pt: "Conclusão prevista para dezembro de 2027. Projetos integradores em equipe, entre eles DemandaTrack, Fut360 e Registro de Riscos.",
+      en: "Expected to finish in December 2027. Team integrative projects, including DemandaTrack, Fut360 and Risk Reporter.",
+    },
   },
   {
     id: "intercambio-eua",
-    year: "2023",
+    kind: "exchange",
     period: { pt: "2022 – 2023", en: "2022 – 2023" },
     title: {
-      pt: "Intercâmbio — Senior Year Graduation",
-      en: "Exchange Program — Senior Year Graduation",
+      pt: "Intercâmbio, Senior Year Graduation",
+      en: "Exchange program, Senior Year Graduation",
     },
-    place: { pt: "Lassen High School, EUA", en: "Lassen High School, USA" },
+    place: {
+      pt: "Lassen High School, Califórnia, EUA",
+      en: "Lassen High School, California, USA",
+    },
+    description: {
+      pt: "Um ano de ensino médio na Califórnia, concluído com o diploma da Lassen High School.",
+      en: "A year of high school in California, completed with a Lassen High School diploma.",
+    },
     image: {
       src: "/timeline/lassen-diploma.jpg",
       alt: {
         pt: "Diploma de conclusão do Lassen High School",
         en: "Lassen High School graduation diploma",
       },
+      width: 1600,
+      height: 1217,
     },
   },
   {
     id: "ensino-medio",
-    year: "2021",
+    kind: "school",
     period: { pt: "2018 – 2021", en: "2018 – 2021" },
-    title: { pt: "Ensino Médio", en: "High School" },
+    title: { pt: "Ensino médio", en: "High school" },
     place: {
       pt: "Anglo São João da Boa Vista",
       en: "Anglo São João da Boa Vista",
@@ -55,12 +73,17 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "curso-ingles",
-    year: "2017",
+    kind: "course",
     period: { pt: "2017 – 2021", en: "2017 – 2021" },
-    title: { pt: "Curso de Inglês", en: "English Course" },
+    title: { pt: "Curso de inglês", en: "English course" },
     place: {
       pt: "America São João da Boa Vista",
       en: "America São João da Boa Vista",
     },
   },
 ];
+
+/** The home page shows only what a recruiter scans for first. */
+export const timelineHighlights = timeline.filter((item) =>
+  ["freelance", "degree", "exchange"].includes(item.kind),
+);
