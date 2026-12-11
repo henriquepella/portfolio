@@ -75,6 +75,10 @@ export interface Project {
   demoUrl?: string;
   /** Individual responsibilities. Matters most on team projects. */
   role?: Localized;
+  contribution?: {
+    description: Localized;
+    links?: { href: string; label: Localized }[];
+  };
   context?: Localized;
   problem?: Localized;
   solution?: Localized;

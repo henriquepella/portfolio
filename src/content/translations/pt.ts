@@ -154,6 +154,7 @@ export const pt = {
       overview: "Visão geral",
       context: "Contexto",
       role: "Responsabilidades",
+      contribution: "Minha contribuição",
       problem: "Problema",
       solution: "Solução",
       architecture: "Arquitetura",

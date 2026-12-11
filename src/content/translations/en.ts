@@ -150,6 +150,7 @@ export const en: Dictionary = {
       overview: "Overview",
       context: "Context",
       role: "Responsibilities",
+      contribution: "My contribution",
       problem: "Problem",
       solution: "Solution",
       architecture: "Architecture",

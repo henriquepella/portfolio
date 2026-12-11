@@ -177,6 +177,23 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
 
+          {project.contribution ? (
+            <Block title={t.sections.contribution}>
+              <p>{project.contribution.description[locale]}</p>
+              {project.contribution.links?.length ? (
+                <ul className="mt-4">
+                  {project.contribution.links.map(({ href, label }) => (
+                    <li key={href}>
+                      <ExternalLink href={href} newTabLabel={dict.common.newTab} className="link">
+                        {label[locale]}
+                      </ExternalLink>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Block>
+          ) : null}
+
           {paragraphs.map(([label, value]) =>
             value ? (
               <Block key={label} title={label}>

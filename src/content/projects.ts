@@ -144,9 +144,29 @@ export const projects: Project[] = [
       pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Equipe de cinco pessoas, com trabalho organizado em branches, pull requests e GitHub Projects.",
       en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Team of five, with work organized through branches, pull requests and GitHub Projects.",
     },
-    role: {
-      pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no banco. Também implementei a validação de prazo com uma API externa de feriados e as telas de login e cadastro de usuário.",
-      en: "I built the routes for request details, comments and editing (GET and PATCH /demandas/:id), with role-based permissions, status rules and an automatic history in the database. I also implemented deadline validation against an external holidays API and the login and sign-up screens.",
+    contribution: {
+      description: {
+        pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no Oracle. Também implementei a validação de prazo com uma API externa de feriados e contribuí nas telas de login e cadastro.",
+        en: "I built the routes for request details, comments and editing (GET and PATCH /demandas/:id), with role-based permissions, status rules and automatic history in Oracle. I also implemented deadline validation using an external holidays API and contributed to the login and sign-up screens.",
+      },
+      links: [
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/69",
+          label: { pt: "PR #69: detalhes e comentários", en: "PR #69: request details and comments" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/76",
+          label: { pt: "PR #76: edição e histórico no Oracle", en: "PR #76: request editing and history in Oracle" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/57",
+          label: { pt: "PR #57: tela de cadastro", en: "PR #57: sign-up screen" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/58",
+          label: { pt: "PR #58: ajustes nas telas de login e cadastro", en: "PR #58: login and sign-up screen updates" },
+        },
+      ],
     },
     technologies: [
       "Node.js",
@@ -394,6 +414,12 @@ export const projects: Project[] = [
     learnings: {
       pt: "Modelagem de banco de dados relacional, arquitetura em camadas, integração Java + JDBC e trabalho em equipe com metodologia ágil em um projeto de ciclo completo.",
       en: "Relational database modeling, layered architecture, Java + JDBC integration and agile teamwork on a full-cycle project.",
+    },
+    contribution: {
+      description: {
+        pt: "Implementei relatórios de gestão esportiva com filtros por data e categoria e geração de PDF em Java e Spring Boot. Integrei as consultas ao banco de dados e desenvolvi a tela de relatórios para consultar e exportar os resultados.",
+        en: "I implemented sports management reports with date and category filters and PDF generation using Java and Spring Boot. I integrated the database queries and built the reporting screen for viewing and exporting the results.",
+      },
     },
     technologies: ["Java", "Swing", "MySQL", "JDBC"],
     // A classmate's name and avatar were painted out of the header of every
