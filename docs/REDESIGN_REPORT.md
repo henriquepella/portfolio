@@ -235,8 +235,8 @@ Uma entrada em `src/content/projects.ts` e as imagens em `public/projects/<slug>
 
 ## 17. Branch e estado do git
 
-- Branch: `redesign/v2`, só local. A V2.1 (seção 20) é o commit mais recente.
-- `main` não foi tocada. Nada foi enviado (push), mesclado ou publicado.
+- Branch: `redesign/v2`, enviada ao GitHub em 10/12/2026 com a V2.2 (seção 21). O CI passou e a Vercel criou um preview protegido por login (Vercel Authentication) e marcado `noindex`.
+- `main` não foi tocada (local e remota em `55a595b`). Nada foi mesclado nem publicado em produção.
 - Árvore de trabalho limpa depois do commit desta documentação.
 - `core.autocrlf=input` foi definido só neste repositório, porque o global (`true`) marcava todos os arquivos como alterados.
 
@@ -244,7 +244,7 @@ Uma entrada em `src/content/projects.ts` e as imagens em `public/projects/<slug>
 
 ### Ações
 
-1. **Enviar `redesign/v2` ao GitHub.** Isso roda o CI e cria um preview na Vercel. Não afeta produção.
+1. ~~Enviar `redesign/v2` ao GitHub.~~ Feito na V2.2: CI verde e preview criado.
 2. **Testar o formulário no preview** com um envio real (seção 14).
 3. **Abrir PR e fazer merge em `main`.** Isso publica em produção.
 4. Opcional: criar `FORMSUBMIT_ID` na Vercel com o mesmo valor de `NEXT_PUBLIC_FORMSUBMIT_ID`.
@@ -257,7 +257,7 @@ Não inventei nada. Onde as fontes divergiam, segui o currículo atualizado, ou 
 |---|---|---|
 | 1 | **LinkedIn** | O site usa `linkedin.com/in/henrique-aguiar-de-souza-pella-16009b328` (o link real do currículo antigo). O currículo novo mostra o texto `linkedin.com/in/henriquepella`, sem link. Qual é o certo? O LinkedIn bloqueia verificação automática |
 | 2 | **Currículo em inglês** | `Resume_Henrique_Pella_EN.pdf` é o antigo: não tem o DemandaTrack, e níveis e disponibilidade estão desatualizados |
-| 3 | **Capturas do Fut360** | Mostram nomes e RAs de colegas. Recomendo trocar ou borrar antes de publicar. A tecnologia também diverge: o projeto diz Java Swing + MySQL, as telas parecem web e o currículo fala em APIs REST |
+| 3 | **Capturas do Fut360** | Nomes e RAs removidos na V2.2 (seção 21); as versões antigas seguem na `main` até o merge. Continua em aberto: a tecnologia diverge: o projeto diz Java Swing + MySQL, as telas parecem web e o currículo fala em APIs REST |
 | 4 | **Destaques da home** | Fluxo, DemandaTrack, Aldino. O Fluxo não está no currículo novo e usa NestJS, Prisma e DDD, acima dos níveis declarados. Mantém como primeiro destaque? |
 | 5 | **Cargo** | "Desenvolvedor de software" em vez de "Software Engineer" da V1 |
 | 6 | **Serviços** em Contato | Citam Spring Boot, procedures e triggers em Oracle, e QA, que não estão nas tecnologias do currículo. Vieram da V1; mantenho, ajusto ou removo? |
@@ -269,8 +269,8 @@ Não inventei nada. Onde as fontes divergiam, segui o currículo atualizado, ou 
 
 ## 19. Recomendações
 
-1. Resolver os itens 1, 2 e 3 da tabela acima antes de publicar: link errado, currículo desatualizado e dados de terceiros são os únicos que podem prejudicar.
-2. Medir no PageSpeed Insights do preview. Se o mobile da home ficar abaixo de 90, o próximo passo é carregar o diálogo do menu mobile só quando ele for aberto.
+1. Resolver os itens 1 e 2 da tabela acima antes de publicar: link errado e currículo desatualizado são os que ainda podem prejudicar (os dados de terceiros do item 3 já saíram das capturas).
+2. Medir no PageSpeed Insights em produção, depois do merge (o preview é protegido por login). Localmente, com o Lighthouse 13, o celular fica perto de 80 por tempo de bloqueio do JavaScript. Se ficar abaixo de 90 em produção, o próximo passo é carregar o diálogo do menu mobile só quando ele for aberto.
 3. Escrever as responsabilidades dos projetos sem elas. É o que um recrutador mais procura num estudo de caso.
 4. Se o spam aparecer, trocar o rate limit em memória por Vercel KV ou Upstash.
 5. Com domínio próprio, definir `NEXT_PUBLIC_SITE_URL` e enviar o sitemap ao Google Search Console.
@@ -371,7 +371,11 @@ Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px 
 | `npm run lint` | 0 problemas |
 | `npm run build` | OK, 30 rotas estáticas |
 | `npm test` | 89 passaram, 1 pulado de propósito. Com 3 workers; com o padrão (6) e o servidor de desenvolvimento aberto ao lado, alguns testes estouraram o tempo de 30s por carga da máquina e passaram ao rodar de novo |
-| Lighthouse `/pt` | Acessibilidade, boas práticas e SEO 100 em todas as rodadas. Desempenho não comparável: a máquina estava sob carga (índice de benchmark do Lighthouse entre 197 e 740; na medição da V2.1 era 2263) e cada rodada saiu pior que a anterior (celular 47 e depois 33, desktop 72). O JavaScript enviado é o mesmo da V2.1 (178 KB) e o chunk do React demorou 2,8× mais, a mesma proporção da queda do benchmark. Refazer no preview da Vercel ou no PageSpeed Insights antes de publicar |
+| GitHub Actions | Verde no push de `redesign/v2` (`b85309e`): `npm ci`, lint, typecheck, build e testes end-to-end em Ubuntu limpo |
+| Preview da Vercel | Criado automaticamente pelo push. Protegido por Vercel Authentication (só abre logado na conta) e servido com `X-Robots-Tag: noindex` |
+| Links | As 22 páginas do sitemap percorridas: 26 links internos, nenhum quebrado, nenhuma âncora sem destino, nenhuma imagem sem `alt`. Os repositórios externos existem e são públicos |
+| Traduções | 172 chaves em PT e em EN, nenhuma faltando; os textos iguais nos dois idiomas são nomes próprios ou termos que não mudam (Freelance, Status, LinkedIn) |
+| Lighthouse `/pt` | Acessibilidade, boas práticas e SEO 100 em todas as rodadas. Desempenho medido com a máquina ociosa, alternando V2.1 e V2.2 nas mesmas condições: celular 78 (TBT 957 ms) contra 79 (TBT 938 ms), medianas de 3 rodadas; LCP 1,4 s nas duas. Sem regressão. O 93 registrado na V2.1 usou outra versão do Lighthouse (12.8.2, agora 13.8.0) e do Chrome, por isso não serve de comparação. Desktop variou demais com a carga da máquina (62 a 92 nas duas versões). O preview é protegido, então o PageSpeed Insights não consegue medi-lo; vale medir depois do merge, já em produção |
 | Navegador | Capturas em 1440, 1920, 768 e 390, claro e escuro, PT e EN; nenhuma página vaza horizontalmente |
 | Interações | Ponteiro e foco de teclado no bento, hover do projeto, copiar e-mail (área de transferência conferida), movimento reduzido sem nenhuma animação rodando; console sem erros nem avisos nos dois temas |
 
@@ -380,3 +384,6 @@ Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px 
 - **Capturas do Fluxo.** O recorte e o quadrado sobre o selo do Next.js são remendos. Capturas novas feitas no build de produção, na mesma proporção da moldura (cerca de 16:9), ficam melhores e dispensam os dois.
 - **Versões antigas do Fut360.** As telas com nomes e RAs continuam na `main` (e no site em produção, que sai da `main`) até o merge, e no histórico do git depois dele. Apagar do histórico exige reescrevê-lo e um force push, o que só faço com autorização explícita.
 - **Banco do DemandaTrack.** O repositório usa Oracle (`sqlplus`, `xepdb1` no README). O site diz "SQL" e "Banco SQL", o que está certo, mas "Oracle" seria mais específico se você quiser citar no texto.
+- **Capturas novas na pasta.** 65 imagens novas apareceram em `public/projects/` durante esta etapa (Aldino com mapas, LISA e relatório em PDF; Fluxo; Fut360; Registro de Riscos; Biblioteca), sem estarem no git. Não entraram em nenhum commit nem no preview. Usá-las no site exige revisar dados pessoais em cada uma, escrever texto alternativo e legenda em PT e EN e reduzir o peso (25 MB no total).
+- **Aldino.** A galeria continua vazia de propósito: nenhuma imagem fictícia. As capturas reais acima podem preenchê-la.
+- **Formulário de contato.** Falta um envio real a partir do preview (seção 14).
