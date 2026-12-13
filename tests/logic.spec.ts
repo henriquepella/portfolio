@@ -5,6 +5,8 @@ import { featuredProjects, projects, publicProjects } from "@/content/projects";
 import { HONEYPOT_FIELD, contactLimits, validateContact } from "@/lib/contact";
 import { getGithubProfile } from "@/lib/github";
 import { siteConfig } from "@/content/site";
+import { timeline } from "@/content/timeline";
+import { getDictionary } from "@/content/translations";
 
 // Pure logic, no browser: content invariants, the shared contact validator
 // and the GitHub fallback (its fetch runs on the server, out of reach of
@@ -80,6 +82,16 @@ test.describe("résumés", () => {
       expect(pdf).not.toMatch(/_vercel_share|x-vercel-protection-bypass/);
     });
   }
+});
+
+// Owner's request: no em/en dashes or spaced hyphens as punctuation in any
+// visible text, site or résumés. Hyphens inside words are fine.
+test("visible text uses no dash punctuation", () => {
+  const site = JSON.stringify([projects, timeline, getDictionary("pt"), getDictionary("en"), siteConfig]);
+  const resume = readFileSync(join("resume", "content.mjs"), "utf8");
+  const dash = /.{0,30}(?:[\u2013\u2014]| - ).{0,30}/g;
+  expect(site.match(dash)).toBeNull();
+  expect(resume.match(dash)).toBeNull();
 });
 
 test.describe("résumés, client experience", () => {

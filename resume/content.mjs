@@ -14,7 +14,7 @@ export const person = {
 export const resumes = {
   pt: {
     file: "Curriculo_Henrique_Pella_PT",
-    docTitle: "Henrique Aguiar de Souza Pella - Currículo",
+    docTitle: "Currículo de Henrique Aguiar de Souza Pella",
     title: "Desenvolvedor de Software Full Stack",
     location: "Campinas, SP, Brasil",
     portfolioLabel: "Portfólio",
@@ -57,7 +57,7 @@ export const resumes = {
         role: "Desenvolvedor freelancer",
         org: "Plataforma de Análise Geoespacial e Geoestatística",
         place: "Remoto",
-        period: "fev 2025 – mar 2025",
+        period: "fev 2025 a mar 2025",
         bullets: [
           "Desenvolvi o sistema completo: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
           "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base.",
@@ -123,9 +123,9 @@ export const resumes = {
     ],
     // Word for word from the previous résumé.
     education: [
-      { degree: "Bacharelado em Engenharia de Software", school: "PUC-Campinas, Campinas - SP", period: "2024 - 2027 (previsão)" },
-      { degree: "Ensino Médio Internacional", school: "Lassen High School, Califórnia - EUA", period: "2022 - 2023" },
-      { degree: "Ensino Médio", school: "Colégio Anglo, São João da Boa Vista - SP", period: "2019 - 2021" },
+      { degree: "Bacharelado em Engenharia de Software", school: "PUC-Campinas, Campinas, SP", period: "2024 a 2027 (previsão)" },
+      { degree: "Ensino Médio Internacional", school: "Lassen High School, Califórnia, EUA", period: "2022 a 2023" },
+      { degree: "Ensino Médio", school: "Colégio Anglo, São João da Boa Vista, SP", period: "2019 a 2021" },
     ],
     languages: "Português: Nativo · Inglês: Avançado",
     availability:
@@ -133,7 +133,7 @@ export const resumes = {
   },
   en: {
     file: "Resume_Henrique_Pella_EN",
-    docTitle: "Henrique Aguiar de Souza Pella - Résumé",
+    docTitle: "Résumé of Henrique Aguiar de Souza Pella",
     title: "Full-Stack Software Developer",
     location: "Campinas, SP, Brazil",
     portfolioLabel: "Portfolio",
@@ -176,7 +176,7 @@ export const resumes = {
         role: "Freelance Developer",
         org: "Geospatial and Geostatistical Analysis Platform",
         place: "Remote",
-        period: "Feb 2025 – Mar 2025",
+        period: "Feb 2025 to Mar 2025",
         bullets: [
           "Built the whole system: data import and validation, the analysis engine, the API and report generation.",
           "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics.",
@@ -242,9 +242,9 @@ export const resumes = {
     ],
     // Word for word from the previous résumé.
     education: [
-      { degree: "Bachelor's Degree in Software Engineering", school: "PUC Campinas – Brazil", period: "Jan 2024 – Dec 2027 · In progress" },
-      { degree: "International High School", school: "Lassen High School – California, USA", period: "Jun 2022 – Jun 2023" },
-      { degree: "High School", school: "Colégio Anglo – São João da Boa Vista, Brazil", period: "2019 – 2021" },
+      { degree: "Bachelor's Degree in Software Engineering", school: "PUC Campinas, Brazil", period: "Jan 2024 to Dec 2027 · In progress" },
+      { degree: "International High School", school: "Lassen High School, California, USA", period: "Jun 2022 to Jun 2023" },
+      { degree: "High School", school: "Colégio Anglo, São João da Boa Vista, Brazil", period: "2019 to 2021" },
     ],
     languages: "Portuguese: Native · English: Advanced",
     availability:
