@@ -13,7 +13,8 @@ export type Localized<T = string> = Record<Locale, T>;
  * for every project to be presented the same way.
  */
 
-export type ProjectStatus = "completed" | "in-progress" | "archived";
+/** in-validation: built, under review by the client, not published yet. */
+export type ProjectStatus = "completed" | "in-progress" | "in-validation" | "archived";
 
 export interface ProjectImage {
   /** Path under /public. */
@@ -94,6 +95,8 @@ export interface Project {
   video?: ProjectVideo;
   /** Omit for private repositories, a 404 link costs more than no link. */
   repositoryUrl?: string;
+  /** Client work whose source stays private: the case study says so, plainly. */
+  privateSource?: boolean;
   demoUrl?: string;
   /** Individual responsibilities. Matters most on team projects. */
   role?: Localized;

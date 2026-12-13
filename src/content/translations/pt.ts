@@ -123,10 +123,12 @@ export const pt = {
     status: {
       completed: "Concluído",
       "in-progress": "Em desenvolvimento",
+      "in-validation": "Em validação",
       archived: "Arquivado",
     },
     caseStudy: "Ler estudo de caso",
     repository: "Código-fonte",
+    privateSource: "Código-fonte privado por confidencialidade do cliente.",
     demo: "Demonstração",
     illustration: "Ilustração",
     synthetic: "Dados sintéticos",
@@ -176,7 +178,7 @@ export const pt = {
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
       "Sou desenvolvedor de software e curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho do banco de dados à interface, com TypeScript, Python e Java.",
-      "Em 2025, como freelancer, desenvolvi para um cliente um sistema em Python que transforma planilhas de dados georreferenciados em análises espaciais, mapas e relatórios técnicos em PDF. Na faculdade, desenvolvo em equipe nos projetos integradores, com branches e pull requests: no DemandaTrack, fiz as rotas de detalhes, comentários e edição de demandas.",
+      "Em 2025, como freelancer, desenvolvi para um cliente um sistema em Python que transforma planilhas de dados georreferenciados em análises espaciais, mapas e relatórios técnicos em PDF. Em 2026, também como freelancer, desenvolvi o site da Aquacultura Brasil e o site com painel administrativo da LP Veículos, os dois em validação com os clientes. Na faculdade, desenvolvo em equipe nos projetos integradores, com branches e pull requests: no DemandaTrack, fiz as rotas de detalhes, comentários e edição de demandas.",
       "Antes da graduação, cursei o último ano do ensino médio na Lassen High School, na Califórnia, e me formei lá. Estudar e conviver em inglês todos os dias me deixou à vontade para ler documentação, escrever e conversar sobre trabalho técnico nesse idioma.",
       "Busco oportunidades em desenvolvimento de software, no back-end, no front-end ou em dados.",
     ],

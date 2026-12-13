@@ -2,6 +2,59 @@ import type { TimelineItem } from "@/types/content";
 
 /** Reverse-chronological: most recent first. */
 export const timeline: TimelineItem[] = [
+  // Months not confirmed yet: "2026" only, never a guessed start or end.
+  {
+    id: "aquacultura-brasil-freelance",
+    kind: "freelance",
+    period: { pt: "2026", en: "2026" },
+    title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
+    place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
+    ongoing: true,
+    description: {
+      pt: "Site institucional e catálogo de espécies de uma empresa de piscicultura e serviços ambientais, em homologação com a empresa.",
+      en: "Institutional website and species catalog for a fish farming and environmental services company, in client acceptance review.",
+    },
+    highlights: {
+      pt: [
+        "Catálogo de 36 espécies com busca, filtros e pedido pelo WhatsApp com a espécie já escrita.",
+        "Formulário de proposta técnica para usinas, prefeituras e consultorias, com campos por tipo de demanda.",
+        "Especificação, integração, revisão e validação com testes automatizados, em desenvolvimento assistido por IA.",
+      ],
+      en: [
+        "36-species catalog with search, filters and WhatsApp requests with the species already written.",
+        "Technical proposal form for power plants, city governments and consultancies, with fields per type of request.",
+        "Specification, integration, review and validation with automated tests, in AI-assisted development.",
+      ],
+    },
+    stack: ["Astro", "TypeScript", "Playwright"],
+    projectSlug: "aquacultura-brasil",
+  },
+  {
+    id: "lp-veiculos-freelance",
+    kind: "freelance",
+    period: { pt: "2026", en: "2026" },
+    title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
+    place: { pt: "LP Veículos", en: "LP Veículos" },
+    ongoing: true,
+    description: {
+      pt: "Site e painel administrativo de uma revenda de veículos, na auditoria final antes da hospedagem.",
+      en: "Website and admin panel for a vehicle dealership, in its final audit before hosting.",
+    },
+    highlights: {
+      pt: [
+        "Estoque com filtros e página de cada veículo com galeria de fotos e contato pelo WhatsApp.",
+        "Painel para a loja cadastrar veículos, enviar e ordenar fotos, publicar e marcar como vendido.",
+        "Especificação, integração, revisão e validação com testes automatizados, em desenvolvimento assistido por IA.",
+      ],
+      en: [
+        "Inventory with filters and a page per vehicle with a photo gallery and WhatsApp contact.",
+        "Panel where the store adds vehicles, uploads and orders photos, publishes and marks them as sold.",
+        "Specification, integration, review and validation with automated tests, in AI-assisted development.",
+      ],
+    },
+    stack: ["Node.js", "JavaScript", "sharp"],
+    projectSlug: "lp-veiculos",
+  },
   {
     id: "geoespacial-freelance",
     kind: "freelance",
@@ -80,8 +133,8 @@ export const timeline: TimelineItem[] = [
     period: { pt: "2019 a 2021", en: "2019 to 2021" },
     title: { pt: "Ensino médio", en: "High school" },
     place: {
-      pt: "Anglo São João da Boa Vista",
-      en: "Anglo São João da Boa Vista",
+      pt: "Colégio Anglo, São João da Boa Vista",
+      en: "Colégio Anglo, São João da Boa Vista",
     },
   },
   {

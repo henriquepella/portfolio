@@ -46,21 +46,21 @@ function html(locale) {
 <title>${esc(r.docTitle)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block">
 <style>
-  @page { size: A4; margin: 9mm 13mm; }
+  @page { size: A4; margin: 7.5mm 13mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.7pt/1.3 Geist, Arial, sans-serif; color: #1f2430; font-variant-ligatures: none; }
+  body { margin: 0; font: 8.4pt/1.25 Geist, Arial, sans-serif; color: #1f2430; font-variant-ligatures: none; }
   a { color: inherit; text-decoration: none; }
   h1 { margin: 0; font-size: 19pt; line-height: 1.15; font-weight: 600; color: #11131a; }
   .title { margin: 2pt 0 3pt; font-size: 11pt; font-weight: 500; color: #4f46e5; }
   .contact { color: #4b5160; font-size: 8.6pt; }
   .contact a { color: #3730a3; }
-  h2 { margin: 6.5pt 0 2.5pt; padding-bottom: 1pt; border-bottom: 0.6pt solid #d6d8e1; font-size: 10pt; font-weight: 600; color: #4f46e5; }
+  h2 { margin: 5.5pt 0 2pt; padding-bottom: 1pt; border-bottom: 0.6pt solid #d6d8e1; font-size: 10pt; font-weight: 600; color: #4f46e5; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 10pt; }
   .row strong { font-weight: 600; color: #11131a; }
   .row strong a { color: #11131a; }
   .when { flex: none; color: #4b5160; }
-  .item { margin-top: 3pt; break-inside: avoid; }
+  .item { margin-top: 2pt; break-inside: avoid; }
   .stack { color: #4b5160; }
   ul { margin: 1pt 0 0; padding-left: 11pt; }
   li { margin: 0.5pt 0; }
@@ -83,7 +83,7 @@ function html(locale) {
 ${r.experience
   .map(
     (e) => `<div class="item">
-  <div class="row"><strong>${esc(e.role)} · ${esc(e.org)}</strong><span class="when">${esc(e.place)} · ${esc(e.period)}</span></div>
+  <div class="row"><strong>${esc(e.role)} · ${e.slug ? link(projectUrl(e.slug), e.org) : esc(e.org)}</strong><span class="when">${e.place ? `${esc(e.place)} · ` : ""}${esc(e.period)}</span></div>
   <ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
   <p class="stack">${esc(r.stackLabel)}: ${esc(e.stack)}</p>
 </div>`,
@@ -149,7 +149,7 @@ async function docx(locale, dir) {
     para([text(r.summary)]),
     heading(h.experience),
     ...r.experience.flatMap((e) => [
-      para([text(`${e.role} · ${e.org}`, { bold: true }), text(`  ${e.place} · ${e.period}`)]),
+      para([text(`${e.role} · ${e.org}`, { bold: true }), text(`  ${e.place ? `${e.place} · ` : ""}${e.period}`)]),
       ...e.bullets.map((b) => para([text(b)], { bullet: { level: 0 } })),
       para([text(`${r.stackLabel}: ${e.stack}`, { color: "4B5160" })]),
     ]),

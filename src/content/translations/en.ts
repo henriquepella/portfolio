@@ -119,10 +119,12 @@ export const en: Dictionary = {
     status: {
       completed: "Completed",
       "in-progress": "In development",
+      "in-validation": "In validation",
       archived: "Archived",
     },
     caseStudy: "Read case study",
     repository: "Source code",
+    privateSource: "Source code private for client confidentiality.",
     demo: "Live demo",
     illustration: "Illustration",
     synthetic: "Synthetic data",
@@ -172,7 +174,7 @@ export const en: Dictionary = {
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
       "I'm a software developer studying Software Engineering at PUC-Campinas, expected to graduate in December 2027. I work from the database to the interface, with TypeScript, Python and Java.",
-      "In 2025, as a freelancer, I built a Python system for a client that turns spreadsheets of georeferenced data into spatial analyses, maps and technical PDF reports. At university I build software in teams on the integrative projects, using branches and pull requests: on DemandaTrack, I wrote the routes for request details, comments and editing.",
+      "In 2025, as a freelancer, I built a Python system for a client that turns spreadsheets of georeferenced data into spatial analyses, maps and technical PDF reports. In 2026, also as a freelancer, I built the Aquacultura Brasil website and the LP Veículos website and admin panel, both now in client review. At university I build software in teams on the integrative projects, using branches and pull requests: on DemandaTrack, I wrote the routes for request details, comments and editing.",
       "Before university, I spent my senior year of high school at Lassen High School in California and graduated there. Studying and living in English every day left me comfortable reading documentation, writing and talking about technical work in English.",
       "I'm looking for opportunities in software development, on the back end, the front end or in data.",
     ],

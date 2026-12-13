@@ -82,6 +82,19 @@ test.describe("résumés", () => {
   }
 });
 
+test.describe("résumés, client experience", () => {
+  for (const [locale, file] of Object.entries(siteConfig.cv)) {
+    test(`${locale} résumé links both client case studies`, () => {
+      const pdf = readFileSync(join("public", file)).toString("latin1");
+      const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
+      for (const slug of ["aquacultura-brasil", "lp-veiculos"]) {
+        expect(uris.some((u) => u.endsWith(`/${locale}/projects/${slug}`)), slug).toBe(true);
+      }
+      expect(pdf).not.toMatch(/henriquepella\/(lp-veiculos|aquacultura-brasil)/);
+    });
+  }
+});
+
 test.describe("client bundle", () => {
   // Runs against the build the suite already requires (npm run build).
   test("ships no source maps and no server-only variable names", () => {

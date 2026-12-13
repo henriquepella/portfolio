@@ -1,6 +1,7 @@
 // Résumé content, PT and EN. Every fact here is also on the site
 // (src/content/*.ts). Education and languages are copied word for word from
-// the previous résumés and must not change without the owner's confirmation.
+// the previous résumés and must not change without the owner's confirmation
+// (the Colégio Anglo line was confirmed by the owner, dates as on the site).
 
 export const person = {
   name: "Henrique Aguiar de Souza Pella",
@@ -30,8 +31,28 @@ export const resumes = {
     stackLabel: "Tecnologias",
     inProgress: "em andamento",
     summary:
-      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e geoestatística que gera mais de 50 visualizações e relatórios técnicos em PDF. Nos meus projetos trabalho do banco de dados à interface, com testes automatizados e integração contínua. Curso Engenharia de Software na PUC-Campinas.",
+      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e desenvolvo dois sites para clientes, em validação. Trabalho do banco de dados à interface, com testes automatizados e integração contínua. Curso Engenharia de Software na PUC-Campinas.",
     experience: [
+      {
+        role: "Desenvolvedor de Software Freelancer",
+        org: "Aquacultura Brasil",
+        slug: "aquacultura-brasil",
+        period: "2026, em andamento",
+        bullets: [
+          "Site institucional com catálogo de 36 espécies (busca, filtros, pedido pelo WhatsApp) e formulário de proposta técnica, em homologação. Especificação, integração, revisão e testes com Playwright, com desenvolvimento assistido por IA.",
+        ],
+        stack: "Astro, TypeScript, CSS, Playwright",
+      },
+      {
+        role: "Desenvolvedor de Software Freelancer",
+        org: "LP Veículos",
+        slug: "lp-veiculos",
+        period: "2026, em andamento",
+        bullets: [
+          "Site de revenda com estoque filtrável e painel para a loja cadastrar veículos, enviar fotos, publicar e marcar vendidos, na auditoria final. Especificação, integração, revisão e testes com node:test, com desenvolvimento assistido por IA.",
+        ],
+        stack: "Node.js, JavaScript, sharp, CSS",
+      },
       {
         role: "Desenvolvedor freelancer",
         org: "Plataforma de Análise Geoespacial e Geoestatística",
@@ -39,7 +60,7 @@ export const resumes = {
         period: "fev 2025 – mar 2025",
         bullets: [
           "Desenvolvi o sistema completo: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
-          "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base (duplicidades, coordenadas inválidas, valores ausentes).",
+          "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base.",
           "Estatística espacial (I de Moran, LISA) e interpolação por krigagem, IDW e GWR, com o método escolhido por validação cruzada.",
           "Mais de 50 visualizações e relatório técnico em PDF gerados automaticamente; pipeline completo testado com pytest.",
         ],
@@ -88,7 +109,7 @@ export const resumes = {
         name: "Sistema de Biblioteca",
         year: "2026",
         inProgress: true,
-        text: "Gestão de acervo e empréstimos sem framework: modelo de domínio, conexão JDBC e banco MySQL prontos; DAOs e serviços são as próximas etapas.",
+        text: "Gestão de acervo e empréstimos sem framework: modelo de domínio, conexão JDBC e banco MySQL prontos; faltam DAOs e serviços.",
         stack: "Java 17, JDBC, MySQL, Maven",
       },
     ],
@@ -104,6 +125,7 @@ export const resumes = {
     education: [
       { degree: "Bacharelado em Engenharia de Software", school: "PUC-Campinas, Campinas - SP", period: "2024 - 2027 (previsão)" },
       { degree: "Ensino Médio Internacional", school: "Lassen High School, Califórnia - EUA", period: "2022 - 2023" },
+      { degree: "Ensino Médio", school: "Colégio Anglo, São João da Boa Vista - SP", period: "2019 - 2021" },
     ],
     languages: "Português: Nativo · Inglês: Avançado",
     availability:
@@ -128,8 +150,28 @@ export const resumes = {
     stackLabel: "Stack",
     inProgress: "in progress",
     summary:
-      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial and geostatistical analysis platform that produces 50+ visualizations and technical PDF reports. In my projects I work from the database to the interface, with automated tests and continuous integration. I study Software Engineering at PUC-Campinas.",
+      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis platform and am building two client websites, now in client review. I work from the database to the interface, with automated tests and continuous integration. I study Software Engineering at PUC-Campinas.",
     experience: [
+      {
+        role: "Freelance Software Developer",
+        org: "Aquacultura Brasil",
+        slug: "aquacultura-brasil",
+        period: "2026, in progress",
+        bullets: [
+          "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form, in client review. Specification, integration, review and Playwright tests, with AI-assisted development.",
+        ],
+        stack: "Astro, TypeScript, CSS, Playwright",
+      },
+      {
+        role: "Freelance Software Developer",
+        org: "LP Veículos",
+        slug: "lp-veiculos",
+        period: "2026, in progress",
+        bullets: [
+          "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold, in final audit. Specification, integration, review and node:test tests, with AI-assisted development.",
+        ],
+        stack: "Node.js, JavaScript, sharp, CSS",
+      },
       {
         role: "Freelance Developer",
         org: "Geospatial and Geostatistical Analysis Platform",
@@ -137,7 +179,7 @@ export const resumes = {
         period: "Feb 2025 – Mar 2025",
         bullets: [
           "Built the whole system: data import and validation, the analysis engine, the API and report generation.",
-          "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics: duplicates, invalid coordinates and missing values.",
+          "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics.",
           "Spatial statistics (Moran's I, LISA) and interpolation by kriging, IDW and GWR, with the final method chosen by cross-validation.",
           "50+ analytical visualizations and a technical PDF report generated automatically, with pytest tests covering the full pipeline.",
         ],
@@ -202,6 +244,7 @@ export const resumes = {
     education: [
       { degree: "Bachelor's Degree in Software Engineering", school: "PUC Campinas – Brazil", period: "Jan 2024 – Dec 2027 · In progress" },
       { degree: "International High School", school: "Lassen High School – California, USA", period: "Jun 2022 – Jun 2023" },
+      { degree: "High School", school: "Colégio Anglo – São João da Boa Vista, Brazil", period: "2019 – 2021" },
     ],
     languages: "Portuguese: Native · English: Advanced",
     availability:

@@ -7,6 +7,322 @@ import type { Project } from "@/types/content";
  */
 export const projects: Project[] = [
   {
+    slug: "aquacultura-brasil",
+    title: {
+      pt: "Aquacultura Brasil — Plataforma Institucional e Catálogo de Espécies",
+      en: "Aquacultura Brasil — Institutional Platform and Species Catalog",
+    },
+    summary: {
+      pt: "Site de uma piscicultura com catálogo de 36 espécies, busca e filtros, pedido de alevinos pelo WhatsApp e formulário de proposta técnica para serviços ambientais.",
+      en: "Website for a fish farm with a 36-species catalog, search and filters, fingerling requests over WhatsApp and a technical proposal form for environmental services.",
+    },
+    description: {
+      pt: "A Aquacultura Brasil produz alevinos e juvenis e presta serviços ambientais com peixes, como salvamento, repovoamento e monitoramento de ictiofauna, para usinas, prefeituras e empresas. O site separa os dois públicos: o produtor encontra a espécie no catálogo e abre uma conversa no WhatsApp com a espécie já escrita; usinas, prefeituras e consultorias descrevem a demanda num formulário de proposta técnica. O site está em homologação com a empresa e ainda não foi publicado.",
+      en: "Aquacultura Brasil raises fingerlings and juvenile fish and provides fish-related environmental services, such as fish rescue, restocking and fish fauna monitoring, for power plants, city governments and companies. The site keeps the two audiences apart: farmers find the species in the catalog and open a WhatsApp chat with the species already written; power plants, city governments and consultancies describe their needs in a technical proposal form. The site is in client acceptance review and has not been published yet.",
+    },
+    accent: "#0ea5e9",
+    year: 2026,
+    status: "in-validation",
+    visibility: "public",
+    featured: true,
+    order: 1,
+    privateSource: true,
+    context: {
+      pt: "Projeto freelance de 2026 para uma empresa de piscicultura e serviços ambientais. O novo site substitui o antigo, e os endereços antigos redirecionam para as páginas novas. Nas capturas abaixo, telefones, e-mail e endereço da empresa estão desfocados.",
+      en: "A 2026 freelance project for a fish farming and environmental services company. The new site replaces the old one, and the old addresses redirect to the new pages. In the captures below, the company's phone numbers, e-mail and address are blurred.",
+    },
+    role: {
+      pt: "Conduzi o projeto como freelancer, com desenvolvimento assistido por IA: organizei com a empresa o conteúdo e as fotos, escrevi as especificações de cada etapa, integrei e revisei o código, validei as páginas com testes automatizados e no navegador e preparei a homologação para a direção da empresa.",
+      en: "I ran the project as a freelancer, with AI-assisted development: I gathered the content and photos with the company, wrote the specification for each stage, integrated and reviewed the code, validated the pages with automated tests and in the browser, and prepared the acceptance review for the company's management.",
+    },
+    problem: {
+      pt: "Apresentar duas frentes de negócio num mesmo site sem misturar os públicos: o produtor quer saber se há a espécie e como pedir; a usina ou a prefeitura precisa de segurança técnica e de um canal para descrever a demanda.",
+      en: "Present two lines of business on one site without mixing the audiences: a farmer wants to know whether a species is available and how to order it; a power plant or city government needs technical confidence and a way to describe its needs.",
+    },
+    solution: {
+      pt: "Duas jornadas separadas desde a primeira tela. O catálogo tem busca que ignora acentos, filtros por origem, uso e clima, contador de resultados e um botão por espécie que abre o WhatsApp com a mensagem pronta. As páginas de serviços levam a um formulário de proposta técnica que já abre com o assunto escolhido e muda os campos conforme o tipo de demanda. O formulário só prepara a conversa: o visitante decide se envia a mensagem pelo WhatsApp.",
+      en: "Two separate journeys from the first screen. The catalog has accent-insensitive search, filters by origin, use and climate, a result count and a button per species that opens WhatsApp with the message ready. The service pages lead to a technical proposal form that opens with the subject already chosen and changes its fields by type of request. The form only prepares the conversation: visitors decide whether to send the message over WhatsApp.",
+    },
+    architecture: {
+      pt: "Site estático gerado com Astro e TypeScript, com sitemap automático, fontes auto-hospedadas e dados estruturados (JSON-LD). A hospedagem prevista é Apache: o .htaccess força HTTPS, redireciona os endereços do site antigo e serve a página 404 própria. Uma versão de rascunho marca o conteúdo pendente, e o build de produção falha se algum marcador continuar no site.",
+      en: "A static site generated with Astro and TypeScript, with an automatic sitemap, self-hosted fonts and structured data (JSON-LD). The planned hosting is Apache: the .htaccess file forces HTTPS, redirects the old site's addresses and serves the custom 404 page. A draft build marks pending content, and the production build fails if any marker is left on the site.",
+    },
+    features: {
+      pt: [
+        "Catálogo de 36 espécies: 26 com foto de referência licenciada e creditada e 10 com ilustração, até a empresa confirmar a espécie ou enviar foto própria",
+        "Busca que ignora acentos e filtros por origem, uso e clima, com contador e botão para limpar busca e filtros",
+        "Pedido pelo WhatsApp com a espécie já escrita na mensagem",
+        "Formulário de proposta técnica com assunto pré-selecionado, campos por tipo de demanda, erro indicado em cada campo e dados mantidos se algo falhar",
+        "Aviso de cookies só quando a medição de audiência estiver configurada, o que vem desligado por padrão",
+        "Navegação por teclado, link para pular ao conteúdo e respeito à preferência por menos movimento",
+      ],
+      en: [
+        "36-species catalog: 26 with licensed, credited reference photos and 10 with illustrations, until the company confirms the species or sends its own photo",
+        "Accent-insensitive search and filters by origin, use and climate, with a result count and a button to clear search and filters",
+        "WhatsApp requests with the species already written in the message",
+        "Technical proposal form with a preselected subject, fields per type of request, errors shown on each field and data kept if something fails",
+        "Cookie notice only when audience measurement is configured, which ships turned off",
+        "Keyboard navigation, a skip-to-content link and respect for the reduced-motion preference",
+      ],
+    },
+    results: {
+      pt: [
+        "16 páginas e uma página 404 própria",
+        "Testes de homologação com Playwright rodados novamente em 13/12/2026: 67 verificações, nenhuma falha, cobrindo as jornadas de pedido e de proposta, links, layout de 360 a 1440 px sem rolagem lateral e os arquivos de publicação",
+      ],
+      en: [
+        "16 pages plus a custom 404 page",
+        "Acceptance tests with Playwright run again on 13 Dec 2026: 67 checks, no failures, covering the ordering and proposal journeys, links, layout from 360 to 1440 px with no sideways scrolling, and the files to publish",
+      ],
+    },
+    nextSteps: {
+      pt: [
+        "Decisões da empresa antes da publicação: autorização de imagem das pessoas nas fotos, canal oficial de atendimento, política de privacidade, domínio e hospedagem",
+        "Fotos próprias das 10 espécies que ainda usam ilustração",
+      ],
+      en: [
+        "Company decisions before publishing: image consent for the people in the photos, the official contact channel, the privacy policy, the domain and hosting",
+        "The company's own photos for the 10 species still shown as illustrations",
+      ],
+    },
+    technologies: ["Astro", "TypeScript", "CSS", "Playwright", "Node.js", "JSON-LD", "Apache"],
+    cover: {
+      src: "/projects/aquacultura-brasil/cover.jpg",
+      alt: {
+        pt: "Página inicial do site da Aquacultura Brasil, com o título 'Alevinos de produção própria e serviços ambientais', os botões 'Consultar alevinos' e 'Solicitar proposta técnica' e a foto de um técnico com puçá no leito de um rio",
+        en: "Aquacultura Brasil home page, with the headline about home-raised fingerlings and environmental services, buttons to ask about fingerlings and to request a technical proposal, and a photo of a technician with a dip net on a riverbed",
+      },
+    },
+    gallery: [
+      {
+        src: "/projects/aquacultura-brasil/species-catalog.webp",
+        alt: {
+          pt: "Catálogo de espécies com campo de busca, os três passos do pedido e filtros por origem, uso e clima, mostrando 36 de 36 espécies",
+          en: "Species catalog with a search field, the three ordering steps and filters by origin, use and climate, showing 36 of 36 species",
+        },
+        caption: {
+          pt: "Catálogo com as 36 espécies e o passo a passo do pedido",
+          en: "Catalog with all 36 species and the ordering steps",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/species-search.webp",
+        alt: {
+          pt: "Busca por 'carpa' mostrando 3 de 36 espécies: carpa cabeçuda, carpa capim e carpa colorida, com foto de referência e crédito em cada ficha",
+          en: "Search for 'carpa' showing 3 of 36 species: bighead carp, grass carp and koi carp, each card with a reference photo and its credit",
+        },
+        caption: {
+          pt: "Busca por nome, com contador e botão para limpar",
+          en: "Search by name, with a result count and a clear button",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/species-filter.webp",
+        alt: {
+          pt: "Filtro de uso 'Esportiva' mostrando 22 de 36 espécies, com as fichas de Black Bass, Cachara, Catfish e Jatuarana e um botão de consulta pelo WhatsApp em cada uma",
+          en: "Use filter set to sport fishing, showing 22 of 36 species, with the Black Bass, Cachara, Catfish and Jatuarana cards and a WhatsApp button on each",
+        },
+        caption: {
+          pt: "Filtro por uso, com a ficha e o botão de consulta de cada espécie",
+          en: "Filter by use, with each species' card and request button",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/environmental-services.webp",
+        alt: {
+          pt: "Página de serviços ambientais com o título 'Serviços ambientais com peixes, do campo ao relatório' e uma foto aérea de rio",
+          en: "Environmental services page with a headline about fish services from fieldwork to report, and an aerial photo of a river",
+        },
+        caption: {
+          pt: "Serviços ambientais para usinas, prefeituras e empresas",
+          en: "Environmental services for power plants, city governments and companies",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/fish-monitoring-service.webp",
+        alt: {
+          pt: "Página do serviço de monitoramento e estudo de ictiofauna, com os botões 'Solicitar proposta técnica' e 'Falar pelo WhatsApp'",
+          en: "Fish fauna monitoring service page, with buttons to request a technical proposal and to chat on WhatsApp",
+        },
+        caption: {
+          pt: "Página de serviço com chamada para a proposta técnica",
+          en: "A service page leading to the technical proposal",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/proposal-request.webp",
+        alt: {
+          pt: "Formulário de proposta técnica com o assunto 'Monitoramento e estudo de ictiofauna' já selecionado e campos sobre a organização, o local e o prazo; ao lado, os contatos da empresa desfocados",
+          en: "Technical proposal form with the fish fauna monitoring subject already selected and fields for the organization, location and deadline; beside it, the company's contact details blurred",
+        },
+        caption: {
+          pt: "Proposta técnica com o assunto já escolhido; contatos desfocados na captura",
+          en: "Technical proposal with the subject already chosen; contact details blurred in the capture",
+        },
+      },
+      {
+        src: "/projects/aquacultura-brasil/mobile-home.webp",
+        alt: {
+          pt: "Página inicial no celular, com o título, os dois botões principais e a foto de campo",
+          en: "Home page on a phone, with the headline, the two main buttons and the field photo",
+        },
+        caption: { pt: "Página inicial no celular", en: "Home page on a phone" },
+      },
+      {
+        src: "/projects/aquacultura-brasil/mobile-catalog.webp",
+        alt: {
+          pt: "Catálogo no celular, com a busca, os passos do pedido, o botão de filtros e a ficha do Black Bass",
+          en: "Catalog on a phone, with the search, the ordering steps, the filters button and the Black Bass card",
+        },
+        caption: { pt: "Catálogo no celular", en: "Catalog on a phone" },
+      },
+    ],
+  },
+  {
+    slug: "lp-veiculos",
+    title: {
+      pt: "LP Veículos — Plataforma Digital Automotiva",
+      en: "LP Veículos — Automotive Digital Platform",
+    },
+    summary: {
+      pt: "Site de uma revenda de veículos com estoque filtrável, página de cada veículo com galeria de fotos e painel para a loja cadastrar, publicar e marcar veículos como vendidos.",
+      en: "Website for a vehicle dealership with a filterable inventory, a page per vehicle with a photo gallery and a panel where the store adds, publishes and marks vehicles as sold.",
+    },
+    description: {
+      pt: "A LP Veículos vende carros, SUVs, picapes, motos e embarcações. O site mostra o estoque com filtros, uma página por veículo com galeria, ficha técnica e opcionais, e leva o contato para o WhatsApp da loja com os dados do veículo na mensagem: não há venda online. Um painel administrativo permite que a própria loja cadastre veículos, envie e ordene as fotos, publique e marque como vendido. O sistema está na auditoria final antes da hospedagem.",
+      en: "LP Veículos sells cars, SUVs, pickups, motorcycles and watercraft. The site shows the inventory with filters, a page per vehicle with a gallery, specs and options, and sends contact to the store's WhatsApp with the vehicle details in the message: there is no online sale. An admin panel lets the store itself add vehicles, upload and order photos, publish them and mark them as sold. The system is in its final audit before hosting.",
+    },
+    accent: "#ef4444",
+    year: 2026,
+    status: "in-validation",
+    visibility: "public",
+    featured: true,
+    order: 2,
+    privateSource: true,
+    context: {
+      pt: "Projeto freelance de 2026 para uma revenda de veículos. As capturas vêm de uma cópia local do sistema, com veículos do estoque da loja; o nome e o telefone do proprietário ficaram de fora.",
+      en: "A 2026 freelance project for a vehicle dealership. The captures come from a local copy of the system, with vehicles from the store's inventory; the owner's name and phone number were left out.",
+    },
+    role: {
+      pt: "Conduzi o projeto como freelancer, com desenvolvimento assistido por IA: levantei com a loja o que o site e o painel precisavam fazer, escrevi as especificações de cada etapa, integrei e revisei o código, validei os fluxos com testes automatizados e no navegador e preparo a publicação com a loja.",
+      en: "I ran the project as a freelancer, with AI-assisted development: I worked out with the store what the site and the panel had to do, wrote the specification for each stage, integrated and reviewed the code, validated the flows with automated tests and in the browser, and am preparing the launch with the store.",
+    },
+    problem: {
+      pt: "A loja precisava mostrar o estoque com boas fotos e manter os anúncios em dia sem depender de um desenvolvedor a cada veículo que entra ou é vendido.",
+      en: "The store needed to show its inventory with good photos and keep listings up to date without calling a developer every time a vehicle comes in or is sold.",
+    },
+    solution: {
+      pt: "Estoque com busca e filtros e páginas de veículo com galeria em carrossel, miniaturas e foto em tela cheia. No painel, a loja cadastra o veículo, envia várias fotos de uma vez com prévia e progresso, escolhe a capa e a ordem, publica e marca como vendido. Cada foto enviada vira versões WebP e JPEG em quatro larguras, com a orientação corrigida e os metadados removidos, servidas com srcset e carregamento sob demanda.",
+      en: "An inventory with search and filters, and vehicle pages with a carousel gallery, thumbnails and full-screen photos. In the panel, the store adds a vehicle, uploads several photos at once with a preview and progress, picks the cover and the order, publishes and marks it as sold. Each uploaded photo becomes WebP and JPEG versions in four widths, with orientation fixed and metadata stripped, served with srcset and lazy loading.",
+    },
+    architecture: {
+      pt: "Servidor HTTP em Node.js puro, sem framework, com as páginas montadas no servidor e escape de HTML; a única dependência é o sharp, para as fotos. Front-end em JavaScript e CSS puros, com GSAP só na animação de abertura e fonte auto-hospedada. Os dados ficam em JSON, com cópia de segurança diária automática que guarda as últimas 14, restauração e download .tar pelo painel.",
+      en: "A plain Node.js HTTP server, no framework, with pages rendered on the server and HTML escaping; the only dependency is sharp, for the photos. The front end is plain JavaScript and CSS, with GSAP only for the opening animation and a self-hosted font. Data lives in JSON, with an automatic daily backup that keeps the last 14, restore, and a .tar download from the panel.",
+    },
+    features: {
+      pt: [
+        "Estoque com busca e filtros por categoria, marca, preço máximo, ano mínimo, câmbio e combustível, além de ordenação",
+        "Página do veículo com galeria em carrossel, miniaturas, foto em tela cheia, ficha técnica, destaques e opcionais",
+        "Contato pelo WhatsApp da loja com os dados do veículo já na mensagem",
+        "Painel: cadastro e edição de veículos, envio de várias fotos com prévia e progresso, recusa de foto duplicada, capa, ordem, publicação e marcação de vendido",
+        "Login do painel com senha protegida por scrypt, sessão em cookie HttpOnly assinado e bloqueio por 15 minutos após 5 erros seguidos",
+        "Animação de abertura só na primeira visita da sessão, desligada para quem prefere menos movimento",
+      ],
+      en: [
+        "Inventory with search and filters by category, brand, maximum price, minimum year, transmission and fuel, plus sorting",
+        "Vehicle page with a carousel gallery, thumbnails, full-screen photos, specs, highlights and options",
+        "Contact over the store's WhatsApp with the vehicle details already in the message",
+        "Panel: add and edit vehicles, upload several photos with a preview and progress, reject duplicate photos, set the cover and order, publish and mark as sold",
+        "Panel login with a scrypt password hash, a signed HttpOnly session cookie and a 15-minute lockout after 5 failed attempts in a row",
+        "Opening animation only on the first visit of a session, turned off for visitors who prefer reduced motion",
+      ],
+    },
+    results: {
+      pt: [
+        "24 testes automatizados com node:test rodados novamente em 13/12/2026, todos passando: fluxo completo do painel, envio de fotos, segurança, login e sessão, cópia de segurança e restauração",
+      ],
+      en: [
+        "24 automated tests with node:test run again on 13 Dec 2026, all passing: the full panel flow, photo uploads, security, login and session, backup and restore",
+      ],
+    },
+    nextSteps: {
+      pt: [
+        "Confirmações da loja antes da publicação: número do WhatsApp, endereço, horários e os anúncios ainda em rascunho",
+        "Hospedagem e medição final de desempenho no ambiente publicado",
+      ],
+      en: [
+        "Store confirmations before launch: the WhatsApp number, address, opening hours and the listings still in draft",
+        "Hosting and a final performance measurement in the live environment",
+      ],
+    },
+    technologies: ["Node.js", "JavaScript", "sharp", "CSS", "HTML", "GSAP", "node:test"],
+    cover: {
+      src: "/projects/lp-veiculos/cover.jpg",
+      alt: {
+        pt: "Seção de estoque do site da LP Veículos no tema escuro, com o título 'Encontre seu próximo veículo.', filtros por categoria e cards de RAM Rampage, Sea-Doo GTX 170, Jeep Compass e Fiat Toro com preço, ano e câmbio",
+        en: "LP Veículos inventory section in a dark theme, with the headline 'Find your next vehicle', category filters and cards for a RAM Rampage, Sea-Doo GTX 170, Jeep Compass and Fiat Toro with price, year and transmission",
+      },
+    },
+    gallery: [
+      {
+        src: "/projects/lp-veiculos/category-filter.webp",
+        alt: {
+          pt: "Filtro 'Picapes' selecionado na seção de estoque, mostrando só a RAM Rampage e a Fiat Toro",
+          en: "Pickups filter selected in the inventory section, showing only the RAM Rampage and the Fiat Toro",
+        },
+        caption: { pt: "Filtro por categoria na página inicial", en: "Category filter on the home page" },
+      },
+      {
+        src: "/projects/lp-veiculos/inventory-filters.webp",
+        alt: {
+          pt: "Página de estoque com a barra de filtros (busca, categoria, marca, preço, ano, câmbio e combustível), ordenação e 7 resultados",
+          en: "Inventory page with the filter sidebar (search, category, brand, price, year, transmission and fuel), sorting and 7 results",
+        },
+        caption: { pt: "Estoque com filtros e ordenação", en: "Inventory with filters and sorting" },
+      },
+      {
+        src: "/projects/lp-veiculos/vehicle-gallery.webp",
+        alt: {
+          pt: "Página da RAM Rampage com a galeria em carrossel, foto 1 de 11 e a faixa de miniaturas",
+          en: "RAM Rampage page with the carousel gallery, photo 1 of 11 and the thumbnail strip",
+        },
+        caption: { pt: "Galeria do veículo em carrossel", en: "Vehicle carousel gallery" },
+      },
+      {
+        src: "/projects/lp-veiculos/admin-photos.webp",
+        alt: {
+          pt: "Painel administrativo: área para adicionar fotos e grade das fotos do veículo, com a capa marcada e botões para mover, definir capa e excluir",
+          en: "Admin panel: area to add photos and the vehicle's photo grid, with the cover marked and buttons to move, set as cover and delete",
+        },
+        caption: { pt: "Painel: fotos, capa e ordem", en: "Panel: photos, cover and order" },
+      },
+      {
+        src: "/projects/lp-veiculos/admin-vehicle-form.webp",
+        alt: {
+          pt: "Painel administrativo: formulário de edição da RAM Rampage com categoria, marca, modelo, versão, ano, preço, câmbio, combustível e cor, e os botões Salvar e Marcar como vendido",
+          en: "Admin panel: RAM Rampage edit form with category, brand, model, version, year, price, transmission, fuel and color, and the Save and Mark as sold buttons",
+        },
+        caption: { pt: "Painel: edição do veículo", en: "Panel: editing a vehicle" },
+      },
+      {
+        src: "/projects/lp-veiculos/mobile-vehicle.webp",
+        alt: {
+          pt: "Página da RAM Rampage no celular, com a galeria, as miniaturas, o nome e o preço",
+          en: "RAM Rampage page on a phone, with the gallery, thumbnails, name and price",
+        },
+        caption: { pt: "Página do veículo no celular", en: "Vehicle page on a phone" },
+      },
+      {
+        src: "/projects/lp-veiculos/mobile-filters.webp",
+        alt: {
+          pt: "Filtros do estoque abertos no celular, com busca, categoria, marca, preço, ano, câmbio, combustível e o botão Aplicar filtros",
+          en: "Inventory filters open on a phone, with search, category, brand, price, year, transmission, fuel and the Apply filters button",
+        },
+        caption: { pt: "Filtros no celular", en: "Filters on a phone" },
+      },
+    ],
+  },
+  {
     slug: "fluxo",
     title: { pt: "Fluxo", en: "Fluxo" },
     summary: {
@@ -22,7 +338,7 @@ export const projects: Project[] = [
     status: "completed",
     visibility: "public",
     featured: true,
-    order: 1,
+    order: 3,
     problem: {
       pt: "Construir um controle financeiro completo e escalável (dashboard, lançamentos, orçamentos e contas), mantendo a lógica de negócio independente de framework e o código sustentável para evoluir por módulos.",
       en: "Build a complete, scalable finance manager (dashboard, transactions, budgets and accounts) while keeping business logic framework-independent and the codebase maintainable to grow module by module.",
@@ -185,7 +501,7 @@ export const projects: Project[] = [
     status: "in-progress",
     visibility: "public",
     featured: false,
-    order: 4,
+    order: 6,
     context: {
       pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Trabalho em equipe organizado em branches, pull requests e GitHub Projects.",
       en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Teamwork organized through branches, pull requests and GitHub Projects.",
@@ -292,8 +608,8 @@ export const projects: Project[] = [
     year: 2025,
     status: "completed",
     visibility: "public",
-    featured: true,
-    order: 2,
+    featured: false,
+    order: 4,
     role: {
       pt: "Desenvolvi o sistema em trabalho remoto: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
       en: "I built the system, working remotely: data import and validation, the analysis engine, the API and report generation.",
@@ -485,7 +801,7 @@ export const projects: Project[] = [
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 5,
+    order: 7,
     context: {
       pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
@@ -583,7 +899,7 @@ export const projects: Project[] = [
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 7,
+    order: 9,
     context: {
       pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
@@ -677,7 +993,7 @@ export const projects: Project[] = [
     status: "in-progress",
     visibility: "public",
     featured: false,
-    order: 6,
+    order: 8,
     problem: {
       pt: "Construir um sistema completo e seguro sem framework, modelando um domínio real (funcionários, membros, acervo e empréstimos) e falando direto com o banco via JDBC, com regras de negócio e controle de acesso por perfil.",
       en: "Build a complete, secure system without a framework, modeling a real domain (staff, members, catalog and loans) and talking directly to the database via JDBC, with business rules and role-based access control.",
@@ -774,8 +1090,8 @@ export const projects: Project[] = [
     year: 2026,
     status: "completed",
     visibility: "public",
-    featured: true,
-    order: 3,
+    featured: false,
+    order: 5,
     problem: {
       pt: "Em uma empresa, as dúvidas dos colaboradores se espalham por planilhas financeiras, políticas internas e registros de ouvidoria. Um chatbot genérico mistura essas fontes e pode inventar números, regras ou protocolos.",
       en: "In a company, employees' questions are spread across financial spreadsheets, internal policies and ombudsman records. A generic chatbot mixes those sources and can make up numbers, rules or case numbers.",

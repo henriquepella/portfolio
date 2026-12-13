@@ -185,6 +185,9 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           ) : null}
         </dl>
+        {project.privateSource ? (
+          <p className="mt-3 text-label text-faint">{t.privateSource}</p>
+        ) : null}
 
         <div className="mt-10 md:mt-14">
           <ProjectMedia

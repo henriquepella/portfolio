@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { getNextProject, publicProjects } from "@/content/projects";
+import { featuredProjects, getNextProject, publicProjects } from "@/content/projects";
+import { timeline } from "@/content/timeline";
 import { fill, getDictionary } from "@/content/translations";
 
 const cards = (page: Page) => page.locator("main article");
@@ -123,4 +124,55 @@ test("gallery lightbox opens, closes on Escape and returns focus", async ({ page
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+// Client work added at the owner's request: real captures, both languages,
+// honest status and nothing that points at private code or private URLs.
+const clientSlugs = ["aquacultura-brasil", "lp-veiculos"];
+
+for (const locale of ["pt", "en"] as const) {
+  test(`${locale}: client case studies show their status, a private-source note and no private links`, async ({ page, request }) => {
+    const t = getDictionary(locale).projects;
+    for (const slug of clientSlugs) {
+      const project = publicProjects.find((p) => p.slug === slug)!;
+      expect(project.repositoryUrl, slug).toBeUndefined();
+      expect(project.demoUrl, slug).toBeUndefined();
+
+      const html = await (await request.get(`/${locale}/projects/${slug}`)).text();
+      expect(html, slug).not.toMatch(/henriquepella\/(lp-veiculos|aquacultura-brasil)|localhost|127\.0\.0\.1|\.env\b/);
+
+      await page.goto(`/${locale}/projects/${slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(project.title[locale]);
+      await expect(page.locator("main dl").first()).toContainText(t.status["in-validation"]);
+      await expect(page.getByText(t.privateSource)).toBeVisible();
+      await expect(page.locator("main a[href*=\"github.com\"]")).toHaveCount(0);
+      await expect(page.locator("section[aria-labelledby=\"gallery-title\"] figure")).toHaveCount(project.gallery.length);
+    }
+  });
+
+  test(`${locale}: Trajetória links each client experience to its case study`, async ({ page }) => {
+    const dict = getDictionary(locale);
+    await page.goto(`/${locale}/about`);
+    for (const slug of clientSlugs) {
+      const item = timeline.find((i) => i.projectSlug === slug)!;
+      expect(item.kind, slug).toBe("freelance");
+      const link = page.locator(`main a[href="/${locale}/projects/${slug}"]`, { hasText: dict.timeline.viewProject });
+      await expect(link, slug).toHaveCount(1);
+      await expect(page.locator("main")).toContainText(item.place[locale]);
+    }
+    await page.locator(`main a[href="/${locale}/projects/lp-veiculos"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/projects/lp-veiculos$`));
+  });
+}
+
+test("home features the client projects first and every earlier project stays listed", async ({ page }) => {
+  expect(featuredProjects.map((p) => p.slug)).toEqual(["aquacultura-brasil", "lp-veiculos", "fluxo"]);
+  await page.goto("/pt");
+  const featured = page.locator("#projetos article");
+  await expect(featured).toHaveCount(3);
+  for (const [i, project] of featuredProjects.entries()) await expect(featured.nth(i)).toContainText(project.title.pt);
+
+  await page.goto("/pt/projects");
+  const earlier = ["fluxo", "demandatrack", "geoespacial", "fut360", "registro-riscos", "biblioteca-java", "aurora-assistente"];
+  for (const slug of [...clientSlugs, ...earlier]) await expect(page.locator(`#${slug}`), slug).toHaveCount(1);
 });
