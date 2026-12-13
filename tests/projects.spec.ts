@@ -39,6 +39,25 @@ for (const project of publicProjects) {
   });
 }
 
+test("the Fluxo demo video is described and downloads nothing until played", async ({ page, request }) => {
+  const video = publicProjects.find((p) => p.slug === "fluxo")!.video!;
+  const mp4Requests: string[] = [];
+  page.on("request", (r) => r.url().endsWith(".mp4") && mp4Requests.push(r.url()));
+  await page.goto("/pt/projects/fluxo");
+  const player = page.locator("main video");
+  await expect(player).toHaveAttribute("preload", "none");
+  await expect(player).toHaveAttribute("poster", video.poster);
+  expect(await player.getAttribute("autoplay")).toBeNull();
+  expect(await player.evaluate((v: HTMLVideoElement) => v.controls)).toBe(true);
+  await expect(page.getByText(video.description.pt)).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(mp4Requests).toEqual([]);
+
+  const response = await request.get(video.src);
+  expect(response.headers()["content-type"]).toBe("video/mp4");
+  expect((await response.body()).length).toBeLessThan(5_000_000);
+});
+
 test("cards show year and the main stack, with no project classification", async ({ page }) => {
   const dict = getDictionary("pt").projects;
   await page.goto("/pt/projects");

@@ -133,6 +133,7 @@ export const pt = {
     diagram: "Diagrama",
     diagramNote:
       "Diagrama montado a partir das responsabilidades descritas: não é uma captura do sistema.",
+    videoNote: "Vídeo de {seconds} s, sem áudio. Gravado no app rodando localmente, com dados fictícios.",
     illustrationNote:
       "Imagem ilustrativa: não é uma captura do sistema em funcionamento.",
     back: "Todos os projetos",
@@ -153,6 +154,7 @@ export const pt = {
       nextSteps: "Próximos passos",
       technologies: "Tecnologias",
       gallery: "Galeria",
+      demo: "Demonstração",
     },
     facts: {
       year: "Ano",

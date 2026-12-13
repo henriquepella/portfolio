@@ -28,6 +28,19 @@ export interface ProjectImage {
   illustration?: boolean;
 }
 
+/** Muted MP4 with a poster. Loads nothing until the visitor presses play. */
+export interface ProjectVideo {
+  /** Paths under /public. */
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Whole seconds, shown in the caption. */
+  duration: number;
+  /** What happens on screen: the text alternative, since there is no audio. */
+  description: Localized;
+}
+
 /**
  * A schematic of how a system fits together, drawn by the site in place of
  * a screenshot when none exists. Built only from what the project entry
@@ -72,6 +85,8 @@ export interface Project {
   /** Drawn instead of the placeholder when there is no cover. */
   diagram?: ArchitectureDiagram;
   gallery: ProjectImage[];
+  /** A screen recording of the real app, shown above the narrative. */
+  video?: ProjectVideo;
   /** Omit for private repositories, a 404 link costs more than no link. */
   repositoryUrl?: string;
   demoUrl?: string;

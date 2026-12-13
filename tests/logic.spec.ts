@@ -43,9 +43,19 @@ test.describe("project content", () => {
     }
   });
 
+  test("every referenced video and poster exists in /public", () => {
+    for (const p of projects.filter((p) => p.video)) {
+      for (const src of [p.video!.src, p.video!.poster]) {
+        expect(existsSync(join(process.cwd(), "public", src)), `${p.slug}: ${src}`).toBe(true);
+      }
+      expect(p.video!.description.pt && p.video!.description.en, `${p.slug}: video description`).toBeTruthy();
+    }
+  });
+
   test("every file in public/projects is used by a project", () => {
     const used = new Set([
       ...projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
+      ...projects.flatMap((p) => (p.video ? [p.video.src, p.video.poster] : [])),
     ]);
     const dir = join(process.cwd(), "public", "projects");
     const files = readdirSync(dir, { recursive: true, withFileTypes: true })

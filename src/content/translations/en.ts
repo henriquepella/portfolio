@@ -129,6 +129,7 @@ export const en: Dictionary = {
     diagram: "Diagram",
     diagramNote:
       "Diagram drawn from the responsibilities described: not a capture of the running system.",
+    videoNote: "{seconds}-second video, no audio. Recorded from the app running locally, with fictitious data.",
     illustrationNote:
       "Illustrative image: not a capture of the running software.",
     back: "All projects",
@@ -149,6 +150,7 @@ export const en: Dictionary = {
       nextSteps: "Next steps",
       technologies: "Technologies",
       gallery: "Gallery",
+      demo: "Demo",
     },
     facts: {
       year: "Year",

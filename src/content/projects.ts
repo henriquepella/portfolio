@@ -87,6 +87,19 @@ export const projects: Project[] = [
         en: "Fluxo dashboard in dark theme with the month's income, expenses and balance and a six-month chart",
       },
     },
+    // Recorded from a local production build with a fictitious demo user and
+    // generated data; no real account or person appears.
+    video: {
+      src: "/projects/fluxo/demo.mp4",
+      poster: "/projects/fluxo/demo-poster.webp",
+      width: 1440,
+      height: 810,
+      duration: 70,
+      description: {
+        pt: "O Fluxo em uso, com dados fictícios: o dashboard de dezembro e os valores de cada mês no gráfico, a troca para novembro, a categoria Alimentação levando aos lançamentos filtrados, a busca, o cadastro de uma despesa de R$ 182,40, o orçamento de Alimentação já atualizado, o saldo das contas e o tema claro.",
+        en: "Fluxo in use, with fictitious data: the December dashboard and each month's values on the chart, switching to November, the Alimentação (food) category opening its filtered transactions, search, adding an R$ 182.40 expense, the Alimentação budget already updated, the account balances and the light theme.",
+      },
+    },
     gallery: [
       {
         src: "/projects/fluxo/transactions.webp",

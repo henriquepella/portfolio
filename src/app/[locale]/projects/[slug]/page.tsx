@@ -206,6 +206,35 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
 
+          {project.video ? (
+            <section className="border-t border-border py-8 md:py-10" aria-labelledby="demo-title">
+              <h2 id="demo-title" className="text-lead font-medium">
+                {t.sections.demo}
+              </h2>
+              <figure className="mt-6">
+                {/* No autoplay and preload="none": nothing downloads until play. */}
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={project.video.poster}
+                  width={project.video.width}
+                  height={project.video.height}
+                  aria-describedby="demo-description"
+                  className="project-panel h-auto w-full rounded-md border border-border"
+                >
+                  <source src={project.video.src} type="video/mp4" />
+                </video>
+                <figcaption className="mt-3 max-w-[68ch] text-caption text-muted">
+                  <span id="demo-description">{project.video.description[locale]}</span>{" "}
+                  <span className="text-faint">
+                    {fill(t.videoNote, { seconds: project.video.duration })}
+                  </span>
+                </figcaption>
+              </figure>
+            </section>
+          ) : null}
+
           {project.contribution ? (
             <Block title={t.sections.contribution}>
               <p>{project.contribution.description[locale]}</p>
