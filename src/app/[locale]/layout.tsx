@@ -41,6 +41,10 @@ export async function generateMetadata({
     robots: isIndexable
       ? { index: true, follow: true, "max-image-preview": "large" }
       : { index: false, follow: false },
+    // Google Search Console "HTML tag" method; the code is public by design.
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
   };
 }
 
