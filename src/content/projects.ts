@@ -10,15 +10,14 @@ export const projects: Project[] = [
     slug: "fluxo",
     title: { pt: "Fluxo", en: "Fluxo" },
     summary: {
-      pt: "Controle financeiro pessoal full stack, em monorepo Next.js e NestJS.",
-      en: "Full-stack personal finance manager, built as a Next.js and NestJS monorepo.",
+      pt: "Aplicação full stack de finanças pessoais: contas, lançamentos, orçamentos por categoria e fluxo de caixa mês a mês.",
+      en: "Full-stack personal finance app: accounts, transactions, per-category budgets and month-by-month cash flow.",
     },
     description: {
       pt: "Aplicação full-stack de finanças pessoais construída como monorepo (Next.js + NestJS): dashboard com gráficos de fluxo de caixa, lançamentos, orçamentos por categoria, múltiplas contas e exportação, tudo navegável por mês.",
       en: "Full-stack personal finance app built as a monorepo (Next.js + NestJS): cash-flow dashboard with charts, transactions, per-category budgets, multiple accounts and export, all navigable by month.",
     },
     accent: "#10b981",
-    category: "personal",
     year: 2026,
     status: "completed",
     visibility: "public",
@@ -29,12 +28,45 @@ export const projects: Project[] = [
       en: "Build a complete, scalable finance manager (dashboard, transactions, budgets and accounts) while keeping business logic framework-independent and the codebase maintainable to grow module by module.",
     },
     solution: {
-      pt: "Monorepo com Turborepo separando frontend (Next.js 16, React 19, Tailwind) e backend (NestJS, Prisma, PostgreSQL), organizado com Clean Architecture e DDD: camada de domínio isolada, casos de uso como unidades de primeira classe e repositórios com inversão de dependência.",
-      en: "Turborepo monorepo splitting the frontend (Next.js 16, React 19, Tailwind) and backend (NestJS, Prisma, PostgreSQL), organized with Clean Architecture and DDD: an isolated domain layer, use cases as first-class units and repositories with dependency inversion.",
+      pt: "Monorepo com Turborepo separando frontend (Next.js 16, React 19, Tailwind) e backend (NestJS, Prisma, SQLite), organizado com Clean Architecture e DDD: camada de domínio isolada, casos de uso como unidades de primeira classe e repositórios com inversão de dependência.",
+      en: "Turborepo monorepo splitting the frontend (Next.js 16, React 19, Tailwind) and backend (NestJS, Prisma, SQLite), organized with Clean Architecture and DDD: an isolated domain layer, use cases as first-class units and repositories with dependency inversion.",
+    },
+    // From the repository README and .github/workflows/ci.yml.
+    decisions: {
+      pt: [
+        "Regra de dependência apontando para dentro (apresentação → aplicação → domínio): a infraestrutura implementa as interfaces que as camadas internas definem.",
+        "Exceções de domínio traduzidas em respostas HTTP por um filtro global, que nunca expõe detalhes internos.",
+        "TypeScript em modo strict nas duas aplicações, sem any, com regras de lint que usam a checagem de tipos.",
+        "Variáveis de ambiente validadas na inicialização, logs estruturados com correlação por requisição e cabeçalhos de segurança.",
+      ],
+      en: [
+        "The dependency rule points inwards (presentation → application → domain): infrastructure implements the interfaces the inner layers define.",
+        "Domain exceptions are turned into HTTP responses by a global filter that never leaks internals.",
+        "Strict TypeScript in both apps, with no any and type-checked lint rules.",
+        "Environment variables validated at startup, structured logs with per-request correlation, and security headers.",
+      ],
+    },
+    results: {
+      pt: [
+        "CI no GitHub Actions que roda formatação, lint, typecheck, testes unitários, testes e2e e build a cada push",
+        "Testes da API com Jest e Supertest",
+      ],
+      en: [
+        "GitHub Actions CI running formatting, lint, typecheck, unit tests, e2e tests and the build on every push",
+        "API tests with Jest and Supertest",
+      ],
     },
     learnings: {
       pt: "Clean Architecture e DDD na prática, organização de um monorepo com Turborepo, integração front-end/back-end tipada de ponta a ponta e modelagem de um domínio financeiro com contas, categorias e orçamentos.",
       en: "Clean Architecture and DDD in practice, structuring a Turborepo monorepo, end-to-end typed front-end/back-end integration and modeling a financial domain with accounts, categories and budgets.",
+    },
+    nextSteps: {
+      pt: [
+        "Trocar o SQLite por PostgreSQL antes de publicar: o schema e as migrações ainda são de SQLite, e o perfil Docker já sobe um PostgreSQL.",
+      ],
+      en: [
+        "Move from SQLite to PostgreSQL before deploying: the schema and migrations are still SQLite, and the Docker profile already starts a PostgreSQL.",
+      ],
     },
     technologies: [
       "Next.js",
@@ -43,7 +75,9 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "NestJS",
       "Prisma",
-      "PostgreSQL",
+      "SQLite",
+      "Jest",
+      "GitHub Actions",
       "Turborepo",
     ],
     cover: {
@@ -125,28 +159,47 @@ export const projects: Project[] = [
     slug: "demandatrack",
     title: { pt: "DemandaTrack", en: "DemandaTrack" },
     summary: {
-      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, feito em equipe.",
-      en: "Web system for tracking development requests, built as a team.",
+      pt: "Sistema web, feito em equipe, para registrar e acompanhar demandas de desenvolvimento, com comentários, histórico e permissões por perfil.",
+      en: "Team-built web system for logging and tracking development requests, with comments, history and role-based permissions.",
     },
     description: {
       pt: "Sistema web de acompanhamento de demandas de desenvolvimento, criado em equipe no Projeto Integrador II da PUC-Campinas, com Node.js, TypeScript, Express, SQL, HTML, CSS e JavaScript.",
       en: "Web system for tracking development requests, built as a team for Integrative Project II at PUC-Campinas, with Node.js, TypeScript, Express, SQL, HTML, CSS and JavaScript.",
     },
     accent: "#3b82f6",
-    category: "academic",
     year: 2026,
     // Aug–Dec 2026 per the résumé: still running at the time of writing.
     status: "in-progress",
     visibility: "public",
-    featured: true,
-    order: 2,
+    featured: false,
+    order: 4,
     context: {
       pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Trabalho em equipe organizado em branches, pull requests e GitHub Projects.",
       en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Teamwork organized through branches, pull requests and GitHub Projects.",
     },
-    role: {
-      pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no banco. Também implementei a validação de prazo com uma API externa de feriados e as telas de login e cadastro de usuário.",
-      en: "I built the routes for request details, comments and editing (GET and PATCH /demandas/:id), with role-based permissions, status rules and an automatic history in the database. I also implemented deadline validation against an external holidays API and the login and sign-up screens.",
+    contribution: {
+      description: {
+        pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no Oracle. Também implementei a validação de prazo com uma API externa de feriados e contribuí nas telas de login e cadastro.",
+        en: "I built the routes for request details, comments and editing (GET and PATCH /demandas/:id), with role-based permissions, status rules and automatic history in Oracle. I also implemented deadline validation using an external holidays API and contributed to the login and sign-up screens.",
+      },
+      links: [
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/69",
+          label: { pt: "PR #69: detalhes e comentários", en: "PR #69: request details and comments" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/76",
+          label: { pt: "PR #76: edição e histórico no Oracle", en: "PR #76: request editing and history in Oracle" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/57",
+          label: { pt: "PR #57: tela de cadastro", en: "PR #57: sign-up screen" },
+        },
+        {
+          href: "https://github.com/Nathan-Kenzo/PI-II-Time2/pull/58",
+          label: { pt: "PR #58: ajustes nas telas de login e cadastro", en: "PR #58: login and sign-up screen updates" },
+        },
+      ],
     },
     technologies: [
       "Node.js",
@@ -210,33 +263,59 @@ export const projects: Project[] = [
   },
   {
     slug: "geoespacial",
-    title: { pt: "Projeto de Análise Geoespacial", en: "Geospatial Analysis Project" },
+    title: {
+      pt: "Plataforma de Análise Geoespacial e Geoestatística",
+      en: "Geospatial and Geostatistical Analysis Platform",
+    },
     summary: {
-      pt: "Sistema de análise geoespacial em Python.",
-      en: "Geospatial analysis system in Python.",
+      pt: "Plataforma em Python que processa dados georreferenciados, aplica estatística espacial e interpolação e gera mais de 50 visualizações e relatórios técnicos em PDF.",
+      en: "Python platform that processes georeferenced data, applies spatial statistics and interpolation, and produces 50+ visualizations and technical PDF reports.",
     },
     description: {
-      pt: "Sistema de análise geoespacial em Python que processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
-      en: "Geospatial analysis system built in Python that processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
+      pt: "Solução para processamento, análise estatística espacial, interpolação geográfica, visualização de dados e geração automatizada de relatórios técnicos. O usuário envia uma planilha de pontos georreferenciados (Excel ou CSV) e confirma as colunas; o sistema valida a base, calcula a estatística espacial, interpola superfícies, compara os métodos por validação cruzada e gera mais de 50 visualizações analíticas e um relatório técnico em PDF.",
+      en: "A solution for processing, spatial statistical analysis, geographic interpolation, data visualization and automated technical reporting. The user uploads a spreadsheet of georeferenced points (Excel or CSV) and confirms the columns; the system validates the dataset, computes the spatial statistics, interpolates surfaces, compares the methods by cross-validation and produces 50+ analytical visualizations and a technical PDF report.",
     },
     accent: "#8b5cf6",
-    category: "freelance",
     year: 2025,
     status: "completed",
     visibility: "public",
     featured: true,
-    order: 3,
+    order: 2,
     role: {
-      pt: "Desenvolvedor, trabalho remoto.",
-      en: "Developer, working remotely.",
+      pt: "Desenvolvi o sistema em trabalho remoto: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
+      en: "I built the system, working remotely: data import and validation, the analysis engine, the API and report generation.",
     },
     problem: {
-      pt: "Transformar grandes volumes de dados urbanos multidimensionais em diagnósticos espaciais confiáveis, aplicando estatística espacial avançada e entregando resultados reproduzíveis em relatórios técnicos.",
-      en: "Turn large volumes of multidimensional urban data into reliable spatial diagnostics, applying advanced spatial statistics and delivering reproducible results as technical reports.",
+      pt: "Transformar bases de pontos georreferenciados com várias variáveis em diagnósticos espaciais confiáveis, com estatística espacial e resultados reproduzíveis em relatório técnico.",
+      en: "Turn datasets of georeferenced points with many variables into reliable spatial diagnostics, using spatial statistics and delivering reproducible results as a technical report.",
     },
     solution: {
-      pt: "Pipeline em Python com GeoPandas e Pandas: análises espaciais exploratórias (ESDA, I de Moran, LISA local), interpolação espacial por Krigagem, IDW e regressão GWR, e geração automatizada de visualizações e relatórios PDF com Matplotlib e ReportLab.",
-      en: "Python pipeline with GeoPandas and Pandas: exploratory spatial analyses (ESDA, Moran's I, Local LISA), spatial interpolation with Kriging, IDW and GWR regression, and automated generation of visualizations and PDF reports with Matplotlib and ReportLab.",
+      pt: "Pipeline em Python com pandas, NumPy e SciPy: análise exploratória espacial (ESDA), autocorrelação global e local (I de Moran e LISA, com esda e libpysal), interpolação por IDW e por krigagem ordinária, com deriva externa e cokrigagem (PyKrige), regressão geograficamente ponderada (GWR), conversão de sistemas de coordenadas com pyproj e visualizações e relatórios PDF gerados automaticamente com Matplotlib e ReportLab.",
+      en: "A Python pipeline with pandas, NumPy and SciPy: exploratory spatial data analysis (ESDA), global and local autocorrelation (Moran's I and LISA, with esda and libpysal), interpolation by IDW and by ordinary kriging, kriging with external drift and cokriging (PyKrige), geographically weighted regression (GWR), coordinate system conversion with pyproj, and visualizations and PDF reports generated automatically with Matplotlib and ReportLab.",
+    },
+    architecture: {
+      pt: "Front-end em Next.js com TypeScript, API em FastAPI e um motor científico em Python (NumPy, SciPy, pandas, esda, libpysal, PyKrige, mgwr, pyproj e Matplotlib). O relatório em PDF é montado com ReportLab. Localmente roda com SQLite; com Docker Compose sobe PostgreSQL/PostGIS, Redis e um worker Celery para as análises.",
+      en: "A Next.js and TypeScript front end, a FastAPI API and a scientific engine in Python (NumPy, SciPy, pandas, esda, libpysal, PyKrige, mgwr, pyproj and Matplotlib). The PDF report is built with ReportLab. Locally it runs on SQLite; Docker Compose brings up PostgreSQL/PostGIS, Redis and a Celery worker for the analyses.",
+    },
+    decisions: {
+      pt: [
+        "Motor de análise genérico: não depende de nomes fixos de colunas e adapta as análises ao que cada base permite.",
+        "O método de interpolação final é escolhido por validação cruzada (RMSE, MAE e R²), não fixado de antemão.",
+      ],
+      en: [
+        "A generic analysis engine: it does not rely on fixed column names and adapts the analyses to what each dataset allows.",
+        "The final interpolation method is chosen by cross-validation (RMSE, MAE and R²), not fixed in advance.",
+      ],
+    },
+    results: {
+      pt: [
+        "Mais de 50 visualizações analíticas e um relatório técnico em PDF gerados automaticamente a partir de uma planilha",
+        "Testes com pytest para detecção de colunas, validação, cada módulo de análise, o pipeline completo até o PDF e o ciclo de vida da API",
+      ],
+      en: [
+        "50+ analytical visualizations and a technical PDF report generated automatically from one spreadsheet",
+        "pytest tests for column detection, validation, each analysis module, the full pipeline up to the PDF and the API lifecycle",
+      ],
     },
     learnings: {
       pt: "Estatística espacial aplicada, interpolação geográfica, automação de relatórios e a prática de um projeto real: prazos, comunicação com cliente e entrega remota.",
@@ -244,16 +323,21 @@ export const projects: Project[] = [
     },
     technologies: [
       "Python",
-      "GeoPandas",
       "Pandas",
+      "PyKrige",
+      "PySAL",
+      "FastAPI",
       "NumPy",
       "SciPy",
+      "mgwr",
       "Matplotlib",
       "ReportLab",
-      "PyKrige",
+      "Next.js",
+      "TypeScript",
+      "Docker",
     ],
-    // Captures of the web app running on its demo dataset (demo_soil.xlsx,
-    // "Análise de Solo 2026"), not client data: the captions say so.
+    // Captures of the web app running on its synthetic demo dataset (fixed
+    // seed, local grid), never client data: the captions say so.
     cover: {
       src: "/projects/geoespacial/cover.jpg",
       alt: {
@@ -331,8 +415,8 @@ export const projects: Project[] = [
       {
         src: "/projects/geoespacial/external-drift-kriging-map.webp",
         alt: {
-          pt: "Mapa da estimativa final por krigagem com deriva externa para o teor de argila",
-          en: "Final estimate map from kriging with external drift for clay content",
+          pt: "Mapa da estimativa final por krigagem com deriva externa para uma das variáveis analisadas",
+          en: "Final estimate map from kriging with external drift for one of the analyzed variables",
         },
         caption: {
           pt: "Mapa final gerado: krigagem com deriva externa",
@@ -365,20 +449,19 @@ export const projects: Project[] = [
     slug: "fut360",
     title: { pt: "Fut360", en: "Fut360" },
     summary: {
-      pt: "Gestão de clube de futebol: atletas, jogos, finanças e relatórios.",
-      en: "Football club management: athletes, matches, finances and reports.",
+      pt: "Gestão de clube de futebol que reúne atletas, desempenho em treinos, calendário de jogos e finanças.",
+      en: "Football club management that brings together athletes, training performance, the match calendar and finances.",
     },
     description: {
-      pt: "Sistema completo para gerenciamento de dados esportivos, desenvolvido como Projeto Integrador na PUC Campinas. Gestão de atletas, calendário de jogos, controle financeiro e relatórios detalhados em um só lugar.",
-      en: "Complete sports data management system, developed as an Integrative Project at PUC Campinas. Athlete management, match calendar, financial control and detailed reports in one place.",
+      pt: "Sistema web de gestão de um clube de futebol, desenvolvido em equipe no Projeto Integrador da PUC-Campinas: atletas, desempenho em treinos, calendário de eventos, finanças e relatórios em PDF.",
+      en: "A web system for managing a football club, built as a team for the Integrative Project at PUC-Campinas: athletes, training performance, the event calendar, finances and PDF reports.",
     },
     accent: "#f59e0b",
-    category: "academic",
     year: 2025,
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 4,
+    order: 5,
     context: {
       pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
@@ -388,14 +471,20 @@ export const projects: Project[] = [
       en: "Centralize the management of a football club (athletes, matches, finances and reports), previously handled manually and in silos, while keeping data consistent across modules.",
     },
     solution: {
-      pt: "Sistema integrado em Java com persistência em MySQL via JDBC, organizado em módulos: dashboard com métricas em tempo real, cadastro e perfis de atletas, calendário interativo de eventos, controle financeiro e geração de relatórios analíticos.",
-      en: "Integrated Java system with MySQL persistence via JDBC, organized into modules: real-time metrics dashboard, athlete registration and profiles, interactive event calendar, financial control and analytical report generation.",
+      pt: "Aplicação web em Java 21 com Spring Boot: páginas em Thymeleaf com JavaScript, persistência em MySQL com Spring Data JPA e módulos de dashboard, atletas e desempenho em treinos, calendário de eventos, financeiro e relatórios exportados em PDF com iText.",
+      en: "A Java 21 web application with Spring Boot: Thymeleaf pages with JavaScript, MySQL persistence through Spring Data JPA, and modules for the dashboard, athletes and training performance, the event calendar, finances and reports exported to PDF with iText.",
     },
     learnings: {
-      pt: "Modelagem de banco de dados relacional, arquitetura em camadas, integração Java + JDBC e trabalho em equipe com metodologia ágil em um projeto de ciclo completo.",
-      en: "Relational database modeling, layered architecture, Java + JDBC integration and agile teamwork on a full-cycle project.",
+      pt: "Modelagem relacional, arquitetura em camadas com Spring Boot (controllers, services e repositories com JPA) e trabalho em equipe com branches de funcionalidade e merges em um projeto de ciclo completo.",
+      en: "Relational modeling, a layered Spring Boot architecture (controllers, services and JPA repositories) and teamwork with feature branches and merges on a full-cycle project.",
     },
-    technologies: ["Java", "Swing", "MySQL", "JDBC"],
+    contribution: {
+      description: {
+        pt: "Implementei relatórios de gestão esportiva com filtros por data e categoria e geração de PDF em Java e Spring Boot. Integrei as consultas ao banco de dados e desenvolvi a tela de relatórios para consultar e exportar os resultados.",
+        en: "I implemented sports management reports with date and category filters and PDF generation using Java and Spring Boot. I integrated the database queries and built the reporting screen for viewing and exporting the results.",
+      },
+    },
+    technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "Thymeleaf", "MySQL", "iText", "JavaScript", "Maven"],
     // A classmate's name and avatar were painted out of the header of every
     // capture (docs/IMAGE_AUDIT_REPORT.md).
     cover: {
@@ -458,23 +547,34 @@ export const projects: Project[] = [
     slug: "registro-riscos",
     title: { pt: "Registro de Riscos", en: "Risk Reporter" },
     summary: {
-      pt: "App Android em Kotlin para reportar riscos urbanos com foto e localização.",
-      en: "Kotlin Android app for reporting urban risks with photo and location.",
+      pt: "App Android em Kotlin para registrar riscos urbanos com foto e localização e acompanhar o status de cada ocorrência.",
+      en: "Kotlin Android app for reporting urban risks with photo and location and tracking each report's status.",
     },
     description: {
       pt: "Aplicativo Android nativo em Kotlin para reporte de riscos urbanos com localização, desenvolvido em equipe como Projeto Integrador na PUC Campinas. O usuário registra ocorrências com tipo, descrição, foto e localização e acompanha o status de cada uma no histórico.",
       en: "Native Android app built in Kotlin for reporting urban risks with location, developed as a team Integrative Project at PUC Campinas. Users register occurrences with type, description, photo and location, and track each report's status in the history.",
     },
     accent: "#f43f5e",
-    category: "academic",
     year: 2025,
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 5,
+    order: 7,
     context: {
       pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
+    },
+    contribution: {
+      description: {
+        pt: "Desenvolvi a tela de login em Kotlin com Firebase Authentication (layout e Activity) e passei o usuário autenticado para a tela de registro de risco.",
+        en: "I built the Kotlin login screen with Firebase Authentication (layout and Activity) and passed the signed-in user on to the risk report screen.",
+      },
+      links: [
+        {
+          href: "https://github.com/GuilhermePFA/ProjetoIntegrador_3_2025/commits?author=henriquepella",
+          label: { pt: "Meus commits no repositório da equipe", en: "My commits in the team repository" },
+        },
+      ],
     },
     problem: {
       pt: "Permitir que qualquer pessoa reporte riscos de forma rápida, com foto, localização e descrição, mantendo os dados sincronizados em tempo real entre os usuários e o status de cada ocorrência sempre atualizado.",
@@ -541,15 +641,14 @@ export const projects: Project[] = [
     slug: "biblioteca-java",
     title: { pt: "Sistema de Biblioteca", en: "Library System" },
     summary: {
-      pt: "Gestão de biblioteca em Java 17 com JDBC puro e arquitetura MVC + DAO.",
-      en: "Library management in Java 17 with plain JDBC and an MVC + DAO architecture.",
+      pt: "Gestão de acervo e empréstimos em Java 17 e MySQL. O modelo de domínio, a conexão JDBC e o banco estão prontos.",
+      en: "Catalog and loan management in Java 17 and MySQL. The domain model, the JDBC connection and the database are done.",
     },
     description: {
-      pt: "Sistema de gerenciamento de biblioteca em Java 17, em desenvolvimento: aplicação de console para livros, usuários e empréstimos, com persistência via JDBC puro em MySQL e arquitetura em camadas (MVC + DAO).",
-      en: "Library management system in Java 17, under development: a console application for books, users and loans, persisted with pure JDBC on MySQL and organized in a layered architecture (MVC + DAO).",
+      pt: "Sistema de gerenciamento de biblioteca em Java 17, em desenvolvimento. Já tem o modelo de domínio, a conexão com o MySQL via JDBC puro e os scripts do banco. Os DAOs, os serviços e o menu de console são as próximas etapas.",
+      en: "A library management system in Java 17, under development. It already has the domain model, the MySQL connection through plain JDBC and the database scripts. The DAOs, the services and the console menu come next.",
     },
     accent: "#06b6d4",
-    category: "personal",
     year: 2026,
     status: "in-progress",
     visibility: "public",
@@ -560,14 +659,28 @@ export const projects: Project[] = [
       en: "Build a complete, secure system without a framework, modeling a real domain (staff, members, catalog and loans) and talking directly to the database via JDBC, with business rules and role-based access control.",
     },
     solution: {
-      pt: "Arquitetura em camadas MVC + DAO: modelo de domínio com herança e polimorfismo (Pessoa → Funcionário → perfis; Membro), interfaces DAO com PreparedStatement (proteção contra SQL Injection), senhas com hash BCrypt e testes de serviço em JUnit 5. Entregue camada por camada.",
-      en: "Layered MVC + DAO architecture: a domain model with inheritance and polymorphism (Pessoa → Funcionário → roles; Membro), DAO interfaces with PreparedStatement (SQL-injection safe), BCrypt-hashed passwords and JUnit 5 service tests. Delivered layer by layer.",
+      pt: "Arquitetura em camadas planejada como MVC + DAO e entregue camada por camada. A primeira está pronta: modelo de domínio com herança e polimorfismo (Pessoa → Funcionário → perfis; Membro), regras de prazo e multa por atraso em Emprestimo.java, conexão JDBC com configuração externa e o banco MySQL em schema.sql, com dados de exemplo em seed.sql.",
+      en: "A layered architecture planned as MVC + DAO and delivered one layer at a time. The first one is done: a domain model with inheritance and polymorphism (Pessoa → Funcionário → roles; Membro), due-date and late-fee rules in Emprestimo.java, a JDBC connection with external configuration and the MySQL database in schema.sql, with sample data in seed.sql.",
     },
     learnings: {
-      pt: "POO aplicada de ponta a ponta (encapsulamento, herança, polimorfismo, abstração), acesso a dados com JDBC puro, modelagem relacional (schema + seed SQL), segurança de senhas e build com Maven.",
-      en: "End-to-end applied OOP (encapsulation, inheritance, polymorphism, abstraction), data access with pure JDBC, relational modeling (schema + seed SQL), password security and Maven builds.",
+      pt: "POO aplicada (encapsulamento, herança, polimorfismo e abstração), modelagem relacional com schema e seed em SQL, conexão com JDBC puro e build com Maven.",
+      en: "Applied OOP (encapsulation, inheritance, polymorphism and abstraction), relational modeling with SQL schema and seed scripts, a plain JDBC connection and Maven builds.",
     },
-    technologies: ["Java", "JDBC", "MySQL", "Maven", "BCrypt", "JUnit 5"],
+    nextSteps: {
+      pt: [
+        "DAOs com JDBC e PreparedStatement, contra SQL Injection",
+        "Camada de serviços com as regras de negócio, testada com JUnit 5",
+        "Senhas com hash BCrypt",
+        "Menus de console e o ponto de entrada da aplicação",
+      ],
+      en: [
+        "DAOs with JDBC and PreparedStatement, guarding against SQL injection",
+        "A service layer with the business rules, tested with JUnit 5",
+        "BCrypt password hashing",
+        "Console menus and the application entry point",
+      ],
+    },
+    technologies: ["Java 17", "JDBC", "MySQL", "Maven"],
     cover: {
       src: "/projects/biblioteca/cover.jpg",
       alt: {
@@ -626,20 +739,19 @@ export const projects: Project[] = [
     slug: "aurora-assistente",
     title: { pt: "Assistente Aurora", en: "Aurora Assistant" },
     summary: {
-      pt: "Assistente em Python e FastAPI que encaminha cada pergunta a um agente especializado e responde só com base em documentos.",
-      en: "Python and FastAPI assistant that routes each question to a specialized agent and answers only from documents.",
+      pt: "Assistente que encaminha cada pergunta a um agente especializado e responde só com base em documentos, mostrando as fontes usadas.",
+      en: "Assistant that routes each question to a specialized agent and answers only from documents, showing the sources it used.",
     },
     description: {
       pt: "Aplicação web em que um orquestrador identifica o domínio de cada pergunta e a encaminha para um de três agentes, Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o domínio usado e as fontes consultadas. Todas as bases são sintéticas e descrevem uma empresa fictícia.",
       en: "A web app where an orchestrator identifies the domain of each question and routes it to one of three agents, Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the domain used and the sources consulted. Every base is synthetic and describes a fictional company.",
     },
     accent: "#84cc16",
-    category: "personal",
     year: 2026,
     status: "completed",
     visibility: "public",
-    featured: false,
-    order: 7,
+    featured: true,
+    order: 3,
     problem: {
       pt: "Em uma empresa, as dúvidas dos colaboradores se espalham por planilhas financeiras, políticas internas e registros de ouvidoria. Um chatbot genérico mistura essas fontes e pode inventar números, regras ou protocolos.",
       en: "In a company, employees' questions are spread across financial spreadsheets, internal policies and ombudsman records. A generic chatbot mixes those sources and can make up numbers, rules or case numbers.",
@@ -693,6 +805,20 @@ export const projects: Project[] = [
     learnings: {
       pt: "Montar o conjunto de avaliação antes de ajustar pesos, separando casos de ajuste e de teste, e configurar o CI com Docker desde o primeiro dia. O desenvolvimento foi assistido por IA e está registrado no repositório (AGENTS.md e diário de desenvolvimento).",
       en: "Build the evaluation set before tuning weights, keeping tuning and test cases apart, and set up CI with Docker on day one. Development was AI-assisted and is logged in the repository (AGENTS.md and a development diary).",
+    },
+    nextSteps: {
+      pt: [
+        "Memória de conversa entre perguntas",
+        "Busca por significado (embeddings) como opção à BM25",
+        "Avaliação com um modelo de linguagem ativo",
+        "Autenticação e limite de requisições antes de qualquer exposição pública",
+      ],
+      en: [
+        "Conversation memory across questions",
+        "Meaning-based search (embeddings) as an option next to BM25",
+        "Evaluation with a live language model",
+        "Authentication and rate limiting before any public exposure",
+      ],
     },
     technologies: [
       "Python",

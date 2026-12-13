@@ -31,7 +31,8 @@ export default async function ProjectsPage({ params }: Props) {
       <SectionHeader as="h1" title={dict.title} description={dict.intro} />
       <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-16 md:mt-14 md:grid-cols-2 md:gap-y-20">
         {publicProjects.map((project, index) => (
-          <li key={project.slug}>
+          // The id lets a case study's back link return to this card.
+          <li key={project.slug} id={project.slug} className="scroll-mt-28">
             <ProjectCard
               project={project}
               locale={locale}

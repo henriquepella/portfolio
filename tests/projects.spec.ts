@@ -1,7 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { getNextProject, publicProjects } from "@/content/projects";
+import { fill, getDictionary } from "@/content/translations";
 
 const cards = (page: Page) => page.locator("main article");
+// Projects are not labelled by origin or type (owner's decision).
+const classification = /\b(Freelancer|Acadêmico|Pessoal|Projeto de estudo|Tipo|IA aplicada)\b/;
 
 test("project list works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -15,22 +18,55 @@ for (const project of publicProjects) {
   test(`case study renders: ${project.slug}`, async ({ page }) => {
     await page.goto(`/pt/projects/${project.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(project.title.pt);
+    await expect(page.locator("main dl").first()).not.toContainText(classification);
 
-    // Scroll so lazy images load, then require every image to have decoded.
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForLoadState("networkidle");
-    const broken = await page.locator("main img").evaluateAll((imgs) =>
-      (imgs as HTMLImageElement[])
-        .filter((img) => !img.complete || img.naturalWidth === 0)
-        .map((img) => img.getAttribute("src")),
-    );
-    expect(broken).toEqual([]);
+    // Bring each lazy image into view (Firefox only loads them close to the
+    // viewport), then require every image to have decoded.
+    for (const img of await page.locator("main img").all()) await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        page.locator("main img").evaluateAll((imgs) =>
+          (imgs as HTMLImageElement[])
+            .filter((img) => !img.complete || img.naturalWidth === 0)
+            .map((img) => img.getAttribute("src")),
+        ),
+      )
+      .toEqual([]);
 
     const next = getNextProject(project.slug);
     await page.getByRole("link", { name: new RegExp(next.title.pt) }).last().click();
     await expect(page).toHaveURL(new RegExp(`/pt/projects/${next.slug}$`));
   });
 }
+
+test("cards show year and the main stack, with no project classification", async ({ page }) => {
+  const dict = getDictionary("pt").projects;
+  await page.goto("/pt/projects");
+  for (const project of publicProjects) {
+    const card = cards(page).filter({ has: page.getByRole("heading", { name: project.title.pt }) });
+    await expect(card, project.slug).not.toContainText(classification);
+    if (project.year) await expect(card, project.slug).toContainText(String(project.year));
+    const techs = card.getByRole("list", { name: dict.sections.technologies }).getByRole("listitem");
+    const hidden = project.technologies.length - 4;
+    await expect(techs, project.slug).toHaveCount(Math.min(project.technologies.length, 4) + (hidden > 0 ? 1 : 0));
+    if (hidden > 0) await expect(techs.last()).toContainText(fill(dict.moreTechLabel, { count: hidden }));
+  }
+});
+
+test("back link returns to the project's place in the list", async ({ page }) => {
+  const last = publicProjects[publicProjects.length - 1];
+  await page.goto(`/pt/projects/${last.slug}`);
+  await page.getByRole("link", { name: "Todos os projetos" }).click();
+  await expect(page).toHaveURL(new RegExp(`/pt/projects#${last.slug}$`));
+  await expect(page.locator(`#${last.slug}`)).toBeInViewport();
+});
+
+test("planned work is shown as next steps, not as done", async ({ page }) => {
+  for (const project of publicProjects.filter((p) => p.nextSteps)) {
+    await page.goto(`/pt/projects/${project.slug}`);
+    await expect(page.getByRole("heading", { name: "Próximos passos" }), project.slug).toBeVisible();
+  }
+});
 
 test("gallery lightbox opens, closes on Escape and returns focus", async ({ page }) => {
   await page.goto("/pt/projects/fluxo");

@@ -7,8 +7,11 @@ export type Localized<T = string> = Record<Locale, T>;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Where the work came from. Internal only: not shown on the site. */
-export type ProjectCategory = "personal" | "freelance" | "academic";
+/**
+ * What kind of software it is, shown on cards and case studies. Never
+ * where the work came from (personal, academic, freelance): the owner asked
+ * for every project to be presented the same way.
+ */
 
 export type ProjectStatus = "completed" | "in-progress" | "archived";
 
@@ -50,7 +53,6 @@ export interface Project {
   summary: Localized;
   /** Overview paragraph for the case study. */
   description: Localized;
-  category: ProjectCategory;
   technologies: string[];
   /** Shown in "Selected work" on the home page (first three by `order`). */
   featured: boolean;
@@ -75,6 +77,10 @@ export interface Project {
   demoUrl?: string;
   /** Individual responsibilities. Matters most on team projects. */
   role?: Localized;
+  contribution?: {
+    description: Localized;
+    links?: { href: string; label: Localized }[];
+  };
   context?: Localized;
   problem?: Localized;
   solution?: Localized;
@@ -85,6 +91,8 @@ export interface Project {
   /** Verifiable outcomes only: never invented metrics. */
   results?: Localized<string[]>;
   learnings?: Localized;
+  /** Planned work, as the repository itself lists it. Never speculation. */
+  nextSteps?: Localized<string[]>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -103,24 +111,19 @@ export interface TimelineItem {
   ongoing?: boolean;
   /** One or two plain sentences, taken from what the site already says. */
   description?: Localized;
+  /** Short bullets for a role worth detailing (the freelance work). */
+  highlights?: Localized<string[]>;
+  /** Technologies used in this role, shown under the bullets. */
+  stack?: string[];
   /** Case study that came out of this entry. */
   projectSlug?: string;
   /** Optional attached document (e.g. a diploma) opened in a lightbox. */
   image?: { src: string; alt: Localized; width: number; height: number };
 }
 
-/** The owner's own self-assessment, as written on the résumé. */
-export type SkillLevel = "intermediate" | "basic";
-
-export interface SkillCategory {
-  id: "backend" | "frontend" | "tools";
-  /** A group without `level` is listed without one (the résumé gives none). */
-  groups: { level?: SkillLevel; items: string[] }[];
-}
-
 /** One tile of the home page's technology overview. */
 export interface StackArea {
-  id: "frontend" | "backend" | "data" | "engineering";
+  id: "frontend" | "backend" | "databases" | "data" | "engineering" | "tools";
   /** Each technology with the slugs of the projects that used it. */
   items: { name: string; projects: string[] }[];
 }

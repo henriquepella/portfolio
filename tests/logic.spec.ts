@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
 import { featuredProjects, projects, publicProjects } from "@/content/projects";
@@ -44,9 +44,9 @@ test.describe("project content", () => {
   });
 
   test("every file in public/projects is used by a project", () => {
-    const used = new Set(
-      projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
-    );
+    const used = new Set([
+      ...projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
+    ]);
     const dir = join(process.cwd(), "public", "projects");
     const files = readdirSync(dir, { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
@@ -55,11 +55,27 @@ test.describe("project content", () => {
   });
 });
 
+test.describe("client bundle", () => {
+  // Runs against the build the suite already requires (npm run build).
+  test("ships no source maps and no server-only variable names", () => {
+    const dir = join(process.cwd(), ".next", "static");
+    const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile());
+    expect(files.filter((e) => e.name.endsWith(".map")).map((e) => e.name)).toEqual([]);
+    const leaks = files
+      .filter((e) => e.name.endsWith(".js"))
+      .filter((e) =>
+        /GITHUB_TOKEN|FORMSUBMIT_ID|sourceMappingURL/.test(readFileSync(join(e.parentPath, e.name), "utf8")),
+      )
+      .map((e) => e.name);
+    expect(leaks).toEqual([]);
+  });
+});
+
 test.describe("contact validation", () => {
   const valid = {
     name: "Ana Souza",
     email: "ana@empresa.com",
-    subject: "Vaga de estágio",
+    subject: "Vaga de desenvolvimento",
     message: "Olá, gostaria de conversar sobre uma vaga.",
   };
 

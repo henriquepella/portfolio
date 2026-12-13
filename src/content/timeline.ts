@@ -7,17 +7,30 @@ export const timeline: TimelineItem[] = [
     kind: "freelance",
     period: { pt: "Fev a Mar 2025", en: "Feb to Mar 2025" },
     title: {
-      pt: "Desenvolvedor freelancer, Projeto de Análise Geoespacial",
-      en: "Freelance developer, Geospatial Analysis Project",
+      pt: "Desenvolvedor freelancer, Plataforma de Análise Geoespacial e Geoestatística",
+      en: "Freelance developer, Geospatial and Geostatistical Analysis Platform",
     },
     place: {
       pt: "Análise geoespacial, remoto",
       en: "Geospatial analysis, remote",
     },
     description: {
-      pt: "Sistema em Python que processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
-      en: "Python system that processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
+      pt: "Projeto remoto para um cliente: um sistema que recebe planilhas de dados georreferenciados e entrega a análise espacial completa, de forma automática.",
+      en: "Remote project for a client: a system that takes spreadsheets of georeferenced data and delivers the full spatial analysis automatically.",
     },
+    highlights: {
+      pt: [
+        "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base: duplicidades, coordenadas inválidas e valores ausentes.",
+        "Estatística espacial (I de Moran, LISA) e interpolação por krigagem, IDW e GWR, com o método final escolhido por validação cruzada.",
+        "Mais de 50 visualizações analíticas e relatório técnico em PDF gerados automaticamente.",
+      ],
+      en: [
+        "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics: duplicates, invalid coordinates and missing values.",
+        "Spatial statistics (Moran's I, LISA) and interpolation by kriging, IDW and GWR, with the final method chosen by cross-validation.",
+        "50+ analytical visualizations and a technical PDF report generated automatically.",
+      ],
+    },
+    stack: ["Python", "Pandas", "PyKrige", "PySAL", "FastAPI", "ReportLab"],
     projectSlug: "geoespacial",
   },
   {

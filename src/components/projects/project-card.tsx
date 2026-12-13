@@ -2,14 +2,15 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectMedia } from "@/components/projects/project-media";
 import { ExternalLink } from "@/components/shared/external-link";
-import { getDictionary } from "@/content/translations";
+import { fill, getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Locale, Project } from "@/types/content";
 
 /**
  * A project as a product showcase: the framed media in the project's own
- * color, then year, title, one-line summary, stack and links. `row`
+ * color, then year, title, one-line summary, the main stack (the
+ * rest is on the case study) and links. `row`
  * sets media and text side by side (home page); `reverse` mirrors it so
  * consecutive rows alternate.
  */
@@ -34,6 +35,9 @@ export function ProjectCard({
   const Heading = headingLevel;
   const title = project.title[locale];
   const row = layout === "row";
+  // Four is enough to place a project; the case study lists the rest.
+  const shownTech = project.technologies.slice(0, 4);
+  const hiddenTech = project.technologies.length - shownTech.length;
 
   return (
     <article
@@ -92,7 +96,7 @@ export function ProjectCard({
         </p>
 
         <ul aria-label={dict.sections.technologies} className="mt-5 flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
+          {shownTech.map((tech) => (
             <li
               key={tech}
               className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-mono text-tech text-muted"
@@ -100,6 +104,12 @@ export function ProjectCard({
               {tech}
             </li>
           ))}
+          {hiddenTech > 0 ? (
+            <li className="px-1 py-0.5 font-mono text-tech text-faint">
+              <span aria-hidden="true">{fill(dict.moreTech, { count: hiddenTech })}</span>
+              <span className="sr-only">{fill(dict.moreTechLabel, { count: hiddenTech })}</span>
+            </li>
+          ) : null}
         </ul>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption">

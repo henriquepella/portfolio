@@ -8,6 +8,7 @@ import { ExternalLink } from "@/components/shared/external-link";
 import { Lightbox } from "@/components/shared/lightbox";
 import { PageTransition } from "@/components/shared/page-transition";
 import { getNextProject, getProject, publicProjects } from "@/content/projects";
+import { siteConfig } from "@/content/site";
 import { fill, getDictionary, isLocale, locales } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -75,6 +76,35 @@ function textBlocks(project: Project, locale: Locale) {
   return { paragraphs, lists };
 }
 
+/** Breadcrumbs for search results, plus the source code when it is public. */
+function caseStudyJsonLd(project: Project, locale: Locale) {
+  const dict = getDictionary(locale);
+  const base = `${siteConfig.url}/${locale}`;
+  const url = `${base}/projects/${project.slug}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: dict.nav.home, item: base },
+        { "@type": "ListItem", position: 2, name: dict.nav.projects, item: `${base}/projects` },
+        { "@type": "ListItem", position: 3, name: project.title[locale], item: url },
+      ],
+    },
+  ];
+  if (project.repositoryUrl) {
+    graph.push({
+      "@type": "SoftwareSourceCode",
+      name: project.title[locale],
+      description: project.summary[locale],
+      url,
+      codeRepository: project.repositoryUrl,
+      keywords: project.technologies.join(", "),
+      author: { "@id": `${siteConfig.url}/#person` },
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export default async function CaseStudyPage({ params }: Props) {
   const { locale, slug } = await params;
   const project = getProject(slug);
@@ -105,7 +135,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
       <div className="container-page">
         <Link
-          href={localePath(locale, "/projects")}
+          href={`${localePath(locale, "/projects")}#${project.slug}`}
           className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-foreground"
         >
           <ArrowLeft
@@ -176,6 +206,23 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
 
+          {project.contribution ? (
+            <Block title={t.sections.contribution}>
+              <p>{project.contribution.description[locale]}</p>
+              {project.contribution.links?.length ? (
+                <ul className="mt-4">
+                  {project.contribution.links.map(({ href, label }) => (
+                    <li key={href}>
+                      <ExternalLink href={href} newTabLabel={dict.common.newTab} className="link">
+                        {label[locale]}
+                      </ExternalLink>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Block>
+          ) : null}
+
           {paragraphs.map(([label, value]) =>
             value ? (
               <Block key={label} title={label}>
@@ -199,6 +246,16 @@ export default async function CaseStudyPage({ params }: Props) {
           {project.learnings ? (
             <Block title={t.sections.learnings}>
               <p>{project.learnings[locale]}</p>
+            </Block>
+          ) : null}
+
+          {project.nextSteps && project.nextSteps[locale].length > 0 ? (
+            <Block title={t.sections.nextSteps}>
+              <ul>
+                {project.nextSteps[locale].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </Block>
           ) : null}
 
@@ -271,6 +328,12 @@ export default async function CaseStudyPage({ params }: Props) {
           </Link>
         </nav>
       ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(caseStudyJsonLd(project, locale)).replace(/</g, "\\u003c"),
+        }}
+      />
     </article>
     </PageTransition>
   );

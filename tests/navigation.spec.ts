@@ -39,10 +39,13 @@ test("primary navigation marks the current page", async ({ page }) => {
   await expect(nav.getByRole("link", { name: "Início" })).not.toHaveAttribute("aria-current", "page");
 });
 
-test("skip link moves focus to the main content", async ({ page }) => {
+test("skip link moves focus to the main content", async ({ page, browserName }) => {
   await page.goto("/pt");
-  await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Pular para o conteúdo" });
+  // Safari's default Tab skips links (Option+Tab reaches them, and Playwright's
+  // WebKit can't send that), so there the tab order is left to the other browsers.
+  if (browserName === "webkit") await skip.focus();
+  else await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
   await page.keyboard.press("Enter");
@@ -84,6 +87,32 @@ test("external links open safely in a new tab", async ({ page }) => {
       expect(rel).toContain("noreferrer");
     }
   }
+});
+
+test("pages and client-side navigation log no errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  for (const path of ["/pt", "/pt/projects", "/pt/projects/geoespacial", "/en/about", "/pt/contact"]) {
+    await page.goto(path);
+  }
+  // Client navigation renders the pages' JSON-LD scripts through React.
+  await page.goto("/pt");
+  const nav = page.getByRole("navigation", { name: "Navegação principal" }).first();
+  await nav.getByRole("link", { name: "Sobre" }).click();
+  await expect(page).toHaveURL(/\/pt\/about$/);
+  await nav.getByRole("link", { name: "Projetos" }).click();
+  await page.getByRole("heading", { name: "Fluxo" }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/pt\/projects\/fluxo$/);
+
+  // A theme change while the window resizes used to reject the transition.
+  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  await page.setViewportSize({ width: 800, height: 700 });
+  await page.waitForTimeout(500);
+  expect(errors).toEqual([]);
 });
 
 test.describe("404", () => {

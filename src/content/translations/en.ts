@@ -2,9 +2,9 @@ import type { Dictionary } from ".";
 
 export const en: Dictionary = {
   meta: {
-    title: "Henrique Pella, software developer",
+    title: "Henrique Pella, full-stack software developer",
     description:
-      "Portfolio of Henrique Pella, Software Engineering student at PUC-Campinas looking for back-end and front-end development opportunities. Projects with Node.js, TypeScript, Python and Java.",
+      "Full-stack software developer in Campinas, Brazil: web apps, APIs and data analysis with TypeScript, Node.js, Java and Python. Software Engineering at PUC-Campinas.",
     ogLocale: "en_US",
     ogTagline: "Software Engineering, PUC-Campinas",
   },
@@ -35,17 +35,18 @@ export const en: Dictionary = {
     emailCopied: "Email copied",
   },
   hero: {
-    status: "Available for new professional opportunities in the afternoon, 12:00 to 18:00 (BRT)",
+    status: "Open to opportunities",
     intro:
-      "Software Engineering student at PUC-Campinas, looking for back-end and front-end development opportunities. I work with Python, Java and JavaScript, and build Node.js and TypeScript APIs backed by SQL databases.",
+      "I build web applications, APIs and data analysis tools with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis system that produces 50+ visualizations and technical PDF reports. I study Software Engineering at PUC-Campinas.",
     primaryCta: "View projects",
     resumeCta: "Download resume",
+    contactCta: "Contact",
   },
   home: {
     projects: {
       title: "Selected work.",
       description:
-        "A selection of solutions I built, exploring engineering, design and technology.",
+        "Three different fronts, each with a full case study: a full-stack application, a data analysis system and an agent-based assistant.",
       viewAll: "View all {count} projects",
     },
     about: {
@@ -72,30 +73,29 @@ export const en: Dictionary = {
   stack: {
     areas: {
       frontend: {
-        title: "Front end",
-        text: "Screens in HTML, CSS and JavaScript. In Fluxo, React and Next.js with TypeScript and Tailwind.",
+        title: "Front end and mobile",
+        text: "Interfaces in React and Next.js with TypeScript and Tailwind, screens in HTML, CSS and JavaScript, and an Android app in Kotlin.",
       },
       backend: {
         title: "Back end",
-        text: "APIs in Node.js, Express and NestJS, systems in Java and data analysis in Python.",
+        text: "REST APIs in NestJS, Express and FastAPI, and Java applications with Spring Boot.",
+      },
+      databases: {
+        title: "Databases",
+        text: "Relational modeling in PostgreSQL, MySQL, SQLite and Oracle, Prisma as the ORM and real-time Firebase.",
       },
       data: {
-        title: "Databases",
-        text: "Relational modeling in MySQL and PostgreSQL, Prisma as the ORM and real-time Firebase.",
+        title: "Data and AI",
+        text: "Spatial statistics and geostatistics in Python with Pandas, PySAL and PyKrige, and an assistant that answers from documents, with BM25 search and an optional language model.",
       },
       engineering: {
-        title: "Software engineering",
-        text: "Clean Architecture and DDD, MVC with DAO, JUnit tests and teamwork through pull requests.",
+        title: "Architecture and engineering",
+        text: "Clean Architecture and DDD in Fluxo, and automated tests with Jest and pytest.",
       },
-    },
-    levels: {
-      intermediate: "Intermediate",
-      basic: "Basic",
-    },
-    categories: {
-      backend: "Back end",
-      frontend: "Front end",
-      tools: "Tools",
+      tools: {
+        title: "Tools and infrastructure",
+        text: "Git and GitHub in teams, CI on GitHub Actions, Docker, Turborepo and Maven.",
+      },
     },
   },
   timeline: {
@@ -114,6 +114,8 @@ export const en: Dictionary = {
     title: "Projects.",
     intro:
       "Each project has a case study covering the problem, the solution and what I learned.",
+    moreTech: "+{count}",
+    moreTechLabel: "and {count} more in the case study",
     status: {
       completed: "Completed",
       "in-progress": "In development",
@@ -135,6 +137,7 @@ export const en: Dictionary = {
       overview: "Overview",
       context: "Context",
       role: "Responsibilities",
+      contribution: "My contribution",
       problem: "Problem",
       solution: "Solution",
       architecture: "Architecture",
@@ -143,6 +146,7 @@ export const en: Dictionary = {
       challenges: "Challenges",
       results: "Results",
       learnings: "Learnings",
+      nextSteps: "Next steps",
       technologies: "Technologies",
       gallery: "Gallery",
     },
@@ -159,11 +163,13 @@ export const en: Dictionary = {
   about: {
     title: "About.",
     description:
-      "Henrique Pella: education, background, languages and technologies. Software Engineering student at PUC-Campinas.",
+      "Henrique Pella: background, freelance data analysis work, a high school year in California and a Software Engineering degree at PUC-Campinas.",
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
-      "I'm a Software Engineering student at PUC-Campinas, expected to graduate in December 2027. Before university, I spent a year of high school at Lassen High School in California.",
-      "I'm looking for new professional opportunities in back-end and front-end development. I have intermediate knowledge of Python, Java, HTML, CSS and JavaScript. In the Integrative Project, I built API routes in Node.js and TypeScript backed by a SQL database, along with screens in HTML, CSS and JavaScript.",
+      "I'm a software developer studying Software Engineering at PUC-Campinas, expected to graduate in December 2027. I work from the database to the interface, with TypeScript, Python and Java.",
+      "In 2025, as a freelancer, I built a Python system for a client that turns spreadsheets of georeferenced data into spatial analyses, maps and technical PDF reports. At university I build software in teams on the integrative projects, using branches and pull requests: on DemandaTrack, I wrote the routes for request details, comments and editing.",
+      "Before university, I spent my senior year of high school at Lassen High School in California and graduated there. Studying and living in English every day left me comfortable reading documentation, writing and talking about technical work in English.",
+      "I'm looking for opportunities in software development, on the back end, the front end or in data.",
     ],
     facts: {
       education: "Education",
@@ -185,8 +191,6 @@ export const en: Dictionary = {
         note: "One year of high school in California, USA, and an English course from 2017 to 2021.",
       },
     ],
-    stackTitle: "Technologies.",
-    stackDescription: "Each level is my own assessment, the same one on my resume.",
     github: {
       title: "On GitHub.",
       description:

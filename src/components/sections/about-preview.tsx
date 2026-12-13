@@ -7,8 +7,8 @@ import type { Locale } from "@/types/content";
 
 /**
  * Short introduction in an editorial layout: the title in a narrow left
- * column, the first paragraph set large as a statement, then the facts.
- * The portrait lives in the hero now.
+ * column, the About page's opening sentence set large as a statement, then
+ * the facts. The rest of the story stays on the About page.
  */
 export function AboutPreview({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -24,7 +24,6 @@ export function AboutPreview({ locale }: { locale: Locale }) {
             <p className="max-w-[44ch] text-xl font-medium tracking-[-0.015em] text-pretty md:text-[1.5rem] md:leading-[1.45]">
               {dict.about.paragraphs[0]}
             </p>
-            <p className="mt-5 max-w-[62ch] text-muted">{dict.about.paragraphs[1]}</p>
             <Link
               href={localePath(locale, "/about")}
               className="group mt-6 inline-flex items-center gap-1.5 text-caption font-medium link"

@@ -9,48 +9,48 @@ export const services: Service[] = [
     id: "web",
     title: { pt: "Desenvolvimento web", en: "Web development" },
     description: {
-      pt: "Aplicações web modernas, responsivas e performáticas com React, Next.js e Node.js.",
-      en: "Modern, responsive and performant web applications with React, Next.js and Node.js.",
+      pt: "Interfaces em React e Next.js com TypeScript, como as do Fluxo e do projeto geoespacial.",
+      en: "React and Next.js interfaces in TypeScript, like the ones in Fluxo and the geospatial project.",
     },
   },
   {
     id: "apis",
     title: { pt: "APIs REST", en: "REST APIs" },
     description: {
-      pt: "APIs bem documentadas e escaláveis com Java, Spring Boot e Node.js.",
-      en: "Well-documented, scalable APIs with Java, Spring Boot and Node.js.",
+      pt: "APIs REST em NestJS, Express e FastAPI, com validação de entrada e testes de integração.",
+      en: "REST APIs in NestJS, Express and FastAPI, with input validation and integration tests.",
     },
   },
   {
-    id: "desktop",
-    title: { pt: "Aplicações desktop", en: "Desktop applications" },
+    id: "java",
+    title: { pt: "Java e Spring Boot", en: "Java and Spring Boot" },
     description: {
-      pt: "Sistemas desktop completos em Java, do design da interface à persistência de dados.",
-      en: "Complete desktop systems in Java, from UI design to data persistence.",
+      pt: "Aplicações web em Spring Boot com JPA e MySQL, como o Fut360, onde fiz os relatórios exportados em PDF.",
+      en: "Spring Boot web applications with JPA and MySQL, like Fut360, where I built the reports exported to PDF.",
     },
   },
   {
     id: "databases",
     title: { pt: "Banco de dados", en: "Databases" },
     description: {
-      pt: "Modelagem, procedures, functions e triggers em Oracle, PostgreSQL e MySQL.",
-      en: "Modeling, procedures, functions and triggers in Oracle, PostgreSQL and MySQL.",
+      pt: "Modelagem relacional e SQL em Oracle, MySQL, PostgreSQL e SQLite, e acesso por ORM com Prisma.",
+      en: "Relational modeling and SQL in Oracle, MySQL, PostgreSQL and SQLite, plus ORM access with Prisma.",
     },
   },
   {
     id: "qa",
     title: { pt: "QA e testes", en: "QA and testing" },
     description: {
-      pt: "Testes de qualidade para garantir software confiável e livre de regressões.",
-      en: "Quality testing to ensure reliable, regression-free software.",
+      pt: "Testes automatizados com Jest, Supertest e pytest, executados em CI no GitHub Actions.",
+      en: "Automated tests with Jest, Supertest and pytest, run in CI on GitHub Actions.",
     },
   },
   {
     id: "automation",
     title: { pt: "Automações", en: "Automation" },
     description: {
-      pt: "Scripts e rotinas em Python para automatizar tarefas repetitivas e integrar sistemas.",
-      en: "Python scripts and routines to automate repetitive tasks and integrate systems.",
+      pt: "Scripts em Python que leem planilhas, validam os dados e geram relatórios, como no projeto geoespacial.",
+      en: "Python scripts that read spreadsheets, validate the data and generate reports, as in the geospatial project.",
     },
   },
 ];

@@ -60,9 +60,11 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
 
+  // One graph: the person (referenced by @id from About and the case
+  // studies) and the site itself.
   const personJsonLd = {
-    "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteConfig.url}/#person`,
     name: siteConfig.fullName,
     alternateName: siteConfig.name,
     jobTitle: siteConfig.role[locale],
@@ -78,16 +80,33 @@ export default async function LocaleLayout({
     affiliation: { "@type": "CollegeOrUniversity", name: "PUC-Campinas" },
     knowsLanguage: ["pt-BR", "en"],
     knowsAbout: [
-      "Python",
-      "Java",
-      "JavaScript",
       "TypeScript",
+      "JavaScript",
+      "React",
+      "Next.js",
       "Node.js",
+      "NestJS",
+      "Python",
+      "FastAPI",
+      "Java",
       "SQL",
-      "HTML",
-      "CSS",
+      "Geospatial analysis",
     ],
     sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+  };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      personJsonLd,
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        inLanguage: localeTags[locale],
+        publisher: { "@id": `${siteConfig.url}/#person` },
+      },
+    ],
   };
 
   return (
@@ -114,7 +133,7 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
       </body>

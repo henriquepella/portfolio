@@ -45,7 +45,7 @@ Regra do acento: nunca é preenchimento de botão. Aparece no foco, no item de n
 | `project-panel`, `project-dot` | Painel e marcador tingidos com `--project` |
 | `spotlight` (V2.2) | Luz que segue o ponteiro dentro do bloco e acende a borda (1px) no hover. Posição em `--spot-x`/`--spot-y`, gravada por `PointerEffects`; só em dispositivos com hover |
 
-Cores de identidade dos projetos (campo `accent` em `src/content/projects.ts`): Fluxo `#10B981` (esmeralda), DemandaTrack `#3B82F6` (azul), Projeto Aldino `#8B5CF6` (violeta); os demais têm tons próprios e discretos. São decorativas: nunca usadas em texto.
+Cores de identidade dos projetos (campo `accent` em `src/content/projects.ts`): Fluxo `#10B981` (esmeralda), DemandaTrack `#3B82F6` (azul), Plataforma de Análise Geoespacial e Geoestatística `#8B5CF6` (violeta); os demais têm tons próprios e discretos. São decorativas: nunca usadas em texto.
 
 Superfícies: a home alterna o fundo da página com faixas `subtle` (Projetos e Tecnologias) e fecha com um painel `surface` iluminado (Contato).
 

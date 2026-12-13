@@ -278,9 +278,11 @@
 /* visible. No JavaScript is involved.                                 */
 /* ------------------------------------------------------------------ */
 
+/* Starts with about half of each line showing, so the name is painted on the
+   first frame (and counts as LCP there) instead of waiting for the motion. */
 @keyframes mask-up {
   from {
-    transform: translateY(108%);
+    transform: translateY(45%);
   }
 }
 
@@ -355,12 +357,12 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Hero masthead: each line rises out of its own mask. */
   .mask-line > span {
-    animation: mask-up 850ms var(--ease-out) both;
-    animation-delay: calc(var(--line, 0) * 90ms + 60ms);
+    animation: mask-up 700ms var(--ease-out) both;
+    animation-delay: calc(var(--line, 0) * 90ms);
   }
 
   .mask-dot {
-    animation: dot-in 450ms var(--ease-out) 760ms both;
+    animation: dot-in 450ms var(--ease-out) 600ms both;
   }
 
   .enter {
