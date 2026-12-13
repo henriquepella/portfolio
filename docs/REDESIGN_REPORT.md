@@ -10,7 +10,7 @@ O que mudou de fato para quem visita:
 
 - **Idiomas com URL própria** (`/pt`, `/en`): cada idioma é indexável, compartilhável e tem `lang`, canonical e `hreflang` corretos. Na V1, o inglês era trocado no navegador, na mesma URL, e só o português existia para buscadores.
 - **Estudos de caso** em `/projects/<slug>`, com contexto, responsabilidades, problema, solução, aprendizados e galeria. Seções sem dado não aparecem.
-- **Conteúdo alinhado ao currículo atualizado** (PT): disponibilidade, níveis de tecnologia, DemandaTrack, período do Aldino.
+- **Conteúdo alinhado ao currículo atualizado** (PT): disponibilidade, níveis de tecnologia, DemandaTrack, período do projeto geoespacial.
 - **Formulário que não mente**: validação no servidor, honeypot, rate limit, envio pelo servidor. A tela só mostra sucesso quando a mensagem foi aceita.
 - **Menos peso**: oito dependências de runtime a menos (animação, smooth scroll, formulários, calendário do GitHub). O movimento é CSS e respeita `prefers-reduced-motion`.
 - **Qualidade verificada**: lint, typecheck e build limpos; 89 testes Playwright passando (inclui axe WCAG 2.2 AA nos dois temas); acessibilidade 100 no Lighthouse em todas as páginas medidas.
@@ -258,13 +258,13 @@ Não inventei nada. Onde as fontes divergiam, segui o currículo atualizado, ou 
 | 1 | **LinkedIn** | O site usa `linkedin.com/in/henrique-aguiar-de-souza-pella-16009b328` (o link real do currículo antigo). O currículo novo mostra o texto `linkedin.com/in/henriquepella`, sem link. Qual é o certo? O LinkedIn bloqueia verificação automática |
 | 2 | **Currículo em inglês** | `Resume_Henrique_Pella_EN.pdf` é o antigo: não tem o DemandaTrack, e níveis e disponibilidade estão desatualizados |
 | 3 | **Capturas do Fut360** | Nomes e RAs removidos na V2.2 (seção 21); as versões antigas seguem na `main` até o merge. Continua em aberto: a tecnologia diverge: o projeto diz Java Swing + MySQL, as telas parecem web e o currículo fala em APIs REST |
-| 4 | **Destaques da home** | Fluxo, DemandaTrack, Aldino. O Fluxo não está no currículo novo e usa NestJS, Prisma e DDD, acima dos níveis declarados. Mantém como primeiro destaque? |
+| 4 | **Destaques da home** | Fluxo, DemandaTrack, projeto geoespacial. O Fluxo não está no currículo novo e usa NestJS, Prisma e DDD, acima dos níveis declarados. Mantém como primeiro destaque? |
 | 5 | **Cargo** | "Desenvolvedor de software" em vez de "Software Engineer" da V1 |
 | 6 | **Serviços** em Contato | Citam Spring Boot, procedures e triggers em Oracle, e QA, que não estão nas tecnologias do currículo. Vieram da V1; mantenho, ajusto ou removo? |
 | 7 | **Ensino médio no Brasil e curso de inglês** | Estão na trajetória (vieram da V1), mas não no currículo novo |
-| 8 | **Responsabilidades** | Só DemandaTrack e Aldino têm. Os outros projetos ganhariam muito com 2–3 linhas sobre o que foi seu |
+| 8 | **Responsabilidades** | Só DemandaTrack e o projeto geoespacial têm. Os outros projetos ganhariam muito com 2–3 linhas sobre o que foi seu |
 | 9 | **DemandaTrack** | Sem imagens nem repositório. Desde a V2.1 aparece com um diagrama de arquitetura montado só com as responsabilidades descritas, rotulado como diagrama. Capturas reais substituem o diagrama automaticamente |
-| 10 | **Capas ilustrativas** | Aldino e Biblioteca usam ilustrações, marcadas como tal no site |
+| 10 | **Capas ilustrativas** | O projeto geoespacial e a Biblioteca usam ilustrações, marcadas como tal no site |
 | 11 | **Foto** | É uma selfie de 640px, e desde a V2.1 está no hero (em tons de cinza, cor no hover). Uma foto com luz melhor, fundo neutro e pelo menos 1000px valorizaria muito a primeira tela |
 
 ## 19. Recomendações
@@ -285,7 +285,7 @@ A V2 foi aprovada na estrutura, mas lida como minimalista demais: pouca personal
 |---|---|---|
 | Hero | Nome a 248px ocupando a primeira tela inteira; CTAs abaixo da dobra em 1440×900 | Duas colunas 7/5. Nome a 150px (−40%), cargo em destaque, introdução, CTAs, GitHub, LinkedIn e e-mail, tudo na primeira tela em 1024×768, 1440×900 e 1920×1080. Retrato emoldurado com marcas de registro e legenda de formação; grade de linhas finas e uma luz índigo atrás |
 | Identidade | Fundo único, linhas finas | Faixas `subtle` em Projetos e Tecnologias, painel iluminado no Contato, grade com máscara, `--glow` e `--frame-shadow`. Monograma, paleta e Geist mantidos |
-| Projetos | Imagem solta, mesmo cinza para todos | Vitrine: cada projeto tem cor própria (Fluxo esmeralda, DemandaTrack azul, Aldino violeta), painel tingido com grade, captura em moldura que sangra pela borda e sobe no hover, linhas alternadas na home, tecnologias em etiquetas, links com seta |
+| Projetos | Imagem solta, mesmo cinza para todos | Vitrine: cada projeto tem cor própria (Fluxo esmeralda, DemandaTrack azul, geoespacial violeta), painel tingido com grade, captura em moldura que sangra pela borda e sobe no hover, linhas alternadas na home, tecnologias em etiquetas, links com seta |
 | DemandaTrack sem imagem | Placeholder com o nome | Diagrama de arquitetura em HTML (interface → API Express → banco SQL, API de feriados), feito só com o que o projeto já descreve e rotulado "Diagrama" |
 | Trajetória | Tabela | Linha do tempo com trilho, ícone por tipo (freelance, graduação, intercâmbio, escola, curso), período como marcador, descrição curta e link para o projeto. Título fixo na lateral |
 | Tecnologias | Lista com níveis | Bento de 4 áreas (Front-end, Back-end, Banco de dados, Engenharia de software) com ícones e os projetos onde cada área foi usada. Os níveis do currículo saíram da home e continuam na página Sobre |
@@ -293,7 +293,7 @@ A V2 foi aprovada na estrutura, mas lida como minimalista demais: pouca personal
 | Ritmo | 144px entre seções e 64px até o conteúdo | 112px e 56px; seções seguidas no mesmo fundo dividem o vão; cada seção com composição própria |
 | Movimento | Entrada do nome, revelação de imagens | Também: entrada do retrato (só transform), marcas de registro, revelação na rolagem de blocos e itens da trajetória, moldura que sobe no hover, botões que afundam ao clicar e setas que avançam, transição entre páginas com `ViewTransition` do React. Tudo desligado com movimento reduzido |
 
-Textos novos: só descrições curtas da trajetória e das áreas de tecnologia, tiradas do que o site e o currículo já dizem (por exemplo, "mais de 50 visualizações" do Aldino, "conclusão prevista para dezembro de 2027" da página Sobre). Nenhum projeto, métrica ou experiência nova.
+Textos novos: só descrições curtas da trajetória e das áreas de tecnologia, tiradas do que o site e o currículo já dizem (por exemplo, "mais de 50 visualizações" do projeto geoespacial, "conclusão prevista para dezembro de 2027" da página Sobre). Nenhum projeto, métrica ou experiência nova.
 
 ### Antes e depois
 
@@ -339,7 +339,7 @@ Polimento sobre a V2.1, sem redesenho: identidade HP., paleta, navbar, vitrine a
 | Capturas do Fluxo | `cover.png`, `lancamentos.png`, `orcamentos.png` e `categorias.png` recortadas para dentro da borda cinza e do fundo escuro que vinham embutidos (a moldura agora é só a do site). A capa mostrava o selo "N" do modo dev do Next.js no canto inferior esquerdo: cobri com um quadrado na cor da sidebar. Os originais continuam no histórico do git |
 | Capturas do Fut360 | O nome de um colega de turma e o avatar com a inicial dele apareciam no canto superior direito das cinco telas (em `atletas.png`, desfocado atrás de um modal, mas legível). Foram cobertos com a cor do fundo; fica só o ícone de sair. O rodapé de `dashboard.png` listava os cinco integrantes com os números de RA; a linha saiu e ficou só "Projeto Integrador - Fut360". A barra de status do navegador ("localhost:8080/…") saiu do rodapé de `relatorios.png`, `calendario.png` e `financeiro.png` |
 | Mídia dos projetos | Painel 16:9; no hover, luz na cor do projeto sobe por trás da moldura e a imagem cresce 2%. Captura mais larga que a moldura fica ancorada à esquerda, onde está a navegação do app |
-| Galeria do estudo de caso | Miniaturas com `object-contain` sobre o painel tingido: a imagem aparece inteira. Prepara o Aldino para mapas, gráficos e páginas de relatório (a galeria dele continua vazia até existirem imagens reais; veja `ADDING_PROJECTS.md`) |
+| Galeria do estudo de caso | Miniaturas com `object-contain` sobre o painel tingido: a imagem aparece inteira. Prepara o projeto geoespacial para mapas, gráficos e páginas de relatório (a galeria dele continua vazia até existirem imagens reais; veja `ADDING_PROJECTS.md`) |
 | Diagrama do DemandaTrack | Conferido no repositório da equipe (`Nathan-Kenzo/PI-II-Time2`): o banco tem as tabelas `comentario` e `historico`, e o servidor Express consulta a BrasilAPI de feriados ao criar e editar demandas (o front também consulta, para avisar antes de enviar). O diagrama já desenhava a API sob o servidor; o banco passou a dizer "Demandas e comentários, Histórico automático". Os itens de cada camada só aparecem quando o painel tem largura para eles |
 | Tipografia | `h1` 112 → 88px no máximo, `h2` 64 → 56px, `h3` 32 → 28px, com entrelinha um pouco mais aberta. A declaração do Sobre saiu de `h3` para 24px com largura de 44 caracteres |
 | Contraste | `muted` e `faint` mais claros no escuro e mais escuros no claro (tabela em `DESIGN_SYSTEM.md`): `faint` vai de 4.9 para 5.5:1 no pior caso do escuro e de 4.6 para 5.5:1 no claro |
@@ -385,5 +385,5 @@ Altura da home: 6455 → 6128px (1440), 6525 → 6152px (1920), 8875 → 8631px 
 - **Versões antigas do Fut360.** As telas com nomes e RAs continuam na `main` (e no site em produção, que sai da `main`) até o merge, e no histórico do git depois dele. Apagar do histórico exige reescrevê-lo e um force push, o que só faço com autorização explícita.
 - **Banco do DemandaTrack.** O repositório usa Oracle (`sqlplus`, `xepdb1` no README). O site diz "SQL" e "Banco SQL", o que está certo, mas "Oracle" seria mais específico se você quiser citar no texto.
 - **Capturas novas na pasta.** Resolvido na auditoria de imagens (docs/IMAGE_AUDIT_REPORT.md): 39 selecionadas, tratadas e em WebP/JPEG; o resto saiu de `public/` com backup local.
-- **Aldino.** A galeria agora tem dez capturas reais do sistema (base de demonstração). Falta confirmar a descrição "dados urbanos" (veja docs/IMAGE_AUDIT_REPORT.md).
+- **Projeto geoespacial.** A galeria agora tem dez capturas reais do sistema (base de demonstração). Falta confirmar a descrição "dados urbanos" (veja docs/IMAGE_AUDIT_REPORT.md).
 - **Formulário de contato.** Falta um envio real a partir do preview (seção 14).

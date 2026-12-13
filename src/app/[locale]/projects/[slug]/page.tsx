@@ -196,6 +196,8 @@ export default async function CaseStudyPage({ params }: Props) {
           />
           {project.cover?.illustration ? (
             <p className="mt-3 text-label text-faint">{t.illustrationNote}</p>
+          ) : project.cover?.synthetic ? (
+            <p className="mt-3 text-label text-faint">{t.syntheticNote}</p>
           ) : !project.cover && project.diagram ? (
             <p className="mt-3 text-label text-faint">{t.diagramNote}</p>
           ) : null}
@@ -323,6 +325,9 @@ export default async function CaseStudyPage({ params }: Props) {
                     </Lightbox>
                     <figcaption className="mt-3 text-caption text-muted">
                       {(image.caption ?? image.alt)[locale]}
+                      {image.synthetic ? (
+                        <span className="mt-1 block text-label text-faint">{t.synthetic}</span>
+                      ) : null}
                     </figcaption>
                   </figure>
                 </li>

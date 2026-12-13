@@ -24,7 +24,7 @@ Data: 11/12/2026. Branch: `redesign/v2`. A `main` não foi alterada.
 - **Formato.** As imagens da galeria são WebP com qualidade 86. As capas são JPEG com qualidade 88, mozjpeg e croma 4:4:4. A capa também é a imagem de Open Graph do estudo de caso, e o LinkedIn não exibe WebP de forma confiável. No navegador, o `next/image` entrega AVIF ou WebP em qualquer caso (`images.formats` em `next.config.ts`).
 - **Resolução.** As capturas vinham em 2× (2880 × 1800 e 2560 × 1600). Foram reduzidas para no máximo 1920 de largura e 1800 de altura, sem ampliar as que já eram menores. Três exceções:
   - o dashboard completo do Fluxo, uma página inteira, vai até 2100 de altura;
-  - o relatório PDF do Aldino tem quatro páginas lado a lado e vai até 2560 de largura, para o texto continuar legível no lightbox;
+  - o relatório PDF do projeto geoespacial tem quatro páginas lado a lado e vai até 2560 de largura, para o texto continuar legível no lightbox;
   - as telas de celular ficaram com cerca de 830 × 1800.
 - **Proporção.** Foi mantida em todas as imagens, com uma exceção: a capa do Registro de Riscos (quatro celulares, 2:1) é mais larga que a moldura da capa e perdia o último celular. Ela ganhou faixas acima e abaixo na cor do próprio fundo (rgb 236, 253, 240) até chegar a 16:10. Nenhum elemento novo foi desenhado.
 - **Bordas.** Nenhuma das capturas novas tinha barra de navegador, barra de status ou borda embutida. Não houve recorte.
@@ -34,7 +34,7 @@ Data: 11/12/2026. Branch: `redesign/v2`. A `main` não foi alterada.
   - A tela "dashboard completo", com o rodapé que lista os integrantes e os RAs, foi descartada.
 - **Conferência de dados pessoais nas demais.**
   - Aurora: dados sintéticos de empresa fictícia, e-mails `@aurora.example`.
-  - Aldino: base de demonstração `demo_soil.xlsx`, "Fazenda Modelo", e responsável técnico como texto de exemplo.
+  - Projeto geoespacial: base de demonstração `demo_soil.xlsx`, "Fazenda Modelo", e responsável técnico como texto de exemplo.
   - Fluxo: o nome do próprio Henrique na barra lateral.
   - Registro de Riscos: as coordenadas apontam para a região do campus I da PUC-Campinas, e o único e-mail visível (`henrique@exemplo.com`) estava em uma tela descartada.
   - Biblioteca: membros e funcionários de exemplo do seed. A tela com os hashes BCrypt foi descartada.
@@ -62,11 +62,11 @@ As pastas seguem o slug do projeto. A exceção é `biblioteca/`, que já existi
 
 A sequência conta a história: escolher → perguntar → ver a fonte → outros domínios → limites → celular.
 
-### Projeto Aldino: 10
+### Projeto geoespacial: 10
 
 | Arquivo | Origem |
 |---|---|
-| `aldino/cover.jpg` | 12, painel de resultados (tema escuro) |
+| `geoespacial/cover.jpg` | 12, painel de resultados (tema escuro) |
 | `column-mapping.webp` | 03, confirmar colunas |
 | `data-diagnostics.webp` | 04, diagnóstico da base |
 | `analysis-pipeline.webp` | 05, executar análise |
@@ -134,14 +134,14 @@ Não há capturas. O card e o estudo de caso continuam com o diagrama de arquite
 |---|---|---|
 | Aurora | 05, agente de ouvidoria com sugestões | Mesmo layout do menu de sugestões (02), com outro agente |
 | Aurora | 09, início no celular | Repete a tela inicial (01). A versão de celular escolhida (10) mostra mais |
-| Aldino | 01, lista de projetos | Lista com um item, sem informação |
-| Aldino | 02, painel (claro) | Mesmo conteúdo da capa escura (12) |
-| Aldino | 07, mapas de deriva externa | Mesma tela de 06 para outro método. O mapa final (15) mostra o resultado em tamanho legível |
-| Aldino | 10, galeria de mapas | Miniaturas de mapas que já aparecem grandes (15, 16) |
-| Aldino | 11, ESDA univariada | Estatística básica, menos representativa que Moran e LISA |
-| Aldino | 13, krigagem (escuro) | Versão escura de 06 |
-| Aldino | 14, mapa de krigagem ordinária | Quase idêntico ao 15 pelo hash perceptual. O 15 é o método vencedor |
-| Aldino | `cover.jpg` antigo | Ilustração abstrata, substituída por captura real (mesmo nome, conteúdo novo) |
+| Geoespacial | 01, lista de projetos | Lista com um item, sem informação |
+| Geoespacial | 02, painel (claro) | Mesmo conteúdo da capa escura (12) |
+| Geoespacial | 07, mapas de deriva externa | Mesma tela de 06 para outro método. O mapa final (15) mostra o resultado em tamanho legível |
+| Geoespacial | 10, galeria de mapas | Miniaturas de mapas que já aparecem grandes (15, 16) |
+| Geoespacial | 11, ESDA univariada | Estatística básica, menos representativa que Moran e LISA |
+| Geoespacial | 13, krigagem (escuro) | Versão escura de 06 |
+| Geoespacial | 14, mapa de krigagem ordinária | Quase idêntico ao 15 pelo hash perceptual. O 15 é o método vencedor |
+| Geoespacial | `cover.jpg` antigo | Ilustração abstrata, substituída por captura real (mesmo nome, conteúdo novo) |
 | Fluxo | 01, 03, 04, 05, 06, 07 e 10 (tema claro) | Duplicatas das versões escuras escolhidas. O tema claro aparece no dashboard completo |
 | Fluxo | 12, dashboard completo (escuro) | Duplicata do 02, que ficou para mostrar o tema claro |
 | Fluxo | 17, categorias (escuro) | Lista simples, pouco valor |
@@ -172,7 +172,7 @@ Antes de apagar, procurei referências a cada arquivo em `src/`, `tests/`, `docs
 
 - `src/content/projects.ts`:
   - capas e galerias novas, com `alt` e `caption` em PT e EN;
-  - `illustration: true` saiu de Aldino e Biblioteca, porque as capas agora são capturas reais;
+  - `illustration: true` saiu do projeto geoespacial e da Biblioteca, porque as capas agora são capturas reais;
   - a entrada do RPG Adventure foi substituída pelo Assistente Aurora, com texto tirado só do README do repositório: problema, solução, funcionalidades, desafios, resultados com os números da avaliação (inclusive o conjunto de validação, que é menor), aprendizados e o link do repositório.
 - `src/content/skills.ts`: o Aurora entra em Python, FastAPI, HTML, CSS e JavaScript na visão de tecnologias da home. FastAPI estava sem projeto.
 - `tests/logic.spec.ts`: um teste novo falha se sobrar em `public/projects/` um arquivo que nenhum projeto usa. Já existia o teste inverso, que falha se uma referência apontar para um arquivo inexistente.
@@ -186,7 +186,7 @@ Antes de apagar, procurei referências a cada arquivo em `src/`, `tests/`, `docs
   - `preload` na capa do estudo de caso e nos primeiros cards;
   - galeria com carregamento tardio (padrão);
   - formatos AVIF e WebP.
-- **Cache.** `aldino/cover.jpg` manteve o nome com conteúdo novo, então o cache do otimizador (`.next/cache/images`) foi apagado antes dos testes.
+- **Cache.** `geoespacial/cover.jpg` manteve o nome com conteúdo novo, então o cache do otimizador (`.next/cache/images`) foi apagado antes dos testes.
 
 ## Validação
 
@@ -199,13 +199,13 @@ Antes de apagar, procurei referências a cada arquivo em `src/`, `tests/`, `docs
 | `npm run build` | OK, 30 rotas estáticas. `/pt/projects/aurora-assistente` gerada |
 | Playwright (desktop e mobile, 3 workers) | 90 passaram, 1 ignorado (o mesmo de antes). Inclui os estudos de caso com verificação de imagem decodificada, o lightbox, o layout sem overflow no celular e o axe (WCAG 2.2 AA) |
 | Imagens quebradas nas páginas | 0, em todos os estudos de caso, na lista de projetos e na home, em 1440 × 900 (escuro, PT) e 390 × 844 (EN) |
-| Inspeção visual | Capturas de página inteira dos sete estudos de caso, da lista e da home, mais o Aldino e o Fut360 no tema claro e o lightbox aberto no Aurora. As galerias aparecem inteiras, sem corte, nos dois temas |
+| Inspeção visual | Capturas de página inteira dos sete estudos de caso, da lista e da home, mais o projeto geoespacial e o Fut360 no tema claro e o lightbox aberto no Aurora. As galerias aparecem inteiras, sem corte, nos dois temas |
 | Rotas antigas | `/pt/projects/rpg-adventure` e `/projects/rpg/*.png` respondem 404 |
 
 ## Limitações e pontos para você decidir
 
 - **Histórico do git.** As imagens antigas continuam no histórico, e na `main` até o merge. Isso inclui as versões do Fut360 com o nome do colega, que estão na `main`. O histórico não foi reescrito.
-- **Aldino: "dados urbanos" × solo.** O texto do site fala em dados urbanos multidimensionais. As capturas mostram o sistema rodando sobre uma base de demonstração de análise de solo. Não mudei o texto, porque é informação profissional: confirme qual descrição vale. As legendas dizem que os dados são de demonstração.
+- **Projeto geoespacial: "dados urbanos" × solo.** O texto do site fala em dados urbanos multidimensionais. As capturas mostram o sistema rodando sobre uma base de demonstração de análise de solo. Não mudei o texto, porque é informação profissional: confirme qual descrição vale. As legendas dizem que os dados são de demonstração.
 - **Fut360: tecnologia.** O site lista Java, Swing, MySQL e JDBC, mas as capturas mostram uma interface web. A divergência já estava registrada e continua aberta.
 - **Biblioteca.** As telas de terminal vêm em janelas compostas, com título descritivo. Tratei como saída real do sistema, como dizem os títulos. Se alguma não for, a capa deve voltar a levar `illustration: true`.
 - **Capa do Registro de Riscos no celular.** Abaixo de 640 px, o estudo de caso usa uma moldura 4:3 ancorada à esquerda, e o quarto celular aparece cortado. É o comportamento da moldura em todas as capas largas. A galeria e o lightbox mostram as telas inteiras.

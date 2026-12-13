@@ -26,6 +26,11 @@ export interface ProjectImage {
    * never be mistaken for a real screenshot.
    */
   illustration?: boolean;
+  /**
+   * A capture of the real software running on a synthetic demo dataset
+   * (generated data, never client data). The UI labels it as such.
+   */
+  synthetic?: boolean;
 }
 
 /** Muted MP4 with a poster. Loads nothing until the visitor presses play. */

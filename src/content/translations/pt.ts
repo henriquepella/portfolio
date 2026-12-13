@@ -129,6 +129,7 @@ export const pt = {
     repository: "Código-fonte",
     demo: "Demonstração",
     illustration: "Ilustração",
+    synthetic: "Dados sintéticos",
     noImages: "Sem imagens publicadas",
     diagram: "Diagrama",
     diagramNote:
@@ -136,6 +137,8 @@ export const pt = {
     videoNote: "Vídeo de {seconds} s, sem áudio. Gravado no app rodando localmente, com dados fictícios.",
     illustrationNote:
       "Imagem ilustrativa: não é uma captura do sistema em funcionamento.",
+    syntheticNote:
+      "Captura do sistema real rodando com uma base de demonstração sintética: dados gerados, sem dados, coordenadas ou informações de cliente.",
     back: "Todos os projetos",
     next: "Próximo projeto",
     sections: {

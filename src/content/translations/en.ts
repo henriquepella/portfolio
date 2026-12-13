@@ -125,6 +125,7 @@ export const en: Dictionary = {
     repository: "Source code",
     demo: "Live demo",
     illustration: "Illustration",
+    synthetic: "Synthetic data",
     noImages: "No images published yet",
     diagram: "Diagram",
     diagramNote:
@@ -132,6 +133,8 @@ export const en: Dictionary = {
     videoNote: "{seconds}-second video, no audio. Recorded from the app running locally, with fictitious data.",
     illustrationNote:
       "Illustrative image: not a capture of the running software.",
+    syntheticNote:
+      "Capture of the real system running on a synthetic demo dataset: generated data, with no client data, coordinates or information.",
     back: "All projects",
     next: "Next project",
     sections: {

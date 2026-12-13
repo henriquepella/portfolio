@@ -10,6 +10,7 @@ import type { Locale, Project } from "@/types/content";
  * bottom edge. Four honest states:
  * - a screenshot, framed as is;
  * - an illustration, framed with a visible "Illustration" tag;
+ * - a capture on synthetic demo data, tagged "Synthetic data";
  * - no image but a diagram, drawn from the project data and tagged;
  * - nothing yet, a typographic placeholder that says so.
  */
@@ -29,7 +30,13 @@ export function ProjectMedia({
   const t = getDictionary(locale).projects;
   const image = project.cover;
   const diagram = !image ? project.diagram : undefined;
-  const tag = image?.illustration ? t.illustration : diagram ? t.diagram : null;
+  const tag = image?.illustration
+    ? t.illustration
+    : image?.synthetic
+      ? t.synthetic
+      : diagram
+        ? t.diagram
+        : null;
 
   return (
     <div

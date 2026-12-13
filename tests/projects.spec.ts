@@ -58,6 +58,32 @@ test("the Fluxo demo video is described and downloads nothing until played", asy
   expect((await response.body()).length).toBeLessThan(5_000_000);
 });
 
+for (const locale of ["pt", "en"] as const) {
+  test(`geospatial case study labels synthetic captures and names no client: ${locale}`, async ({ page, request }) => {
+    const t = getDictionary(locale).projects;
+    const project = publicProjects.find((p) => p.slug === "geoespacial")!;
+    // Every capture of this project runs on the synthetic demo dataset.
+    expect(project.cover?.synthetic).toBe(true);
+    expect(project.gallery.every((image) => image.synthetic)).toBe(true);
+    // The repository stays unlinked until its exposure is reviewed.
+    expect(project.repositoryUrl).toBeUndefined();
+
+    const html = await (await request.get(`/${locale}/projects/geoespacial`)).text();
+    expect(html).not.toMatch(/aldino/i);
+
+    await page.goto(`/${locale}/projects/geoespacial`);
+    await expect(page.getByText(t.syntheticNote)).toBeVisible();
+    const captions = page.locator("#gallery-title ~ ul figcaption");
+    await expect(captions).toHaveCount(project.gallery.length);
+    for (const caption of await captions.all()) await expect(caption).toContainText(t.synthetic);
+    await expect(page.locator("main a[href*=\"github.com\"]")).toHaveCount(0);
+
+    // The card in the list carries the same tag.
+    await page.goto(`/${locale}/projects`);
+    await expect(page.locator("main article", { hasText: project.title[locale] })).toContainText(t.synthetic);
+  });
+}
+
 test("cards show year and the main stack, with no project classification", async ({ page }) => {
   const dict = getDictionary("pt").projects;
   await page.goto("/pt/projects");

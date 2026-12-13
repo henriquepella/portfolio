@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
         destination: "/:locale/projects/geoespacial",
         permanent: true,
       },
-      // The Aldino2 README embeds an image from the old folder.
+      // An image embedded in the original project's README uses the old folder.
       {
         source: "/projects/aldino/:file",
         destination: "/projects/geoespacial/:file",

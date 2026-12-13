@@ -7,7 +7,7 @@ import type { StackArea } from "@/types/content";
  *
  * Sources: each project's entry in projects.ts and its repository
  * (Fluxo: apps/api/prisma/schema.prisma uses SQLite; Geospatial: the
- * imports in Aldino2's backend, which never imports GeoPandas; Aurora: its README and CI;
+ * imports in its backend, which never imports GeoPandas; Aurora: its README and CI;
  * Fut360: its pom.xml, Spring Boot 3.5 with JPA, Thymeleaf, MySQL and iText).
  */
 export const stackAreas: StackArea[] = [

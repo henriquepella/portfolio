@@ -350,9 +350,10 @@ export const projects: Project[] = [
       "Docker",
     ],
     // Captures of the web app running on its synthetic demo dataset (fixed
-    // seed, local grid), never client data: the captions say so.
+    // seed, local grid), never client data: `synthetic` labels each one.
     cover: {
       src: "/projects/geoespacial/cover.jpg",
+      synthetic: true,
       alt: {
         pt: "Painel de resultados da análise geoestatística no tema escuro, com número de pontos, I de Moran e o melhor método de interpolação",
         en: "Geostatistical analysis results panel in dark theme, with point count, Moran's I and the best interpolation method",
@@ -361,6 +362,7 @@ export const projects: Project[] = [
     gallery: [
       {
         src: "/projects/geoespacial/column-mapping.webp",
+        synthetic: true,
         alt: {
           pt: "Assistente de importação confirmando as colunas de coordenadas, o sistema de referência e as variáveis a analisar",
           en: "Import wizard confirming the coordinate columns, the reference system and the variables to analyze",
@@ -372,6 +374,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/data-diagnostics.webp",
+        synthetic: true,
         alt: {
           pt: "Diagnóstico da base: registros, duplicidades, pontos coincidentes, coordenadas inválidas e valores ausentes",
           en: "Dataset diagnostics: records, duplicates, coincident points, invalid coordinates and missing values",
@@ -383,6 +386,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/analysis-pipeline.webp",
+        synthetic: true,
         alt: {
           pt: "Tela para executar a análise completa, com a lista das etapas que serão calculadas",
           en: "Screen to run the full analysis, listing the steps that will be computed",
@@ -394,6 +398,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/kriging-maps.webp",
+        synthetic: true,
         alt: {
           pt: "Resultados da krigagem: métricas de validação, variograma experimental com modelos ajustados e mapa interpolado",
           en: "Kriging results: validation metrics, experimental variogram with fitted models and interpolated map",
@@ -405,6 +410,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/moran-scatter.webp",
+        synthetic: true,
         alt: {
           pt: "Resumo do diagrama de dispersão de Moran por variável, com os gráficos de dispersão",
           en: "Moran scatter plot summary per variable, with the scatter charts",
@@ -416,6 +422,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/method-comparison.webp",
+        synthetic: true,
         alt: {
           pt: "Comparação dos métodos de interpolação por validação cruzada, com o método vencedor e o ranking por RMSE",
           en: "Cross-validated comparison of interpolation methods, with the winning method and the RMSE ranking",
@@ -427,6 +434,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/external-drift-kriging-map.webp",
+        synthetic: true,
         alt: {
           pt: "Mapa da estimativa final por krigagem com deriva externa para uma das variáveis analisadas",
           en: "Final estimate map from kriging with external drift for one of the analyzed variables",
@@ -438,6 +446,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/lisa-map.webp",
+        synthetic: true,
         alt: {
           pt: "Mapa LISA (Moran local) com agrupamentos Alto-Alto e Baixo-Baixo e pontos sem significância",
           en: "LISA (local Moran) map with High-High and Low-Low clusters and non-significant points",
@@ -446,6 +455,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/geoespacial/generated-report.webp",
+        synthetic: true,
         alt: {
           pt: "Páginas do relatório técnico em PDF: capa, sumário, estatística descritiva e diagrama de Moran",
           en: "Technical PDF report pages: cover, contents, descriptive statistics and Moran scatter plot",
@@ -456,7 +466,8 @@ export const projects: Project[] = [
         },
       },
     ],
-    repositoryUrl: "https://github.com/henriquepella/Aldino2",
+    // No repository link for now: the repository stays unlinked until its
+    // public exposure has been reviewed.
   },
   {
     slug: "fut360",
