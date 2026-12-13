@@ -10,6 +10,10 @@ import type { NextConfig } from "next";
  * JSON-LD block and Next's inline bootstrap; moving to nonces would force
  * every page to render dynamically. `unsafe-eval` is added in development
  * only, where React uses eval for debugging stacks.
+ *
+ * `upgrade-insecure-requests` is sent only from Vercel builds (VERCEL=1),
+ * where the site is HTTPS. WebKit also upgrades http://localhost, so with it
+ * a local `next start` loads nothing in Safari.
  */
 const isDev = process.env.NODE_ENV === "development";
 
@@ -25,7 +29,7 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   "connect-src 'self'",
   "manifest-src 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
@@ -36,6 +40,8 @@ const securityHeaders = [
   },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
+  // Isolates the window from any page it opens or that opens it.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -58,6 +64,12 @@ const nextConfig: NextConfig = {
       {
         source: "/:locale/projects/aldino",
         destination: "/:locale/projects/geoespacial",
+        permanent: true,
+      },
+      // The Aldino2 README embeds an image from the old folder.
+      {
+        source: "/projects/aldino/:file",
+        destination: "/projects/geoespacial/:file",
         permanent: true,
       },
     ];
