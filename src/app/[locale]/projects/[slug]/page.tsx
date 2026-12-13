@@ -88,7 +88,6 @@ export default async function CaseStudyPage({ params }: Props) {
   const gallery = project.gallery;
 
   const facts = [
-    { term: t.facts.category, value: t.categories[project.category] },
     project.year ? { term: t.facts.year, value: String(project.year) } : null,
     { term: t.facts.status, value: t.status[project.status] },
   ].filter((fact) => fact !== null);
@@ -126,7 +125,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
         </header>
 
-        <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-4 md:mt-14">
+        <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-3 md:mt-14">
           {facts.map((fact, index) => (
             <div key={fact.term} className="border-b border-border py-4 pr-4">
               <dt className="text-label text-faint">{fact.term}</dt>

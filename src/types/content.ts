@@ -7,7 +7,7 @@ export type Localized<T = string> = Record<Locale, T>;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Where the work came from. Doubles as the filter on /projects. */
+/** Where the work came from. Internal only: not shown on the site. */
 export type ProjectCategory = "personal" | "freelance" | "academic";
 
 export type ProjectStatus = "completed" | "in-progress" | "archived";

@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "Henrique Pella, software developer",
     description:
-      "Portfolio of Henrique Pella, Software Engineering student at PUC-Campinas looking for a back-end and front-end development internship. Projects with Node.js, TypeScript, Python and Java.",
+      "Portfolio of Henrique Pella, Software Engineering student at PUC-Campinas looking for back-end and front-end development opportunities. Projects with Node.js, TypeScript, Python and Java.",
     ogLocale: "en_US",
     ogTagline: "Software Engineering, PUC-Campinas",
   },
@@ -35,9 +35,9 @@ export const en: Dictionary = {
     emailCopied: "Email copied",
   },
   hero: {
-    status: "Available for an afternoon internship, 12:00 to 18:00 (BRT)",
+    status: "Available for new professional opportunities in the afternoon, 12:00 to 18:00 (BRT)",
     intro:
-      "Software Engineering student at PUC-Campinas, looking for a back-end and front-end development internship. I work with Python, Java and JavaScript, and build Node.js and TypeScript APIs backed by SQL databases.",
+      "Software Engineering student at PUC-Campinas, looking for back-end and front-end development opportunities. I work with Python, Java and JavaScript, and build Node.js and TypeScript APIs backed by SQL databases.",
     primaryCta: "View projects",
     resumeCta: "Download resume",
   },
@@ -113,27 +113,12 @@ export const en: Dictionary = {
   projects: {
     title: "Projects.",
     intro:
-      "Freelance work, academic team projects and personal projects. Each one has a case study covering the problem, the solution and what I learned.",
-    filterLabel: "Filter projects by origin",
-    all: "All",
-    filters: {
-      personal: "Personal",
-      freelance: "Freelance",
-      academic: "Academic",
-    },
-    categories: {
-      personal: "Personal project",
-      freelance: "Freelance",
-      academic: "Academic project",
-    },
+      "Each project has a case study covering the problem, the solution and what I learned.",
     status: {
       completed: "Completed",
       "in-progress": "In development",
       archived: "Archived",
     },
-    empty: "No projects in this category yet.",
-    emptyAction: "Show all projects",
-    resultCount: "{count} of {total} projects",
     caseStudy: "Read case study",
     repository: "Source code",
     demo: "Live demo",
@@ -162,7 +147,6 @@ export const en: Dictionary = {
       gallery: "Gallery",
     },
     facts: {
-      category: "Origin",
       year: "Year",
       status: "Status",
       links: "Links",
@@ -179,17 +163,17 @@ export const en: Dictionary = {
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
       "I'm a Software Engineering student at PUC-Campinas, expected to graduate in December 2027. Before university, I spent a year of high school at Lassen High School in California.",
-      "I'm looking for a back-end and front-end development internship. I have intermediate knowledge of Python, Java, HTML, CSS and JavaScript. In the Integrative Project, I built API routes in Node.js and TypeScript backed by a SQL database, along with screens in HTML, CSS and JavaScript.",
+      "I'm looking for new professional opportunities in back-end and front-end development. I have intermediate knowledge of Python, Java, HTML, CSS and JavaScript. In the Integrative Project, I built API routes in Node.js and TypeScript backed by a SQL database, along with screens in HTML, CSS and JavaScript.",
     ],
     facts: {
       education: "Education",
-      educationValue: "Software Engineering, PUC-Campinas, 2024–2027",
+      educationValue: "Software Engineering, PUC-Campinas, 2024 to 2027",
       location: "Based in",
       languages: "Languages",
       languagesValue: "Portuguese (native), English (advanced)",
       availability: "Availability",
       availabilityValue:
-        "Internship of 6 hours a day, 12:00 to 18:00 (BRT). Remote, hybrid or on-site in the Campinas area.",
+        "6 hours a day, 12:00 to 18:00 (BRT). Remote, hybrid or on-site in the Campinas area.",
     },
     journey: "Background.",
     languagesTitle: "Languages.",
@@ -238,7 +222,7 @@ export const en: Dictionary = {
       message: "Message",
       namePlaceholder: "Your name",
       emailPlaceholder: "you@company.com",
-      subjectPlaceholder: "Internship opening, project, question…",
+      subjectPlaceholder: "Professional opportunity, project, question…",
       messagePlaceholder: "Tell me a little about the opportunity or the project.",
       required: "All fields are required.",
       send: "Send message",

@@ -3,23 +3,6 @@ import { getNextProject, publicProjects } from "@/content/projects";
 
 const cards = (page: Page) => page.locator("main article");
 
-test("category filter narrows the list and can be reset", async ({ page }) => {
-  await page.goto("/pt/projects");
-  const total = publicProjects.length;
-  const academic = publicProjects.filter((p) => p.category === "academic").length;
-  await expect(cards(page)).toHaveCount(total);
-
-  const group = page.getByRole("group", { name: "Filtrar projetos por origem" });
-  const academicButton = group.getByRole("button", { name: /Acadêmicos/ });
-  await academicButton.click();
-  await expect(academicButton).toHaveAttribute("aria-pressed", "true");
-  await expect(cards(page)).toHaveCount(academic);
-  await expect(page.getByText(`${academic} de ${total} projetos`)).toBeVisible();
-
-  await group.getByRole("button", { name: /Todos/ }).click();
-  await expect(cards(page)).toHaveCount(total);
-});
-
 test("project list works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

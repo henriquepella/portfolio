@@ -146,14 +146,14 @@ export function Hero({ locale }: { locale: Locale }) {
           ))}
 
           <figure className="photo-in group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-subtle shadow-[var(--frame-shadow)]">
-            {/* Source is a 640px square: the frame stays at most 416px wide. */}
+            {/* Source is 959×980: enough for the 416px frame at 2x. */}
             <Image
               src="/avatar.jpg"
               alt={dict.about.portraitAlt}
               fill
               preload
               sizes="(min-width: 768px) 416px, 288px"
-              className="object-cover grayscale-[0.85] transition-[filter] duration-700 group-hover:grayscale-0"
+              className="object-cover"
             />
             <div
               aria-hidden="true"

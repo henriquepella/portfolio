@@ -7,7 +7,7 @@ export const pt = {
   meta: {
     title: "Henrique Pella, desenvolvedor de software",
     description:
-      "Portfólio de Henrique Pella, estudante de Engenharia de Software na PUC-Campinas em busca de estágio em desenvolvimento back-end e front-end. Projetos com Node.js, TypeScript, Python e Java.",
+      "Portfólio de Henrique Pella, estudante de Engenharia de Software na PUC-Campinas em busca de oportunidades em desenvolvimento back-end e front-end. Projetos com Node.js, TypeScript, Python e Java.",
     ogLocale: "pt_BR",
     ogTagline: "Engenharia de Software, PUC-Campinas",
   },
@@ -38,9 +38,9 @@ export const pt = {
     emailCopied: "E-mail copiado",
   },
   hero: {
-    status: "Disponível para estágio à tarde, das 12h às 18h",
+    status: "Disponível para novas oportunidades profissionais à tarde, das 12h às 18h",
     intro:
-      "Estudante de Engenharia de Software na PUC-Campinas, em busca de estágio em desenvolvimento back-end e front-end. Trabalho com Python, Java e JavaScript, e desenvolvo APIs em Node.js e TypeScript integradas a bancos SQL.",
+      "Estudante de Engenharia de Software na PUC-Campinas, em busca de oportunidades em desenvolvimento back-end e front-end. Trabalho com Python, Java e JavaScript, e desenvolvo APIs em Node.js e TypeScript integradas a bancos SQL.",
     primaryCta: "Ver projetos",
     resumeCta: "Baixar currículo",
   },
@@ -117,27 +117,12 @@ export const pt = {
   projects: {
     title: "Projetos.",
     intro:
-      "Trabalho freelance, projetos acadêmicos em equipe e projetos pessoais. Cada um tem um estudo de caso com problema, solução e aprendizados.",
-    filterLabel: "Filtrar projetos por origem",
-    all: "Todos",
-    filters: {
-      personal: "Pessoais",
-      freelance: "Freelance",
-      academic: "Acadêmicos",
-    },
-    categories: {
-      personal: "Projeto pessoal",
-      freelance: "Freelance",
-      academic: "Projeto acadêmico",
-    },
+      "Cada projeto tem um estudo de caso com problema, solução e aprendizados.",
     status: {
       completed: "Concluído",
       "in-progress": "Em desenvolvimento",
       archived: "Arquivado",
     },
-    empty: "Nenhum projeto nesta categoria por enquanto.",
-    emptyAction: "Mostrar todos os projetos",
-    resultCount: "{count} de {total} projetos",
     caseStudy: "Ler estudo de caso",
     repository: "Código-fonte",
     demo: "Demonstração",
@@ -166,7 +151,6 @@ export const pt = {
       gallery: "Galeria",
     },
     facts: {
-      category: "Origem",
       year: "Ano",
       status: "Status",
       links: "Links",
@@ -183,17 +167,17 @@ export const pt = {
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
       "Sou estudante de Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Antes da graduação, cursei um ano de ensino médio na Lassen High School, na Califórnia.",
-      "Busco um estágio em desenvolvimento back-end e front-end. Tenho conhecimento intermediário em Python, Java, HTML, CSS e JavaScript. No Projeto Integrador, desenvolvi rotas de API em Node.js e TypeScript integradas a um banco SQL, além de telas em HTML, CSS e JavaScript.",
+      "Busco novas oportunidades profissionais em desenvolvimento back-end e front-end. Tenho conhecimento intermediário em Python, Java, HTML, CSS e JavaScript. No Projeto Integrador, desenvolvi rotas de API em Node.js e TypeScript integradas a um banco SQL, além de telas em HTML, CSS e JavaScript.",
     ],
     facts: {
       education: "Formação",
-      educationValue: "Engenharia de Software, PUC-Campinas, 2024–2027",
+      educationValue: "Engenharia de Software, PUC-Campinas, 2024 a 2027",
       location: "Base",
       languages: "Idiomas",
       languagesValue: "Português nativo, inglês avançado",
       availability: "Disponibilidade",
       availabilityValue:
-        "Estágio de 6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
+        "6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
     },
     journey: "Trajetória.",
     languagesTitle: "Idiomas.",
@@ -243,7 +227,7 @@ export const pt = {
       message: "Mensagem",
       namePlaceholder: "Seu nome",
       emailPlaceholder: "voce@empresa.com",
-      subjectPlaceholder: "Vaga de estágio, projeto, dúvida…",
+      subjectPlaceholder: "Oportunidade profissional, projeto, dúvida…",
       messagePlaceholder: "Conte um pouco sobre a oportunidade ou o projeto.",
       required: "Todos os campos são obrigatórios.",
       send: "Enviar mensagem",

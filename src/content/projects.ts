@@ -14,8 +14,8 @@ export const projects: Project[] = [
       en: "Full-stack personal finance manager, built as a Next.js and NestJS monorepo.",
     },
     description: {
-      pt: "Aplicação full-stack de finanças pessoais construída como monorepo (Next.js + NestJS): dashboard com gráficos de fluxo de caixa, lançamentos, orçamentos por categoria, múltiplas contas e exportação — tudo navegável por mês.",
-      en: "Full-stack personal finance app built as a monorepo (Next.js + NestJS): cash-flow dashboard with charts, transactions, per-category budgets, multiple accounts and export — all navigable by month.",
+      pt: "Aplicação full-stack de finanças pessoais construída como monorepo (Next.js + NestJS): dashboard com gráficos de fluxo de caixa, lançamentos, orçamentos por categoria, múltiplas contas e exportação, tudo navegável por mês.",
+      en: "Full-stack personal finance app built as a monorepo (Next.js + NestJS): cash-flow dashboard with charts, transactions, per-category budgets, multiple accounts and export, all navigable by month.",
     },
     accent: "#10b981",
     category: "personal",
@@ -25,8 +25,8 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     problem: {
-      pt: "Construir um controle financeiro completo e escalável — dashboard, lançamentos, orçamentos e contas — mantendo a lógica de negócio independente de framework e o código sustentável para evoluir por módulos.",
-      en: "Build a complete, scalable finance manager — dashboard, transactions, budgets and accounts — while keeping business logic framework-independent and the codebase maintainable to grow module by module.",
+      pt: "Construir um controle financeiro completo e escalável (dashboard, lançamentos, orçamentos e contas), mantendo a lógica de negócio independente de framework e o código sustentável para evoluir por módulos.",
+      en: "Build a complete, scalable finance manager (dashboard, transactions, budgets and accounts) while keeping business logic framework-independent and the codebase maintainable to grow module by module.",
     },
     solution: {
       pt: "Monorepo com Turborepo separando frontend (Next.js 16, React 19, Tailwind) e backend (NestJS, Prisma, PostgreSQL), organizado com Clean Architecture e DDD: camada de domínio isolada, casos de uso como unidades de primeira classe e repositórios com inversão de dependência.",
@@ -125,12 +125,12 @@ export const projects: Project[] = [
     slug: "demandatrack",
     title: { pt: "DemandaTrack", en: "DemandaTrack" },
     summary: {
-      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, feito em equipe de cinco pessoas.",
-      en: "Web system for tracking development requests, built by a team of five.",
+      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, feito em equipe.",
+      en: "Web system for tracking development requests, built as a team.",
     },
     description: {
-      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, criado no Projeto Integrador II da PUC-Campinas por uma equipe de cinco pessoas, com Node.js, TypeScript, Express, SQL, HTML, CSS e JavaScript.",
-      en: "Web system for tracking development requests, built for Integrative Project II at PUC-Campinas by a team of five, with Node.js, TypeScript, Express, SQL, HTML, CSS and JavaScript.",
+      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, criado em equipe no Projeto Integrador II da PUC-Campinas, com Node.js, TypeScript, Express, SQL, HTML, CSS e JavaScript.",
+      en: "Web system for tracking development requests, built as a team for Integrative Project II at PUC-Campinas, with Node.js, TypeScript, Express, SQL, HTML, CSS and JavaScript.",
     },
     accent: "#3b82f6",
     category: "academic",
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
     context: {
-      pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Equipe de cinco pessoas, com trabalho organizado em branches, pull requests e GitHub Projects.",
-      en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Team of five, with work organized through branches, pull requests and GitHub Projects.",
+      pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Trabalho em equipe organizado em branches, pull requests e GitHub Projects.",
+      en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Teamwork organized through branches, pull requests and GitHub Projects.",
     },
     role: {
       pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no banco. Também implementei a validação de prazo com uma API externa de feriados e as telas de login e cadastro de usuário.",
@@ -209,15 +209,15 @@ export const projects: Project[] = [
     gallery: [],
   },
   {
-    slug: "aldino",
-    title: { pt: "Projeto Aldino", en: "Aldino Project" },
+    slug: "geoespacial",
+    title: { pt: "Projeto de Análise Geoespacial", en: "Geospatial Analysis Project" },
     summary: {
-      pt: "Sistema de análise geoespacial em Python, entregue como freelancer.",
-      en: "Geospatial analysis system in Python, delivered as a freelancer.",
+      pt: "Sistema de análise geoespacial em Python.",
+      en: "Geospatial analysis system in Python.",
     },
     description: {
-      pt: "Sistema de análise geoespacial em Python, desenvolvido como freelancer: processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
-      en: "Geospatial analysis system built in Python as a freelance project: processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
+      pt: "Sistema de análise geoespacial em Python que processa dados urbanos multidimensionais e gera automaticamente mais de 50 visualizações analíticas e relatórios técnicos em PDF.",
+      en: "Geospatial analysis system built in Python that processes multidimensional urban data and automatically generates 50+ analytical visualizations and technical PDF reports.",
     },
     accent: "#8b5cf6",
     category: "freelance",
@@ -227,8 +227,8 @@ export const projects: Project[] = [
     featured: true,
     order: 3,
     role: {
-      pt: "Desenvolvedor freelancer, trabalho remoto.",
-      en: "Freelance developer, working remotely.",
+      pt: "Desenvolvedor, trabalho remoto.",
+      en: "Developer, working remotely.",
     },
     problem: {
       pt: "Transformar grandes volumes de dados urbanos multidimensionais em diagnósticos espaciais confiáveis, aplicando estatística espacial avançada e entregando resultados reproduzíveis em relatórios técnicos.",
@@ -239,8 +239,8 @@ export const projects: Project[] = [
       en: "Python pipeline with GeoPandas and Pandas: exploratory spatial analyses (ESDA, Moran's I, Local LISA), spatial interpolation with Kriging, IDW and GWR regression, and automated generation of visualizations and PDF reports with Matplotlib and ReportLab.",
     },
     learnings: {
-      pt: "Estatística espacial aplicada, interpolação geográfica, automação de relatórios e a prática de um projeto freelancer real — prazos, comunicação com cliente e entrega remota.",
-      en: "Applied spatial statistics, geographic interpolation, report automation and the practice of a real freelance project — deadlines, client communication and remote delivery.",
+      pt: "Estatística espacial aplicada, interpolação geográfica, automação de relatórios e a prática de um projeto real: prazos, comunicação com cliente e entrega remota.",
+      en: "Applied spatial statistics, geographic interpolation, report automation and the practice of a real project: deadlines, client communication and remote delivery.",
     },
     technologies: [
       "Python",
@@ -255,7 +255,7 @@ export const projects: Project[] = [
     // Captures of the web app running on its demo dataset (demo_soil.xlsx,
     // "Análise de Solo 2026"), not client data: the captions say so.
     cover: {
-      src: "/projects/aldino/cover.jpg",
+      src: "/projects/geoespacial/cover.jpg",
       alt: {
         pt: "Painel de resultados da análise geoestatística no tema escuro, com número de pontos, I de Moran e o melhor método de interpolação",
         en: "Geostatistical analysis results panel in dark theme, with point count, Moran's I and the best interpolation method",
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     },
     gallery: [
       {
-        src: "/projects/aldino/column-mapping.webp",
+        src: "/projects/geoespacial/column-mapping.webp",
         alt: {
           pt: "Assistente de importação confirmando as colunas de coordenadas, o sistema de referência e as variáveis a analisar",
           en: "Import wizard confirming the coordinate columns, the reference system and the variables to analyze",
@@ -274,7 +274,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/data-diagnostics.webp",
+        src: "/projects/geoespacial/data-diagnostics.webp",
         alt: {
           pt: "Diagnóstico da base: registros, duplicidades, pontos coincidentes, coordenadas inválidas e valores ausentes",
           en: "Dataset diagnostics: records, duplicates, coincident points, invalid coordinates and missing values",
@@ -285,7 +285,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/analysis-pipeline.webp",
+        src: "/projects/geoespacial/analysis-pipeline.webp",
         alt: {
           pt: "Tela para executar a análise completa, com a lista das etapas que serão calculadas",
           en: "Screen to run the full analysis, listing the steps that will be computed",
@@ -296,7 +296,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/kriging-maps.webp",
+        src: "/projects/geoespacial/kriging-maps.webp",
         alt: {
           pt: "Resultados da krigagem: métricas de validação, variograma experimental com modelos ajustados e mapa interpolado",
           en: "Kriging results: validation metrics, experimental variogram with fitted models and interpolated map",
@@ -307,7 +307,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/moran-scatter.webp",
+        src: "/projects/geoespacial/moran-scatter.webp",
         alt: {
           pt: "Resumo do diagrama de dispersão de Moran por variável, com os gráficos de dispersão",
           en: "Moran scatter plot summary per variable, with the scatter charts",
@@ -318,7 +318,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/method-comparison.webp",
+        src: "/projects/geoespacial/method-comparison.webp",
         alt: {
           pt: "Comparação dos métodos de interpolação por validação cruzada, com o método vencedor e o ranking por RMSE",
           en: "Cross-validated comparison of interpolation methods, with the winning method and the RMSE ranking",
@@ -329,7 +329,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/external-drift-kriging-map.webp",
+        src: "/projects/geoespacial/external-drift-kriging-map.webp",
         alt: {
           pt: "Mapa da estimativa final por krigagem com deriva externa para o teor de argila",
           en: "Final estimate map from kriging with external drift for clay content",
@@ -340,7 +340,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/projects/aldino/lisa-map.webp",
+        src: "/projects/geoespacial/lisa-map.webp",
         alt: {
           pt: "Mapa LISA (Moran local) com agrupamentos Alto-Alto e Baixo-Baixo e pontos sem significância",
           en: "LISA (local Moran) map with High-High and Low-Low clusters and non-significant points",
@@ -348,7 +348,7 @@ export const projects: Project[] = [
         caption: { pt: "Agrupamentos locais (LISA)", en: "Local clusters (LISA)" },
       },
       {
-        src: "/projects/aldino/generated-report.webp",
+        src: "/projects/geoespacial/generated-report.webp",
         alt: {
           pt: "Páginas do relatório técnico em PDF: capa, sumário, estatística descritiva e diagrama de Moran",
           en: "Technical PDF report pages: cover, contents, descriptive statistics and Moran scatter plot",
@@ -384,8 +384,8 @@ export const projects: Project[] = [
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
     },
     problem: {
-      pt: "Centralizar a gestão de um clube de futebol — atletas, jogos, finanças e relatórios — que antes era feita de forma manual e descentralizada, garantindo consistência dos dados entre os módulos.",
-      en: "Centralize the management of a football club — athletes, matches, finances and reports — previously handled manually and in silos, while keeping data consistent across modules.",
+      pt: "Centralizar a gestão de um clube de futebol (atletas, jogos, finanças e relatórios), que antes era feita de forma manual e descentralizada, garantindo consistência dos dados entre os módulos.",
+      en: "Centralize the management of a football club (athletes, matches, finances and reports), previously handled manually and in silos, while keeping data consistent across modules.",
     },
     solution: {
       pt: "Sistema integrado em Java com persistência em MySQL via JDBC, organizado em módulos: dashboard com métricas em tempo real, cadastro e perfis de atletas, calendário interativo de eventos, controle financeiro e geração de relatórios analíticos.",
@@ -477,8 +477,8 @@ export const projects: Project[] = [
       en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
     },
     problem: {
-      pt: "Permitir que qualquer pessoa reporte riscos de forma rápida — com foto, localização e descrição — mantendo os dados sincronizados em tempo real entre os usuários e o status de cada ocorrência sempre atualizado.",
-      en: "Let anyone report risks quickly — with photo, location and description — while keeping data synchronized in real time across users and each report's status always up to date.",
+      pt: "Permitir que qualquer pessoa reporte riscos de forma rápida, com foto, localização e descrição, mantendo os dados sincronizados em tempo real entre os usuários e o status de cada ocorrência sempre atualizado.",
+      en: "Let anyone report risks quickly, with photo, location and description, while keeping data synchronized in real time across users and each report's status always up to date.",
     },
     solution: {
       pt: "App Android nativo em Kotlin com ViewBinding, integrado ao Firebase: autenticação de usuários (Auth), sincronização das ocorrências em tempo real (Realtime Database), upload de fotos (Storage) e captura de localização via Google Play Services.",
@@ -556,8 +556,8 @@ export const projects: Project[] = [
     featured: false,
     order: 6,
     problem: {
-      pt: "Construir um sistema completo e seguro sem framework — modelando um domínio real (funcionários, membros, acervo e empréstimos) e falando direto com o banco via JDBC, com regras de negócio e controle de acesso por perfil.",
-      en: "Build a complete, secure system without a framework — modeling a real domain (staff, members, catalog and loans) and talking directly to the database via JDBC, with business rules and role-based access control.",
+      pt: "Construir um sistema completo e seguro sem framework, modelando um domínio real (funcionários, membros, acervo e empréstimos) e falando direto com o banco via JDBC, com regras de negócio e controle de acesso por perfil.",
+      en: "Build a complete, secure system without a framework, modeling a real domain (staff, members, catalog and loans) and talking directly to the database via JDBC, with business rules and role-based access control.",
     },
     solution: {
       pt: "Arquitetura em camadas MVC + DAO: modelo de domínio com herança e polimorfismo (Pessoa → Funcionário → perfis; Membro), interfaces DAO com PreparedStatement (proteção contra SQL Injection), senhas com hash BCrypt e testes de serviço em JUnit 5. Entregue camada por camada.",
@@ -630,8 +630,8 @@ export const projects: Project[] = [
       en: "Python and FastAPI assistant that routes each question to a specialized agent and answers only from documents.",
     },
     description: {
-      pt: "Projeto de estudo: aplicação web em que um orquestrador identifica o domínio de cada pergunta e a encaminha para um de três agentes, Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o domínio usado e as fontes consultadas. Todas as bases são sintéticas e descrevem uma empresa fictícia.",
-      en: "Study project: a web app where an orchestrator identifies the domain of each question and routes it to one of three agents, Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the domain used and the sources consulted. Every base is synthetic and describes a fictional company.",
+      pt: "Aplicação web em que um orquestrador identifica o domínio de cada pergunta e a encaminha para um de três agentes, Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o domínio usado e as fontes consultadas. Todas as bases são sintéticas e descrevem uma empresa fictícia.",
+      en: "A web app where an orchestrator identifies the domain of each question and routes it to one of three agents, Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the domain used and the sources consulted. Every base is synthetic and describes a fictional company.",
     },
     accent: "#84cc16",
     category: "personal",

@@ -52,6 +52,16 @@ const nextConfig: NextConfig = {
   // The repo owner removed AGENTS.md on purpose; stop next dev re-creating it.
   agentRules: false,
   experimental: { globalNotFound: true, agentUpgrade: false },
+  // The project was renamed: keep links already shared working.
+  async redirects() {
+    return [
+      {
+        source: "/:locale/projects/aldino",
+        destination: "/:locale/projects/geoespacial",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
