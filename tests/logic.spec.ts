@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { featuredProjects, projects, publicProjects } from "@/content/projects";
 import { HONEYPOT_FIELD, contactLimits, validateContact } from "@/lib/contact";
 import { getGithubProfile } from "@/lib/github";
+import { siteConfig } from "@/content/site";
 
 // Pure logic, no browser: content invariants, the shared contact validator
 // and the GitHub fallback (its fetch runs on the server, out of reach of
@@ -63,6 +64,22 @@ test.describe("project content", () => {
       .map((entry) => "/" + relative(join(process.cwd(), "public"), join(entry.parentPath, entry.name)).replaceAll("\\", "/"));
     expect(files.filter((file) => !used.has(file))).toEqual([]);
   });
+});
+
+test.describe("résumés", () => {
+  // Chromium writes link annotations uncompressed, so the raw bytes are enough.
+  for (const [locale, file] of Object.entries(siteConfig.cv)) {
+    test(`${locale} résumé is one page, links its own locale and carries no share token`, () => {
+      const pdf = readFileSync(join("public", file)).toString("latin1");
+      expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+      const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
+      expect(uris).toEqual(expect.arrayContaining([siteConfig.links.linkedin, siteConfig.links.github, `mailto:${siteConfig.email}`]));
+      const projectLinks = uris.filter((u) => u.includes("/projects/"));
+      expect(projectLinks.length).toBeGreaterThan(0);
+      for (const u of projectLinks) expect(u).toContain(`/${locale}/projects/`);
+      expect(pdf).not.toMatch(/_vercel_share|x-vercel-protection-bypass/);
+    });
+  }
 });
 
 test.describe("client bundle", () => {
