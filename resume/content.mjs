@@ -37,7 +37,7 @@ export const resumes = {
         role: "Desenvolvedor de Software Freelancer",
         org: "Aquacultura Brasil",
         slug: "aquacultura-brasil",
-        period: "2026, em andamento",
+        period: "dez 2026 até o presente",
         bullets: [
           "Site institucional com catálogo de 36 espécies (busca, filtros, pedido pelo WhatsApp) e formulário de proposta técnica, em homologação. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
         ],
@@ -47,7 +47,7 @@ export const resumes = {
         role: "Desenvolvedor de Software Freelancer",
         org: "LP Veículos",
         slug: "lp-veiculos",
-        period: "2026, em andamento",
+        period: "ago 2026 até o presente",
         bullets: [
           "Site de revenda com estoque filtrável e painel para a loja cadastrar veículos, enviar fotos, publicar e marcar vendidos, na auditoria final. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
         ],
@@ -140,7 +140,7 @@ export const resumes = {
         role: "Freelance Software Developer",
         org: "Aquacultura Brasil",
         slug: "aquacultura-brasil",
-        period: "2026, in progress",
+        period: "Dec 2026 to present",
         bullets: [
           "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form, in client review. Specification, integration, review and tests, with AI-assisted development.",
         ],
@@ -150,7 +150,7 @@ export const resumes = {
         role: "Freelance Software Developer",
         org: "LP Veículos",
         slug: "lp-veiculos",
-        period: "2026, in progress",
+        period: "Aug 2026 to present",
         bullets: [
           "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold, in final audit. Specification, integration, review and tests, with AI-assisted development.",
         ],

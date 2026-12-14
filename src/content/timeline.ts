@@ -2,11 +2,11 @@ import type { TimelineItem } from "@/types/content";
 
 /** Reverse-chronological: most recent first. */
 export const timeline: TimelineItem[] = [
-  // Months not confirmed yet: "2026" only, never a guessed start or end.
+  // Start months confirmed by the owner on 2026-12-14.
   {
     id: "aquacultura-brasil-freelance",
     kind: "freelance",
-    period: { pt: "2026", en: "2026" },
+    period: { pt: "Dez 2026 até o presente", en: "Dec 2026 to present" },
     title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
     place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
     ongoing: true,
@@ -32,7 +32,7 @@ export const timeline: TimelineItem[] = [
   {
     id: "lp-veiculos-freelance",
     kind: "freelance",
-    period: { pt: "2026", en: "2026" },
+    period: { pt: "Ago 2026 até o presente", en: "Aug 2026 to present" },
     title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
     place: { pt: "LP Veículos", en: "LP Veículos" },
     ongoing: true,
