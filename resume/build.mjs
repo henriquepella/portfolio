@@ -46,21 +46,21 @@ function html(locale) {
 <title>${esc(r.docTitle)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block">
 <style>
-  @page { size: A4; margin: 7.5mm 13mm; }
+  @page { size: A4; margin: 10mm 14mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 8.4pt/1.25 Geist, Arial, sans-serif; color: #1f2430; font-variant-ligatures: none; }
+  body { margin: 0; font: 9.5pt/1.3 Geist, Arial, sans-serif; color: #1f2430; font-variant-ligatures: none; }
   a { color: inherit; text-decoration: none; }
   h1 { margin: 0; font-size: 19pt; line-height: 1.15; font-weight: 600; color: #11131a; }
   .title { margin: 2pt 0 3pt; font-size: 11pt; font-weight: 500; color: #4f46e5; }
-  .contact { color: #4b5160; font-size: 8.6pt; }
+  .contact { color: #4b5160; font-size: 9.2pt; }
   .contact a { color: #3730a3; }
-  h2 { margin: 5.5pt 0 2pt; padding-bottom: 1pt; border-bottom: 0.6pt solid #d6d8e1; font-size: 10pt; font-weight: 600; color: #4f46e5; }
+  h2 { margin: 7pt 0 2.5pt; padding-bottom: 1pt; border-bottom: 0.6pt solid #d6d8e1; font-size: 10.5pt; font-weight: 600; color: #4f46e5; }
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; gap: 10pt; }
   .row strong { font-weight: 600; color: #11131a; }
   .row strong a { color: #11131a; }
   .when { flex: none; color: #4b5160; }
-  .item { margin-top: 2pt; break-inside: avoid; }
+  .item { margin-top: 3pt; break-inside: avoid; }
   .stack { color: #4b5160; }
   ul { margin: 1pt 0 0; padding-left: 11pt; }
   li { margin: 0.5pt 0; }

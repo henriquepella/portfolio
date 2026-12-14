@@ -40,7 +40,12 @@ for (const project of publicProjects) {
   });
 }
 
-test("the Fluxo demo video is described and downloads nothing until played", async ({ page, request }) => {
+test("the Fluxo demo video is described and downloads nothing until played", async ({ page, request, browserName }) => {
+  // Playwright's Windows WebKit plays media through Windows Media Foundation, which ignores
+  // preload="none" and fetches the file outside the browser's network stack, unseen by
+  // page.on("request"). Safari uses another media backend. Expected to fail there, so the
+  // run reports it if that engine ever starts honoring preload.
+  test.fail(browserName === "webkit" && process.platform === "win32", "Media Foundation ignores preload=none");
   const video = publicProjects.find((p) => p.slug === "fluxo")!.video!;
   const mp4Requests: string[] = [];
   page.on("request", (r) => r.url().endsWith(".mp4") && mp4Requests.push(r.url()));
@@ -51,7 +56,9 @@ test("the Fluxo demo video is described and downloads nothing until played", asy
   expect(await player.getAttribute("autoplay")).toBeNull();
   expect(await player.evaluate((v: HTMLVideoElement) => v.controls)).toBe(true);
   await expect(page.getByText(video.description.pt)).toBeVisible();
-  await page.waitForLoadState("networkidle");
+  // The element settles idle and holds no media data: the browser chose not to fetch.
+  await expect(player).toHaveJSProperty("networkState", 1); // NETWORK_IDLE
+  await expect(player).toHaveJSProperty("readyState", 0); // HAVE_NOTHING
   expect(mp4Requests).toEqual([]);
 
   const response = await request.get(video.src);

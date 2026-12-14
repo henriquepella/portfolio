@@ -31,7 +31,7 @@ export const resumes = {
     stackLabel: "Tecnologias",
     inProgress: "em andamento",
     summary:
-      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e desenvolvo dois sites para clientes, em validação. Trabalho do banco de dados à interface, com testes automatizados e integração contínua. Curso Engenharia de Software na PUC-Campinas.",
+      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e desenvolvo sites para dois clientes. Curso Engenharia de Software na PUC-Campinas.",
     experience: [
       {
         role: "Desenvolvedor de Software Freelancer",
@@ -39,7 +39,7 @@ export const resumes = {
         slug: "aquacultura-brasil",
         period: "2026, em andamento",
         bullets: [
-          "Site institucional com catálogo de 36 espécies (busca, filtros, pedido pelo WhatsApp) e formulário de proposta técnica, em homologação. Especificação, integração, revisão e testes com Playwright, com desenvolvimento assistido por IA.",
+          "Site institucional com catálogo de 36 espécies (busca, filtros, pedido pelo WhatsApp) e formulário de proposta técnica, em homologação. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
         ],
         stack: "Astro, TypeScript, CSS, Playwright",
       },
@@ -49,7 +49,7 @@ export const resumes = {
         slug: "lp-veiculos",
         period: "2026, em andamento",
         bullets: [
-          "Site de revenda com estoque filtrável e painel para a loja cadastrar veículos, enviar fotos, publicar e marcar vendidos, na auditoria final. Especificação, integração, revisão e testes com node:test, com desenvolvimento assistido por IA.",
+          "Site de revenda com estoque filtrável e painel para a loja cadastrar veículos, enviar fotos, publicar e marcar vendidos, na auditoria final. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
         ],
         stack: "Node.js, JavaScript, sharp, CSS",
       },
@@ -59,10 +59,9 @@ export const resumes = {
         place: "Remoto",
         period: "fev 2025 a mar 2025",
         bullets: [
-          "Desenvolvi o sistema completo: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
-          "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base.",
-          "Estatística espacial (I de Moran, LISA) e interpolação por krigagem, IDW e GWR, com o método escolhido por validação cruzada.",
-          "Mais de 50 visualizações e relatório técnico em PDF gerados automaticamente; pipeline completo testado com pytest.",
+          "Desenvolvi o sistema completo: importação e validação de planilhas (Excel ou CSV), análise, API e relatórios.",
+          "Estatística espacial (I de Moran, LISA) e interpolação (krigagem, IDW, GWR) escolhida por validação cruzada.",
+          "Mais de 50 visualizações e relatório técnico em PDF gerados automaticamente, com o pipeline testado com pytest.",
         ],
         stack: "Python, Pandas, NumPy, SciPy, PySAL, PyKrige, Matplotlib, ReportLab, FastAPI, Next.js, TypeScript, Docker",
       },
@@ -72,14 +71,14 @@ export const resumes = {
         slug: "fluxo",
         name: "Fluxo",
         year: "2026",
-        text: "Aplicação full stack de finanças pessoais em monorepo Turborepo: contas, lançamentos, orçamentos por categoria e fluxo de caixa mês a mês. Back-end em NestJS e Prisma com Clean Architecture e DDD; CI no GitHub Actions com lint, typecheck, testes unitários e e2e e build a cada push.",
+        text: "Aplicação full stack de finanças pessoais em monorepo Turborepo: contas, lançamentos, orçamentos e fluxo de caixa mensal. Back-end em NestJS e Prisma com Clean Architecture e DDD; CI com lint, typecheck e testes unitários e e2e.",
         stack: "Next.js, React, TypeScript, Tailwind CSS, NestJS, Prisma, SQLite, Jest, GitHub Actions",
       },
       {
         slug: "aurora-assistente",
         name: "Assistente Aurora",
         year: "2026",
-        text: "Orquestrador que encaminha cada pergunta a um de três agentes especializados, que respondem só com base em documentos e mostram as fontes. Busca BM25 em Python puro, cálculos financeiros determinísticos e 141 testes com pytest; Docker Compose verificado no CI.",
+        text: "Orquestrador que encaminha cada pergunta a um de três agentes especializados, que respondem só com base em documentos e mostram as fontes. Busca BM25 em Python puro e 141 testes com pytest.",
         stack: "Python, FastAPI, Pydantic, BM25, pytest, Docker",
       },
       {
@@ -87,30 +86,15 @@ export const resumes = {
         name: "DemandaTrack",
         year: "2026",
         inProgress: true,
-        text: "Sistema web, feito em equipe, para acompanhar demandas de desenvolvimento. Desenvolvi as rotas GET e PATCH /demandas/:id (detalhes, comentários e edição) com permissões por perfil, regras de status e histórico automático no Oracle, a validação de prazo com uma API de feriados e partes das telas de login e cadastro.",
+        text: "Sistema web, feito em equipe, para acompanhar demandas. Desenvolvi as rotas GET e PATCH /demandas/:id com permissões por perfil, regras de status e histórico no Oracle, e a validação de prazo com uma API de feriados.",
         stack: "Node.js, TypeScript, Express, SQL (Oracle), HTML, CSS, JavaScript",
       },
       {
         slug: "fut360",
         name: "Fut360",
         year: "2025",
-        text: "Sistema web de gestão de clube de futebol, feito em equipe. Implementei os relatórios com filtros por data e categoria e exportação em PDF, integrando as consultas ao banco de dados e a tela de relatórios.",
+        text: "Gestão de clube de futebol, feita em equipe. Implementei os relatórios com filtros e exportação em PDF.",
         stack: "Java 21, Spring Boot, Spring Data JPA, Thymeleaf, MySQL",
-      },
-      {
-        slug: "registro-riscos",
-        name: "Registro de Riscos",
-        year: "2025",
-        text: "App Android, feito em equipe, para registrar riscos urbanos com foto e localização. Desenvolvi a tela de login com Firebase Authentication e a passagem do usuário autenticado para a tela de registro de risco.",
-        stack: "Kotlin, Android, Firebase",
-      },
-      {
-        slug: "biblioteca-java",
-        name: "Sistema de Biblioteca",
-        year: "2026",
-        inProgress: true,
-        text: "Gestão de acervo e empréstimos sem framework: modelo de domínio, conexão JDBC e banco MySQL prontos; faltam DAOs e serviços.",
-        stack: "Java 17, JDBC, MySQL, Maven",
       },
     ],
     skills: [
@@ -129,7 +113,7 @@ export const resumes = {
     ],
     languages: "Português: Nativo · Inglês: Avançado",
     availability:
-      "6h por dia, das 12h às 18h (aulas pela manhã, das 8h às 11h). Remoto, híbrido ou presencial em Campinas e região.",
+      "6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
   },
   en: {
     file: "Resume_Henrique_Pella_EN",
@@ -150,7 +134,7 @@ export const resumes = {
     stackLabel: "Stack",
     inProgress: "in progress",
     summary:
-      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis platform and am building two client websites, now in client review. I work from the database to the interface, with automated tests and continuous integration. I study Software Engineering at PUC-Campinas.",
+      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis platform and am building websites for two clients. I study Software Engineering at PUC-Campinas.",
     experience: [
       {
         role: "Freelance Software Developer",
@@ -158,7 +142,7 @@ export const resumes = {
         slug: "aquacultura-brasil",
         period: "2026, in progress",
         bullets: [
-          "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form, in client review. Specification, integration, review and Playwright tests, with AI-assisted development.",
+          "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form, in client review. Specification, integration, review and tests, with AI-assisted development.",
         ],
         stack: "Astro, TypeScript, CSS, Playwright",
       },
@@ -168,7 +152,7 @@ export const resumes = {
         slug: "lp-veiculos",
         period: "2026, in progress",
         bullets: [
-          "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold, in final audit. Specification, integration, review and node:test tests, with AI-assisted development.",
+          "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold, in final audit. Specification, integration, review and tests, with AI-assisted development.",
         ],
         stack: "Node.js, JavaScript, sharp, CSS",
       },
@@ -178,10 +162,9 @@ export const resumes = {
         place: "Remote",
         period: "Feb 2025 to Mar 2025",
         bullets: [
-          "Built the whole system: data import and validation, the analysis engine, the API and report generation.",
-          "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics.",
-          "Spatial statistics (Moran's I, LISA) and interpolation by kriging, IDW and GWR, with the final method chosen by cross-validation.",
-          "50+ analytical visualizations and a technical PDF report generated automatically, with pytest tests covering the full pipeline.",
+          "Built the whole system: spreadsheet import and validation (Excel or CSV), the analysis engine, the API and reports.",
+          "Spatial statistics (Moran's I, LISA) and interpolation (kriging, IDW, GWR) chosen by cross-validation.",
+          "50+ visualizations and a technical PDF report generated automatically, with the pipeline tested with pytest.",
         ],
         stack: "Python, Pandas, NumPy, SciPy, PySAL, PyKrige, Matplotlib, ReportLab, FastAPI, Next.js, TypeScript, Docker",
       },
@@ -191,14 +174,14 @@ export const resumes = {
         slug: "fluxo",
         name: "Fluxo",
         year: "2026",
-        text: "Full-stack personal finance app in a Turborepo monorepo: accounts, transactions, per-category budgets and month-by-month cash flow. NestJS and Prisma back end with Clean Architecture and DDD; GitHub Actions CI runs lint, typecheck, unit and e2e tests and the build on every push.",
+        text: "Full-stack personal finance app in a Turborepo monorepo: accounts, transactions, budgets and monthly cash flow. NestJS and Prisma back end with Clean Architecture and DDD; CI runs lint, typecheck, unit and e2e tests.",
         stack: "Next.js, React, TypeScript, Tailwind CSS, NestJS, Prisma, SQLite, Jest, GitHub Actions",
       },
       {
         slug: "aurora-assistente",
         name: "Aurora Assistant",
         year: "2026",
-        text: "An orchestrator routes each question to one of three specialized agents, which answer only from documents and show their sources. BM25 search in plain Python, deterministic financial calculations and 141 pytest tests; Docker Compose verified in CI.",
+        text: "An orchestrator routes each question to one of three specialized agents, which answer only from documents and show their sources. BM25 search in plain Python and 141 pytest tests.",
         stack: "Python, FastAPI, Pydantic, BM25, pytest, Docker",
       },
       {
@@ -206,30 +189,15 @@ export const resumes = {
         name: "DemandaTrack",
         year: "2026",
         inProgress: true,
-        text: "Team-built web system for tracking development requests. I built the request details, comments and editing routes (GET and PATCH /demandas/:id) with role-based permissions, status rules and automatic history in Oracle, and deadline validation against an external holidays API, and contributed to the login and sign-up screens.",
+        text: "Team-built web system for tracking development requests. I built the GET and PATCH /demandas/:id routes with role-based permissions, status rules and history in Oracle, and deadline validation against a holidays API.",
         stack: "Node.js, TypeScript, Express, SQL (Oracle), HTML, CSS, JavaScript",
       },
       {
         slug: "fut360",
         name: "Fut360",
         year: "2025",
-        text: "Team-built web system for managing a football club. I implemented the reports with date and category filters and PDF export, wiring up the database queries and the reports screen.",
+        text: "Team-built football club management system. I implemented the reports with filters and PDF export.",
         stack: "Java 21, Spring Boot, Spring Data JPA, Thymeleaf, MySQL",
-      },
-      {
-        slug: "registro-riscos",
-        name: "Risk Reporter",
-        year: "2025",
-        text: "Team-built Android app for reporting urban risks with photo and location. I built the login screen with Firebase Authentication and passed the signed-in user on to the risk report screen.",
-        stack: "Kotlin, Android, Firebase",
-      },
-      {
-        slug: "biblioteca-java",
-        name: "Library System",
-        year: "2026",
-        inProgress: true,
-        text: "Catalog and loan management without a framework: the domain model, the JDBC connection and the MySQL database are done; DAOs and services come next.",
-        stack: "Java 17, JDBC, MySQL, Maven",
       },
     ],
     skills: [
@@ -248,6 +216,6 @@ export const resumes = {
     ],
     languages: "Portuguese: Native · English: Advanced",
     availability:
-      "6 hours a day, 12:00 to 18:00 (BRT), with classes in the morning. Remote, hybrid or on-site in the Campinas area.",
+      "6 hours a day, 12:00 to 18:00 (BRT). Remote, hybrid or on-site in the Campinas area.",
   },
 };
