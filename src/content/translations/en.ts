@@ -2,9 +2,9 @@ import type { Dictionary } from ".";
 
 export const en: Dictionary = {
   meta: {
-    title: "Henrique Pella, full-stack software developer",
+    title: "Henrique Pella, software developer",
     description:
-      "Full-stack software developer in Campinas, Brazil: web apps, APIs and data analysis with TypeScript, Node.js, Java and Python. Software Engineering at PUC-Campinas.",
+      "Software developer in Campinas, Brazil: web apps, APIs and data analysis with TypeScript, Node.js, Java and Python. Software Engineering at PUC-Campinas.",
     ogLocale: "en_US",
     ogTagline: "Software Engineering, PUC-Campinas",
   },
@@ -35,7 +35,7 @@ export const en: Dictionary = {
     emailCopied: "Email copied",
   },
   hero: {
-    status: "Open to opportunities",
+    status: "Open to internships and junior roles",
     intro:
       "I build web applications, APIs and data analysis tools with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis system that produces 50+ visualizations and technical PDF reports. I study Software Engineering at PUC-Campinas.",
     primaryCta: "View projects",
@@ -46,7 +46,7 @@ export const en: Dictionary = {
     projects: {
       title: "Selected work.",
       description:
-        "Three projects, each with a full case study: two client websites, now in client review, and a full-stack application.",
+        "Three projects, each with a full case study: two client websites, and a full-stack application.",
       viewAll: "View all {count} projects",
     },
     about: {
@@ -174,7 +174,7 @@ export const en: Dictionary = {
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
       "I'm a software developer studying Software Engineering at PUC-Campinas, expected to graduate in December 2027. I work from the database to the interface, with TypeScript, Python and Java.",
-      "In 2025, as a freelancer, I built a Python system for a client that turns spreadsheets of georeferenced data into spatial analyses, maps and technical PDF reports. In 2026, also as a freelancer, I built the Aquacultura Brasil website and the LP Veículos website and admin panel, both now in client review. At university I build software in teams on the integrative projects, using branches and pull requests: on DemandaTrack, I wrote the routes for request details, comments and editing.",
+      "In 2025, as a freelancer, I built a Python system for a client that turns spreadsheets of georeferenced data into spatial analyses, maps and technical PDF reports. In 2026, also as a freelancer, I built the Aquacultura Brasil website and the LP Veículos website and admin panel. At university I build software in teams on the integrative projects, using branches and pull requests: on DemandaTrack, I wrote the routes for request details, comments and editing.",
       "Before university, I spent my senior year of high school at Lassen High School in California and graduated there. Studying and living in English every day left me comfortable reading documentation, writing and talking about technical work in English.",
       "I'm looking for opportunities in software development, on the back end, the front end or in data.",
     ],
@@ -186,7 +186,7 @@ export const en: Dictionary = {
       languagesValue: "Portuguese (native), English (advanced)",
       availability: "Availability",
       availabilityValue:
-        "6 hours a day, 12:00 to 18:00 (BRT). Remote, hybrid or on-site in the Campinas area.",
+        "Internships or junior roles in Campinas or remote. Available from noon to 6 pm BRT.",
     },
     journey: "Background.",
     languagesTitle: "Languages.",

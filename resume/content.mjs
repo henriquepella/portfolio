@@ -15,7 +15,7 @@ export const resumes = {
   pt: {
     file: "Curriculo_Henrique_Pella_PT",
     docTitle: "Currículo de Henrique Aguiar de Souza Pella",
-    title: "Desenvolvedor de Software Full Stack",
+    title: "Desenvolvedor de Software",
     location: "Campinas, SP, Brasil",
     portfolioLabel: "Portfólio",
     headings: {
@@ -31,15 +31,15 @@ export const resumes = {
     stackLabel: "Tecnologias",
     inProgress: "em andamento",
     summary:
-      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e desenvolvo sites para dois clientes. Curso Engenharia de Software na PUC-Campinas.",
+      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei uma plataforma de análise geoespacial e desenvolvi sites para dois clientes. Curso Engenharia de Software na PUC-Campinas.",
     experience: [
       {
         role: "Desenvolvedor de Software Freelancer",
         org: "Aquacultura Brasil",
         slug: "aquacultura-brasil",
-        period: "dez 2026 até o presente",
+        period: "dez 2026",
         bullets: [
-          "Site institucional com catálogo de 36 espécies (busca, filtros, pedido pelo WhatsApp) e formulário de proposta técnica, em homologação. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
+          "Desenvolvi o site institucional com busca e filtros para 36 espécies. Integrei a cotação por espécie e a solicitação de proposta de serviços ambientais pelo WhatsApp.",
         ],
         stack: "Astro, TypeScript, CSS, Playwright",
       },
@@ -47,9 +47,9 @@ export const resumes = {
         role: "Desenvolvedor de Software Freelancer",
         org: "LP Veículos",
         slug: "lp-veiculos",
-        period: "ago 2026 até o presente",
+        period: "ago 2026",
         bullets: [
-          "Site de revenda com estoque filtrável e painel para a loja cadastrar veículos, enviar fotos, publicar e marcar vendidos, na auditoria final. Especificação, integração, revisão e testes, com desenvolvimento assistido por IA.",
+          "Desenvolvi o site de revenda com filtros de estoque, galeria e contato pelo WhatsApp. Integrei e testei o painel de cadastro, publicação e marcação de veículos vendidos.",
         ],
         stack: "Node.js, JavaScript, sharp, CSS",
       },
@@ -59,8 +59,8 @@ export const resumes = {
         place: "Remoto",
         period: "fev 2025 a mar 2025",
         bullets: [
-          "Desenvolvi o sistema completo: importação e validação de planilhas (Excel ou CSV), análise, API e relatórios.",
-          "Estatística espacial (I de Moran, LISA) e interpolação (krigagem, IDW, GWR) escolhida por validação cruzada.",
+          "Integrei a validação de planilhas Excel e CSV à API de análise e à geração de relatórios em PDF.",
+          "Estatística espacial (I de Moran, LISA) e interpolação (krigagem e IDW) e regressão espacial (GWR).",
           "Mais de 50 visualizações e relatório técnico em PDF gerados automaticamente, com o pipeline testado com pytest.",
         ],
         stack: "Python, Pandas, NumPy, SciPy, PySAL, PyKrige, Matplotlib, ReportLab, FastAPI, Next.js, TypeScript, Docker",
@@ -113,12 +113,12 @@ export const resumes = {
     ],
     languages: "Português: Nativo · Inglês: Avançado",
     availability:
-      "6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
+      "Estágio ou vaga júnior em Campinas e região ou remota. Disponível das 12h às 18h.",
   },
   en: {
     file: "Resume_Henrique_Pella_EN",
     docTitle: "Résumé of Henrique Aguiar de Souza Pella",
-    title: "Full-Stack Software Developer",
+    title: "Software Developer",
     location: "Campinas, SP, Brazil",
     portfolioLabel: "Portfolio",
     headings: {
@@ -134,15 +134,15 @@ export const resumes = {
     stackLabel: "Stack",
     inProgress: "in progress",
     summary:
-      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis platform and am building websites for two clients. I study Software Engineering at PUC-Campinas.",
+      "I build web applications, APIs and data analyses with TypeScript, Node.js, Java and Python. As a freelancer, I delivered a geospatial analysis platform and built websites for two clients. I study Software Engineering at PUC-Campinas.",
     experience: [
       {
         role: "Freelance Software Developer",
         org: "Aquacultura Brasil",
         slug: "aquacultura-brasil",
-        period: "Dec 2026 to present",
+        period: "Dec 2026",
         bullets: [
-          "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form, in client review. Specification, integration, review and tests, with AI-assisted development.",
+          "Institutional website with a 36-species catalog (search, filters, WhatsApp requests) and a technical proposal form. Specification, integration, review and tests.",
         ],
         stack: "Astro, TypeScript, CSS, Playwright",
       },
@@ -150,9 +150,9 @@ export const resumes = {
         role: "Freelance Software Developer",
         org: "LP Veículos",
         slug: "lp-veiculos",
-        period: "Aug 2026 to present",
+        period: "Aug 2026",
         bullets: [
-          "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold, in final audit. Specification, integration, review and tests, with AI-assisted development.",
+          "Dealership website with a filterable inventory and a panel where the store adds vehicles, uploads photos, publishes and marks them as sold. Specification, integration, review and tests.",
         ],
         stack: "Node.js, JavaScript, sharp, CSS",
       },
@@ -162,8 +162,8 @@ export const resumes = {
         place: "Remote",
         period: "Feb 2025 to Mar 2025",
         bullets: [
-          "Built the whole system: spreadsheet import and validation (Excel or CSV), the analysis engine, the API and reports.",
-          "Spatial statistics (Moran's I, LISA) and interpolation (kriging, IDW, GWR) chosen by cross-validation.",
+          "Integrated Excel and CSV validation with the analysis API and PDF report generation.",
+          "Spatial statistics (Moran's I, LISA) and interpolation (kriging and IDW) and spatial regression (GWR).",
           "50+ visualizations and a technical PDF report generated automatically, with the pipeline tested with pytest.",
         ],
         stack: "Python, Pandas, NumPy, SciPy, PySAL, PyKrige, Matplotlib, ReportLab, FastAPI, Next.js, TypeScript, Docker",
@@ -216,6 +216,6 @@ export const resumes = {
     ],
     languages: "Portuguese: Native · English: Advanced",
     availability:
-      "6 hours a day, 12:00 to 18:00 (BRT). Remote, hybrid or on-site in the Campinas area.",
+      "Internships or junior roles in Campinas or remote. Available from noon to 6 pm BRT.",
   },
 };

@@ -150,7 +150,7 @@ for (const locale of ["pt", "en"] as const) {
 
       await page.goto(`/${locale}/projects/${slug}`);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(project.title[locale]);
-      await expect(page.locator("main dl").first()).toContainText(t.status["in-validation"]);
+      await expect(page.locator("main dl").first()).toContainText(t.status["completed"]);
       await expect(page.getByText(t.privateSource)).toBeVisible();
       await expect(page.locator("main a[href*=\"github.com\"]")).toHaveCount(0);
       await expect(page.locator("section[aria-labelledby=\"gallery-title\"] figure")).toHaveCount(project.gallery.length);

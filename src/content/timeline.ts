@@ -6,24 +6,23 @@ export const timeline: TimelineItem[] = [
   {
     id: "aquacultura-brasil-freelance",
     kind: "freelance",
-    period: { pt: "Dez 2026 até o presente", en: "Dec 2026 to present" },
+    period: { pt: "Dez 2026", en: "Dec 2026" },
     title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
     place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
-    ongoing: true,
     description: {
-      pt: "Site institucional e catálogo de espécies de uma empresa de piscicultura e serviços ambientais, em homologação com a empresa.",
-      en: "Institutional website and species catalog for a fish farming and environmental services company, in client acceptance review.",
+      pt: "Site institucional e catálogo de espécies de uma empresa de piscicultura e serviços ambientais.",
+      en: "Institutional website and species catalog for a fish farming and environmental services company.",
     },
     highlights: {
       pt: [
         "Catálogo de 36 espécies com busca, filtros e pedido pelo WhatsApp com a espécie já escrita.",
-        "Formulário de proposta técnica para usinas, prefeituras e consultorias, com campos por tipo de demanda.",
-        "Especificação, integração, revisão e validação com testes automatizados, em desenvolvimento assistido por IA.",
+        "Formulário com campos por serviço que prepara o pedido de proposta para o visitante enviar pelo WhatsApp.",
+        "Especificação, integração, revisão e validação com testes automatizados.",
       ],
       en: [
         "36-species catalog with search, filters and WhatsApp requests with the species already written.",
-        "Technical proposal form for power plants, city governments and consultancies, with fields per type of request.",
-        "Specification, integration, review and validation with automated tests, in AI-assisted development.",
+        "Service-specific form that prepares a proposal request for the visitor to send via WhatsApp.",
+        "Specification, integration, review and validation with automated tests.",
       ],
     },
     stack: ["Astro", "TypeScript", "Playwright"],
@@ -32,24 +31,23 @@ export const timeline: TimelineItem[] = [
   {
     id: "lp-veiculos-freelance",
     kind: "freelance",
-    period: { pt: "Ago 2026 até o presente", en: "Aug 2026 to present" },
+    period: { pt: "Ago 2026", en: "Aug 2026" },
     title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
     place: { pt: "LP Veículos", en: "LP Veículos" },
-    ongoing: true,
     description: {
-      pt: "Site e painel administrativo de uma revenda de veículos, na auditoria final antes da hospedagem.",
-      en: "Website and admin panel for a vehicle dealership, in its final audit before hosting.",
+      pt: "Site e painel administrativo de uma revenda de veículos.",
+      en: "Website and admin panel for a vehicle dealership.",
     },
     highlights: {
       pt: [
-        "Estoque com filtros e página de cada veículo com galeria de fotos e contato pelo WhatsApp.",
+        "Estoque com filtros e ordenação, ficha de cada veículo, galeria com ampliação e contato pelo WhatsApp.",
         "Painel para a loja cadastrar veículos, enviar e ordenar fotos, publicar e marcar como vendido.",
-        "Especificação, integração, revisão e validação com testes automatizados, em desenvolvimento assistido por IA.",
+        "Especificação, integração, revisão e validação com testes automatizados.",
       ],
       en: [
-        "Inventory with filters and a page per vehicle with a photo gallery and WhatsApp contact.",
+        "Filterable, sortable inventory, vehicle details, photo zoom and WhatsApp contact.",
         "Panel where the store adds vehicles, uploads and orders photos, publishes and marks them as sold.",
-        "Specification, integration, review and validation with automated tests, in AI-assisted development.",
+        "Specification, integration, review and validation with automated tests.",
       ],
     },
     stack: ["Node.js", "JavaScript", "sharp"],
@@ -74,12 +72,12 @@ export const timeline: TimelineItem[] = [
     highlights: {
       pt: [
         "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base: duplicidades, coordenadas inválidas e valores ausentes.",
-        "Estatística espacial (I de Moran, LISA) e interpolação por krigagem, IDW e GWR, com o método final escolhido por validação cruzada.",
+        "Estatística espacial (I de Moran, LISA) e interpolação por krigagem e IDW e regressão espacial (GWR), com o método final escolhido por validação cruzada.",
         "Mais de 50 visualizações analíticas e relatório técnico em PDF gerados automaticamente.",
       ],
       en: [
         "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics: duplicates, invalid coordinates and missing values.",
-        "Spatial statistics (Moran's I, LISA) and interpolation by kriging, IDW and GWR, with the final method chosen by cross-validation.",
+        "Spatial statistics (Moran's I, LISA) and interpolation by kriging and IDW and spatial regression (GWR), with the final method chosen by cross-validation.",
         "50+ analytical visualizations and a technical PDF report generated automatically.",
       ],
     },

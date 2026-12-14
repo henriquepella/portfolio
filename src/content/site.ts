@@ -19,8 +19,8 @@ export const siteConfig = {
   name: "Henrique Pella",
   fullName: "Henrique Aguiar de Souza Pella",
   role: {
-    pt: "Desenvolvedor de software full stack",
-    en: "Full-stack software developer",
+    pt: "Desenvolvedor de software",
+    en: "Software developer",
   } satisfies Localized,
   location: {
     pt: "Campinas, SP, Brasil",

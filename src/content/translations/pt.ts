@@ -5,9 +5,9 @@
  */
 export const pt = {
   meta: {
-    title: "Henrique Pella, desenvolvedor de software full stack",
+    title: "Henrique Pella, desenvolvedor de software",
     description:
-      "Desenvolvedor de software full stack em Campinas: aplicações web, APIs e análise de dados com TypeScript, Node.js, Java e Python. Engenharia de Software na PUC-Campinas.",
+      "Desenvolvedor de software em Campinas: aplicações web, APIs e análise de dados com TypeScript, Node.js, Java e Python. Engenharia de Software na PUC-Campinas.",
     ogLocale: "pt_BR",
     ogTagline: "Engenharia de Software, PUC-Campinas",
   },
@@ -38,7 +38,7 @@ export const pt = {
     emailCopied: "E-mail copiado",
   },
   hero: {
-    status: "Disponível para oportunidades",
+    status: "Busco estágio ou vaga júnior",
     intro:
       "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei um sistema de análise geoespacial que gera mais de 50 visualizações e relatórios técnicos em PDF. Curso Engenharia de Software na PUC-Campinas.",
     primaryCta: "Ver projetos",
@@ -49,7 +49,7 @@ export const pt = {
     projects: {
       title: "Projetos selecionados.",
       description:
-        "Três projetos, cada um com estudo de caso completo: dois sites para clientes, em validação, e uma aplicação full stack.",
+        "Três projetos, cada um com estudo de caso completo: dois sites para clientes, e uma aplicação full stack.",
       viewAll: "Ver todos os {count} projetos",
     },
     about: {
@@ -178,7 +178,7 @@ export const pt = {
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
       "Sou desenvolvedor de software e curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho do banco de dados à interface, com TypeScript, Python e Java.",
-      "Em 2025, como freelancer, desenvolvi para um cliente um sistema em Python que transforma planilhas de dados georreferenciados em análises espaciais, mapas e relatórios técnicos em PDF. Em 2026, também como freelancer, desenvolvi o site da Aquacultura Brasil e o site com painel administrativo da LP Veículos, os dois em validação com os clientes. Na faculdade, desenvolvo em equipe nos projetos integradores, com branches e pull requests: no DemandaTrack, fiz as rotas de detalhes, comentários e edição de demandas.",
+      "Em 2025, como freelancer, desenvolvi para um cliente um sistema em Python que transforma planilhas de dados georreferenciados em análises espaciais, mapas e relatórios técnicos em PDF. Em 2026, também como freelancer, desenvolvi o site da Aquacultura Brasil e o site com painel administrativo da LP Veículos. Na faculdade, desenvolvo em equipe nos projetos integradores, com branches e pull requests: no DemandaTrack, fiz as rotas de detalhes, comentários e edição de demandas.",
       "Antes da graduação, cursei o último ano do ensino médio na Lassen High School, na Califórnia, e me formei lá. Estudar e conviver em inglês todos os dias me deixou à vontade para ler documentação, escrever e conversar sobre trabalho técnico nesse idioma.",
       "Busco oportunidades em desenvolvimento de software, no back-end, no front-end ou em dados.",
     ],
@@ -190,7 +190,7 @@ export const pt = {
       languagesValue: "Português nativo, inglês avançado",
       availability: "Disponibilidade",
       availabilityValue:
-        "6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
+        "Estágio ou vaga júnior em Campinas e região ou remota. Disponível das 12h às 18h.",
     },
     journey: "Trajetória.",
     languagesTitle: "Idiomas.",

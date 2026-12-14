@@ -9,20 +9,20 @@ export const projects: Project[] = [
   {
     slug: "aquacultura-brasil",
     title: {
-      pt: "Aquacultura Brasil: Plataforma Institucional e Catálogo de Espécies",
-      en: "Aquacultura Brasil: Institutional Platform and Species Catalog",
+      pt: "Aquacultura Brasil · Site institucional e catálogo de 36 espécies",
+      en: "Aquacultura Brasil · Company website and 36-species catalog",
     },
     summary: {
       pt: "Site de uma piscicultura com catálogo de 36 espécies, busca e filtros, pedido de alevinos pelo WhatsApp e formulário de proposta técnica para serviços ambientais.",
       en: "Website for a fish farm with a 36-species catalog, search and filters, fingerling requests over WhatsApp and a technical proposal form for environmental services.",
     },
     description: {
-      pt: "A Aquacultura Brasil produz alevinos e juvenis e presta serviços ambientais com peixes, como salvamento, repovoamento e monitoramento de ictiofauna, para usinas, prefeituras e empresas. O site separa os dois públicos: o produtor encontra a espécie no catálogo e abre uma conversa no WhatsApp com a espécie já escrita; usinas, prefeituras e consultorias descrevem a demanda num formulário de proposta técnica. O site está em homologação com a empresa e ainda não foi publicado.",
-      en: "Aquacultura Brasil raises fingerlings and juvenile fish and provides fish-related environmental services, such as fish rescue, restocking and fish fauna monitoring, for power plants, city governments and companies. The site keeps the two audiences apart: farmers find the species in the catalog and open a WhatsApp chat with the species already written; power plants, city governments and consultancies describe their needs in a technical proposal form. The site is in client acceptance review and has not been published yet.",
+      pt: "A Aquacultura Brasil produz alevinos e juvenis e presta serviços ambientais com peixes, como salvamento, repovoamento e monitoramento de ictiofauna, para usinas, prefeituras e empresas. O site separa os dois públicos: o produtor encontra a espécie no catálogo e abre uma conversa no WhatsApp com a espécie já escrita; usinas, prefeituras e consultorias descrevem a demanda num formulário de proposta técnica.",
+      en: "Aquacultura Brasil raises fingerlings and juvenile fish and provides fish-related environmental services, such as fish rescue, restocking and fish fauna monitoring, for power plants, city governments and companies. The site keeps the two audiences apart: farmers find the species in the catalog and open a WhatsApp chat with the species already written; power plants, city governments and consultancies describe their needs in a technical proposal form.",
     },
     accent: "#0ea5e9",
     year: 2026,
-    status: "in-validation",
+    status: "completed",
     visibility: "public",
     featured: true,
     order: 1,
@@ -32,8 +32,8 @@ export const projects: Project[] = [
       en: "A 2026 freelance project for a fish farming and environmental services company. The new site replaces the old one, and the old addresses redirect to the new pages. In the captures below, the company's phone numbers, e-mail and address are blurred.",
     },
     role: {
-      pt: "Conduzi o projeto como freelancer, com desenvolvimento assistido por IA: organizei com a empresa o conteúdo e as fotos, escrevi as especificações de cada etapa, integrei e revisei o código, validei as páginas com testes automatizados e no navegador e preparei a homologação para a direção da empresa.",
-      en: "I ran the project as a freelancer, with AI-assisted development: I gathered the content and photos with the company, wrote the specification for each stage, integrated and reviewed the code, validated the pages with automated tests and in the browser, and prepared the acceptance review for the company's management.",
+      pt: "Conduzi o projeto como freelancer: organizei com a empresa o conteúdo e as fotos, escrevi as especificações de cada etapa, integrei e revisei o código, validei as páginas com testes automatizados e no navegador e preparei a homologação para a direção da empresa.",
+      en: "I ran the project as a freelancer: I gathered the content and photos with the company, wrote the specification for each stage, integrated and reviewed the code, validated the pages with automated tests and in the browser, and prepared the acceptance review for the company's management.",
     },
     problem: {
       pt: "Apresentar duas frentes de negócio num mesmo site sem misturar os públicos: o produtor quer saber se há a espécie e como pedir; a usina ou a prefeitura precisa de segurança técnica e de um canal para descrever a demanda.",
@@ -181,20 +181,20 @@ export const projects: Project[] = [
   {
     slug: "lp-veiculos",
     title: {
-      pt: "LP Veículos: Plataforma Digital Automotiva",
-      en: "LP Veículos: Automotive Digital Platform",
+      pt: "LP Veículos · Site de revenda com painel de estoque",
+      en: "LP Veículos · Dealership website and inventory dashboard",
     },
     summary: {
       pt: "Site de uma revenda de veículos com estoque filtrável, página de cada veículo com galeria de fotos e painel para a loja cadastrar, publicar e marcar veículos como vendidos.",
       en: "Website for a vehicle dealership with a filterable inventory, a page per vehicle with a photo gallery and a panel where the store adds, publishes and marks vehicles as sold.",
     },
     description: {
-      pt: "A LP Veículos vende carros, SUVs, picapes, motos e embarcações. O site mostra o estoque com filtros, uma página por veículo com galeria, ficha técnica e opcionais, e leva o contato para o WhatsApp da loja com os dados do veículo na mensagem: não há venda online. Um painel administrativo permite que a própria loja cadastre veículos, envie e ordene as fotos, publique e marque como vendido. O sistema está na auditoria final antes da hospedagem.",
-      en: "LP Veículos sells cars, SUVs, pickups, motorcycles and watercraft. The site shows the inventory with filters, a page per vehicle with a gallery, specs and options, and sends contact to the store's WhatsApp with the vehicle details in the message: there is no online sale. An admin panel lets the store itself add vehicles, upload and order photos, publish them and mark them as sold. The system is in its final audit before hosting.",
+      pt: "A LP Veículos vende carros, SUVs, picapes, motos e embarcações. O site mostra o estoque com filtros, uma página por veículo com galeria, ficha técnica e opcionais, e leva o contato para o WhatsApp da loja com os dados do veículo na mensagem: não há venda online. Um painel administrativo permite que a própria loja cadastre veículos, envie e ordene as fotos, publique e marque como vendido.",
+      en: "LP Veículos sells cars, SUVs, pickups, motorcycles and watercraft. The site shows the inventory with filters, a page per vehicle with a gallery, specs and options, and sends contact to the store's WhatsApp with the vehicle details in the message: there is no online sale. An admin panel lets the store itself add vehicles, upload and order photos, publish them and mark them as sold.",
     },
     accent: "#ef4444",
     year: 2026,
-    status: "in-validation",
+    status: "completed",
     visibility: "public",
     featured: true,
     order: 2,
@@ -204,8 +204,8 @@ export const projects: Project[] = [
       en: "A 2026 freelance project for a vehicle dealership. The captures come from a local copy of the system, with vehicles from the store's inventory; the owner's name and phone number were left out.",
     },
     role: {
-      pt: "Conduzi o projeto como freelancer, com desenvolvimento assistido por IA: levantei com a loja o que o site e o painel precisavam fazer, escrevi as especificações de cada etapa, integrei e revisei o código, validei os fluxos com testes automatizados e no navegador e preparo a publicação com a loja.",
-      en: "I ran the project as a freelancer, with AI-assisted development: I worked out with the store what the site and the panel had to do, wrote the specification for each stage, integrated and reviewed the code, validated the flows with automated tests and in the browser, and am preparing the launch with the store.",
+      pt: "Conduzi o projeto como freelancer: levantei com a loja o que o site e o painel precisavam fazer, escrevi as especificações de cada etapa, integrei e revisei o código, validei os fluxos com testes automatizados e no navegador.",
+      en: "I ran the project as a freelancer: I worked out with the store what the site and the panel had to do, wrote the specification for each stage, integrated and reviewed the code, validated the flows with automated tests and in the browser.",
     },
     problem: {
       pt: "A loja precisava mostrar o estoque com boas fotos e manter os anúncios em dia sem depender de um desenvolvedor a cada veículo que entra ou é vendido.",
@@ -287,22 +287,6 @@ export const projects: Project[] = [
           en: "RAM Rampage page with the carousel gallery, photo 1 of 11 and the thumbnail strip",
         },
         caption: { pt: "Galeria do veículo em carrossel", en: "Vehicle carousel gallery" },
-      },
-      {
-        src: "/projects/lp-veiculos/admin-photos.webp",
-        alt: {
-          pt: "Painel administrativo: área para adicionar fotos e grade das fotos do veículo, com a capa marcada e botões para mover, definir capa e excluir",
-          en: "Admin panel: area to add photos and the vehicle's photo grid, with the cover marked and buttons to move, set as cover and delete",
-        },
-        caption: { pt: "Painel: fotos, capa e ordem", en: "Panel: photos, cover and order" },
-      },
-      {
-        src: "/projects/lp-veiculos/admin-vehicle-form.webp",
-        alt: {
-          pt: "Painel administrativo: formulário de edição da RAM Rampage com categoria, marca, modelo, versão, ano, preço, câmbio, combustível e cor, e os botões Salvar e Marcar como vendido",
-          en: "Admin panel: RAM Rampage edit form with category, brand, model, version, year, price, transmission, fuel and color, and the Save and Mark as sold buttons",
-        },
-        caption: { pt: "Painel: edição do veículo", en: "Panel: editing a vehicle" },
       },
       {
         src: "/projects/lp-veiculos/mobile-vehicle.webp",
@@ -1143,8 +1127,8 @@ export const projects: Project[] = [
       ],
     },
     learnings: {
-      pt: "Montar o conjunto de avaliação antes de ajustar pesos, separando casos de ajuste e de teste, e configurar o CI com Docker desde o primeiro dia. O desenvolvimento foi assistido por IA e está registrado no repositório (AGENTS.md e diário de desenvolvimento).",
-      en: "Build the evaluation set before tuning weights, keeping tuning and test cases apart, and set up CI with Docker on day one. Development was AI-assisted and is logged in the repository (AGENTS.md and a development diary).",
+      pt: "Montar o conjunto de avaliação antes de ajustar pesos, separando casos de ajuste e de teste, e configurar o CI com Docker desde o primeiro dia.",
+      en: "Build the evaluation set before tuning weights, keeping tuning and test cases apart, and set up CI with Docker on day one.",
     },
     nextSteps: {
       pt: [
