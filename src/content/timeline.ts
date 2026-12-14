@@ -7,50 +7,26 @@ export const timeline: TimelineItem[] = [
     id: "aquacultura-brasil-freelance",
     kind: "freelance",
     period: { pt: "Dez 2026", en: "Dec 2026" },
-    title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
+    title: { pt: "Desenvolvedor de Software · Freelance", en: "Freelance Software Developer" },
     place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
     description: {
-      pt: "Site institucional e catálogo de espécies de uma empresa de piscicultura e serviços ambientais.",
-      en: "Institutional website and species catalog for a fish farming and environmental services company.",
+      pt: "Desenvolvi o site da Aquacultura Brasil para dois públicos. Quem cria peixes pode pesquisar 36 espécies por nome popular, origem, uso e clima e pedir uma cotação pelo WhatsApp. Para serviços ambientais, o formulário adapta as perguntas ao serviço escolhido e prepara a mensagem para o visitante revisar e enviar.",
+      en: "I built the Aquacultura Brasil website for two audiences. Fish farmers can search 36 species by common name, origin, use and climate and request a quote via WhatsApp. For environmental services, a form adapts its questions to the service and prepares a message for the visitor to review and send.",
     },
-    highlights: {
-      pt: [
-        "Catálogo de 36 espécies com busca, filtros e pedido pelo WhatsApp com a espécie já escrita.",
-        "Formulário com campos por serviço que prepara o pedido de proposta para o visitante enviar pelo WhatsApp.",
-        "Especificação, integração, revisão e validação com testes automatizados.",
-      ],
-      en: [
-        "36-species catalog with search, filters and WhatsApp requests with the species already written.",
-        "Service-specific form that prepares a proposal request for the visitor to send via WhatsApp.",
-        "Specification, integration, review and validation with automated tests.",
-      ],
-    },
-    stack: ["Astro", "TypeScript", "Playwright"],
+    stack: ["Astro", "TypeScript", "CSS", "Playwright"],
     projectSlug: "aquacultura-brasil",
   },
   {
     id: "lp-veiculos-freelance",
     kind: "freelance",
     period: { pt: "Ago 2026", en: "Aug 2026" },
-    title: { pt: "Desenvolvedor de Software Freelancer", en: "Freelance Software Developer" },
+    title: { pt: "Desenvolvedor de Software · Freelance", en: "Freelance Software Developer" },
     place: { pt: "LP Veículos", en: "LP Veículos" },
     description: {
-      pt: "Site e painel administrativo de uma revenda de veículos.",
-      en: "Website and admin panel for a vehicle dealership.",
+      pt: "Depois de entender como a loja atualiza o estoque, criei um site com um painel para cadastrar veículos, organizar fotos e marcar anúncios como vendidos. O comprador pode filtrar o estoque, ampliar as fotos e abrir o WhatsApp com os dados do veículo já na mensagem.",
+      en: "After learning how the dealer manages inventory, I built a website with a dashboard for adding vehicles, arranging photos and marking listings as sold. Buyers can filter the inventory, zoom in on photos and open WhatsApp with the vehicle details already filled in.",
     },
-    highlights: {
-      pt: [
-        "Estoque com filtros e ordenação, ficha de cada veículo, galeria com ampliação e contato pelo WhatsApp.",
-        "Painel para a loja cadastrar veículos, enviar e ordenar fotos, publicar e marcar como vendido.",
-        "Especificação, integração, revisão e validação com testes automatizados.",
-      ],
-      en: [
-        "Filterable, sortable inventory, vehicle details, photo zoom and WhatsApp contact.",
-        "Panel where the store adds vehicles, uploads and orders photos, publishes and marks them as sold.",
-        "Specification, integration, review and validation with automated tests.",
-      ],
-    },
-    stack: ["Node.js", "JavaScript", "sharp"],
+    stack: ["JavaScript", "Node.js", "CSS"],
     projectSlug: "lp-veiculos",
   },
   {
@@ -58,30 +34,18 @@ export const timeline: TimelineItem[] = [
     kind: "freelance",
     period: { pt: "Fev a Mar 2025", en: "Feb to Mar 2025" },
     title: {
-      pt: "Desenvolvedor freelancer, Plataforma de Análise Geoespacial e Geoestatística",
-      en: "Freelance developer, Geospatial and Geostatistical Analysis Platform",
+      pt: "Desenvolvedor de Software · Freelance",
+      en: "Freelance Software Developer",
     },
     place: {
-      pt: "Análise geoespacial, remoto",
-      en: "Geospatial analysis, remote",
+      pt: "Análise geoespacial · Remoto",
+      en: "Geospatial analysis · Remote",
     },
     description: {
-      pt: "Projeto remoto para um cliente: um sistema que recebe planilhas de dados georreferenciados e entrega a análise espacial completa, de forma automática.",
-      en: "Remote project for a client: a system that takes spreadsheets of georeferenced data and delivers the full spatial analysis automatically.",
+      pt: "Desenvolvi uma ferramenta em Python que identifica coordenadas inválidas, duplicidades e campos vazios em planilhas Excel e CSV antes de gerar os mapas. Automatizei a geração de relatórios em PDF e testei com pytest o caminho da planilha até o relatório.",
+      en: "I built a Python tool that flags invalid coordinates, duplicate rows and missing values in Excel and CSV files before plotting the data. I automated PDF reports and tested the workflow from spreadsheet to report with pytest.",
     },
-    highlights: {
-      pt: [
-        "Importação de planilhas (Excel ou CSV) com detecção das colunas e diagnóstico da base: duplicidades, coordenadas inválidas e valores ausentes.",
-        "Estatística espacial (I de Moran, LISA) e interpolação por krigagem e IDW e regressão espacial (GWR), com o método final escolhido por validação cruzada.",
-        "Mais de 50 visualizações analíticas e relatório técnico em PDF gerados automaticamente.",
-      ],
-      en: [
-        "Spreadsheet import (Excel or CSV) with column detection and dataset diagnostics: duplicates, invalid coordinates and missing values.",
-        "Spatial statistics (Moran's I, LISA) and interpolation by kriging and IDW and spatial regression (GWR), with the final method chosen by cross-validation.",
-        "50+ analytical visualizations and a technical PDF report generated automatically.",
-      ],
-    },
-    stack: ["Python", "Pandas", "PyKrige", "PySAL", "FastAPI", "ReportLab"],
+    stack: ["Python", "FastAPI", "Next.js", "pandas", "pytest"],
     projectSlug: "geoespacial",
   },
   {
@@ -102,10 +66,10 @@ export const timeline: TimelineItem[] = [
   {
     id: "intercambio-eua",
     kind: "exchange",
-    period: { pt: "2022 a 2023", en: "2022 to 2023" },
+    period: { pt: "Jun 2022 a jun 2023", en: "Jun 2022 to Jun 2023" },
     title: {
-      pt: "Intercâmbio, Senior Year Graduation",
-      en: "Exchange program, Senior Year Graduation",
+      pt: "Intercâmbio e conclusão do ensino médio",
+      en: "High school exchange and diploma",
     },
     place: {
       pt: "Lassen High School, Califórnia, EUA",

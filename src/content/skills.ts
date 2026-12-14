@@ -14,13 +14,14 @@ export const stackAreas: StackArea[] = [
   {
     id: "frontend",
     items: [
-      { name: "TypeScript", projects: ["fluxo", "geoespacial", "demandatrack"] },
+      { name: "TypeScript", projects: ["aquacultura-brasil", "fluxo", "geoespacial", "demandatrack"] },
+      { name: "Astro", projects: ["aquacultura-brasil"] },
       { name: "React", projects: ["fluxo", "geoespacial"] },
       { name: "Next.js", projects: ["fluxo", "geoespacial"] },
       { name: "Tailwind CSS", projects: ["fluxo", "geoespacial"] },
-      { name: "JavaScript", projects: ["demandatrack", "aurora-assistente"] },
+      { name: "JavaScript", projects: ["lp-veiculos", "demandatrack", "aurora-assistente"] },
       { name: "HTML", projects: ["demandatrack", "aurora-assistente"] },
-      { name: "CSS", projects: ["demandatrack", "aurora-assistente"] },
+      { name: "CSS", projects: ["aquacultura-brasil", "lp-veiculos", "demandatrack", "aurora-assistente"] },
       { name: "Kotlin", projects: ["registro-riscos"] },
       { name: "Android", projects: ["registro-riscos"] },
     ],
@@ -28,7 +29,7 @@ export const stackAreas: StackArea[] = [
   {
     id: "backend",
     items: [
-      { name: "Node.js", projects: ["fluxo", "demandatrack"] },
+      { name: "Node.js", projects: ["lp-veiculos", "fluxo", "demandatrack"] },
       { name: "NestJS", projects: ["fluxo"] },
       { name: "Express", projects: ["demandatrack"] },
       { name: "FastAPI", projects: ["geoespacial", "aurora-assistente"] },
@@ -67,6 +68,7 @@ export const stackAreas: StackArea[] = [
     items: [
       { name: "Clean Architecture", projects: ["fluxo"] },
       { name: "DDD", projects: ["fluxo"] },
+      { name: "Playwright", projects: ["aquacultura-brasil"] },
       { name: "Jest", projects: ["fluxo"] },
       { name: "pytest", projects: ["geoespacial", "aurora-assistente"] },
     ],
