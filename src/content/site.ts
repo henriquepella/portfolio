@@ -19,8 +19,8 @@ export const siteConfig = {
   name: "Henrique Pella",
   fullName: "Henrique Aguiar de Souza Pella",
   role: {
-    pt: "Desenvolvedor de software",
-    en: "Software developer",
+    pt: "Desenvolvedor de software full stack",
+    en: "Full-stack software developer",
   } satisfies Localized,
   location: {
     pt: "Campinas, SP, Brasil",
@@ -31,8 +31,8 @@ export const siteConfig = {
   githubUsername: "henriquepella",
   links: {
     github: "https://github.com/henriquepella",
-    linkedin:
-      "https://www.linkedin.com/in/henrique-aguiar-de-souza-pella-16009b328",
+    // Same URL as the owner's GitHub profile and Portuguese résumé.
+    linkedin: "https://www.linkedin.com/in/henriquepella",
     whatsapp: "https://wa.me/5519997378470",
   },
   whatsappDisplay: "+55 19 99737-8470",

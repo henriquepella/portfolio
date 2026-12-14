@@ -1,87 +1,85 @@
-import type { SkillCategory, StackArea } from "@/types/content";
+import type { StackArea } from "@/types/content";
 
 /**
- * Mirrors the "Programação" block of the résumé
- * (public/cv/Curriculo_Henrique_Pella_PT.pdf, updated Dec 2026), levels
- * included. The résumé is the owner's self-assessment, so the site never
- * claims more than it does. No percentages or progress bars, on purpose.
+ * The technology overview on the home page, one tile per area. Every
+ * technology lists the projects that actually used it, so a visitor can
+ * check the claim in one click. No levels, percentages or progress bars.
  *
- * Technologies used in a specific project live on that project's page.
- */
-export const skillCategories: SkillCategory[] = [
-  {
-    id: "backend",
-    groups: [
-      { level: "intermediate", items: ["Python", "Java"] },
-      { level: "basic", items: ["Node.js", "Express", "APIs REST", "SQL"] },
-    ],
-  },
-  {
-    id: "frontend",
-    groups: [
-      { level: "intermediate", items: ["HTML", "CSS", "JavaScript"] },
-      { level: "basic", items: ["TypeScript", "Next.js"] },
-    ],
-  },
-  {
-    id: "tools",
-    groups: [{ items: ["Git", "GitHub", "Pandas", "FastAPI"] }],
-  },
-];
-
-/**
- * The home page overview: the same technologies grouped by area, plus the
- * ones each project actually used (React, NestJS, Prisma… come from Fluxo).
- * No levels here: those stay on the About page, next to the résumé.
- * `projects` cites only projects whose entry in projects.ts names the
- * technology (stack, context, solution or learnings).
+ * Sources: each project's entry in projects.ts and its repository
+ * (Fluxo: apps/api/prisma/schema.prisma uses SQLite; Geospatial: the
+ * imports in its backend, which never imports GeoPandas; Aurora: its README and CI;
+ * Fut360: its pom.xml, Spring Boot 3.5 with JPA, Thymeleaf, MySQL and iText).
  */
 export const stackAreas: StackArea[] = [
   {
     id: "frontend",
     items: [
+      { name: "TypeScript", projects: ["fluxo", "geoespacial", "demandatrack"] },
+      { name: "React", projects: ["fluxo", "geoespacial"] },
+      { name: "Next.js", projects: ["fluxo", "geoespacial"] },
+      { name: "Tailwind CSS", projects: ["fluxo", "geoespacial"] },
+      { name: "JavaScript", projects: ["demandatrack", "aurora-assistente"] },
       { name: "HTML", projects: ["demandatrack", "aurora-assistente"] },
       { name: "CSS", projects: ["demandatrack", "aurora-assistente"] },
-      { name: "JavaScript", projects: ["demandatrack", "aurora-assistente"] },
-      { name: "TypeScript", projects: ["fluxo", "demandatrack"] },
-      { name: "React", projects: ["fluxo"] },
-      { name: "Next.js", projects: ["fluxo"] },
-      { name: "Tailwind CSS", projects: ["fluxo"] },
+      { name: "Kotlin", projects: ["registro-riscos"] },
+      { name: "Android", projects: ["registro-riscos"] },
     ],
   },
   {
     id: "backend",
     items: [
-      { name: "Node.js", projects: ["demandatrack"] },
-      { name: "Express", projects: ["demandatrack"] },
+      { name: "Node.js", projects: ["fluxo", "demandatrack"] },
       { name: "NestJS", projects: ["fluxo"] },
-      { name: "APIs REST", projects: ["demandatrack"] },
-      { name: "Python", projects: ["aldino", "aurora-assistente"] },
-      { name: "Pandas", projects: ["aldino"] },
-      { name: "FastAPI", projects: ["aurora-assistente"] },
+      { name: "Express", projects: ["demandatrack"] },
+      { name: "FastAPI", projects: ["geoespacial", "aurora-assistente"] },
+      { name: "APIs REST", projects: ["fluxo", "geoespacial", "demandatrack", "aurora-assistente"] },
       { name: "Java", projects: ["fut360", "biblioteca-java"] },
+      { name: "Spring Boot", projects: ["fut360"] },
     ],
   },
   {
-    id: "data",
+    id: "databases",
     items: [
-      { name: "SQL", projects: ["demandatrack"] },
-      { name: "PostgreSQL", projects: ["fluxo"] },
+      { name: "SQL", projects: ["demandatrack", "biblioteca-java"] },
+      { name: "PostgreSQL", projects: ["geoespacial"] },
+      { name: "SQLite", projects: ["fluxo", "geoespacial"] },
       { name: "MySQL", projects: ["fut360", "biblioteca-java"] },
+      { name: "Oracle", projects: ["demandatrack"] },
       { name: "Prisma", projects: ["fluxo"] },
       { name: "Firebase", projects: ["registro-riscos"] },
     ],
   },
   {
+    id: "data",
+    items: [
+      { name: "Python", projects: ["geoespacial", "aurora-assistente"] },
+      { name: "Pandas", projects: ["geoespacial"] },
+      { name: "PySAL", projects: ["geoespacial"] },
+      { name: "PyKrige", projects: ["geoespacial"] },
+      { name: "NumPy", projects: ["geoespacial"] },
+      { name: "SciPy", projects: ["geoespacial"] },
+      { name: "BM25", projects: ["aurora-assistente"] },
+      { name: "Anthropic SDK", projects: ["aurora-assistente"] },
+    ],
+  },
+  {
     id: "engineering",
+    items: [
+      { name: "Clean Architecture", projects: ["fluxo"] },
+      { name: "DDD", projects: ["fluxo"] },
+      { name: "Jest", projects: ["fluxo"] },
+      { name: "pytest", projects: ["geoespacial", "aurora-assistente"] },
+    ],
+  },
+  {
+    id: "tools",
     items: [
       { name: "Git", projects: ["demandatrack", "registro-riscos"] },
       { name: "GitHub", projects: ["demandatrack"] },
-      { name: "Clean Architecture", projects: ["fluxo"] },
-      { name: "DDD", projects: ["fluxo"] },
-      { name: "MVC + DAO", projects: ["biblioteca-java"] },
-      { name: "JUnit 5", projects: ["biblioteca-java"] },
+      { name: "GitHub Actions", projects: ["fluxo", "aurora-assistente"] },
+      { name: "Docker", projects: ["geoespacial", "aurora-assistente"] },
       { name: "Turborepo", projects: ["fluxo"] },
+      { name: "Maven", projects: ["biblioteca-java"] },
     ],
   },
 ];

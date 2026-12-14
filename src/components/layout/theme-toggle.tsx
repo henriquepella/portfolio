@@ -37,7 +37,11 @@ export function ThemeToggle({
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (document.startViewTransition && !reduceMotion) {
-      document.startViewTransition(apply);
+      const transition = document.startViewTransition(apply);
+      // The browser skips the animation when the viewport resizes mid-way
+      // and rejects these promises; the theme has already been applied.
+      transition.ready.catch(() => {});
+      transition.finished.catch(() => {});
     } else {
       apply();
     }

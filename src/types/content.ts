@@ -7,10 +7,14 @@ export type Localized<T = string> = Record<Locale, T>;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Where the work came from. Doubles as the filter on /projects. */
-export type ProjectCategory = "personal" | "freelance" | "academic";
+/**
+ * What kind of software it is, shown on cards and case studies. Never
+ * where the work came from (personal, academic, freelance): the owner asked
+ * for every project to be presented the same way.
+ */
 
-export type ProjectStatus = "completed" | "in-progress" | "archived";
+/** in-validation: built, under review by the client, not published yet. */
+export type ProjectStatus = "completed" | "in-progress" | "in-validation" | "archived";
 
 export interface ProjectImage {
   /** Path under /public. */
@@ -23,6 +27,24 @@ export interface ProjectImage {
    * never be mistaken for a real screenshot.
    */
   illustration?: boolean;
+  /**
+   * A capture of the real software running on a synthetic demo dataset
+   * (generated data, never client data). The UI labels it as such.
+   */
+  synthetic?: boolean;
+}
+
+/** Muted MP4 with a poster. Loads nothing until the visitor presses play. */
+export interface ProjectVideo {
+  /** Paths under /public. */
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Whole seconds, shown in the caption. */
+  duration: number;
+  /** What happens on screen: the text alternative, since there is no audio. */
+  description: Localized;
 }
 
 /**
@@ -50,7 +72,6 @@ export interface Project {
   summary: Localized;
   /** Overview paragraph for the case study. */
   description: Localized;
-  category: ProjectCategory;
   technologies: string[];
   /** Shown in "Selected work" on the home page (first three by `order`). */
   featured: boolean;
@@ -70,8 +91,12 @@ export interface Project {
   /** Drawn instead of the placeholder when there is no cover. */
   diagram?: ArchitectureDiagram;
   gallery: ProjectImage[];
+  /** A screen recording of the real app, shown above the narrative. */
+  video?: ProjectVideo;
   /** Omit for private repositories, a 404 link costs more than no link. */
   repositoryUrl?: string;
+  /** Client work whose source stays private: the case study says so, plainly. */
+  privateSource?: boolean;
   demoUrl?: string;
   /** Individual responsibilities. Matters most on team projects. */
   role?: Localized;
@@ -89,6 +114,8 @@ export interface Project {
   /** Verifiable outcomes only: never invented metrics. */
   results?: Localized<string[]>;
   learnings?: Localized;
+  /** Planned work, as the repository itself lists it. Never speculation. */
+  nextSteps?: Localized<string[]>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -107,24 +134,19 @@ export interface TimelineItem {
   ongoing?: boolean;
   /** One or two plain sentences, taken from what the site already says. */
   description?: Localized;
+  /** Short bullets for a role worth detailing (the freelance work). */
+  highlights?: Localized<string[]>;
+  /** Technologies used in this role, shown under the bullets. */
+  stack?: string[];
   /** Case study that came out of this entry. */
   projectSlug?: string;
   /** Optional attached document (e.g. a diploma) opened in a lightbox. */
   image?: { src: string; alt: Localized; width: number; height: number };
 }
 
-/** The owner's own self-assessment, as written on the résumé. */
-export type SkillLevel = "intermediate" | "basic";
-
-export interface SkillCategory {
-  id: "backend" | "frontend" | "tools";
-  /** A group without `level` is listed without one (the résumé gives none). */
-  groups: { level?: SkillLevel; items: string[] }[];
-}
-
 /** One tile of the home page's technology overview. */
 export interface StackArea {
-  id: "frontend" | "backend" | "data" | "engineering";
+  id: "frontend" | "backend" | "databases" | "data" | "engineering" | "tools";
   /** Each technology with the slugs of the projects that used it. */
   items: { name: string; projects: string[] }[];
 }

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { publicProjects } from "@/content/projects";
+import { siteConfig } from "@/content/site";
 
 const routes = ["", "/projects", "/about", "/contact", "/projects/fluxo"];
 
@@ -29,12 +30,41 @@ for (const locale of ["pt", "en"] as const) {
   }
 }
 
-test("Person JSON-LD is valid JSON", async ({ page }) => {
-  await page.goto("/pt");
-  const raw = await page.locator('script[type="application/ld+json"]').textContent();
-  const data = JSON.parse(raw ?? "");
-  expect(data["@type"]).toBe("Person");
-  expect(data.name).toBe("Henrique Aguiar de Souza Pella");
+test("structured data parses and names the right entities", async ({ page }) => {
+  const nodes = async (path: string) => {
+    await page.goto(path);
+    const raws = await page.locator('script[type="application/ld+json"]').allTextContents();
+    return raws.flatMap((raw) => {
+      const data = JSON.parse(raw);
+      return (data["@graph"] ?? [data]) as Record<string, unknown>[];
+    });
+  };
+  const home = await nodes("/pt");
+  expect(home.find((n) => n["@type"] === "Person")?.name).toBe("Henrique Aguiar de Souza Pella");
+  expect(home.map((n) => n["@type"])).toContain("WebSite");
+  expect((await nodes("/pt/about")).map((n) => n["@type"])).toContain("ProfilePage");
+  expect((await nodes("/en/projects/fluxo")).map((n) => n["@type"])).toEqual(
+    expect.arrayContaining(["BreadcrumbList", "SoftwareSourceCode"]),
+  );
+});
+
+test("old project URLs redirect to the renamed project", async ({ request }) => {
+  for (const [from, to] of [
+    ["/pt/projects/aldino", "/pt/projects/geoespacial"],
+    ["/projects/aldino/lisa-map.webp", "/projects/geoespacial/lisa-map.webp"],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(to);
+  }
+});
+
+test("résumés are served as PDF", async ({ request }) => {
+  for (const path of Object.values(siteConfig.cv)) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["content-type"], path).toBe("application/pdf");
+  }
 });
 
 test("sitemap lists every localized page", async ({ request }) => {
@@ -76,6 +106,7 @@ test("security headers are sent", async ({ request }) => {
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-frame-options"]).toBe("DENY");
+  expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
   expect(headers["strict-transport-security"]).toContain("max-age=");
   expect(headers["x-powered-by"]).toBeUndefined();
 });

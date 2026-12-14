@@ -5,9 +5,9 @@
  */
 export const pt = {
   meta: {
-    title: "Henrique Pella, desenvolvedor de software",
+    title: "Henrique Pella, desenvolvedor de software full stack",
     description:
-      "Portfólio de Henrique Pella, estudante de Engenharia de Software na PUC-Campinas em busca de estágio em desenvolvimento back-end e front-end. Projetos com Node.js, TypeScript, Python e Java.",
+      "Desenvolvedor de software full stack em Campinas: aplicações web, APIs e análise de dados com TypeScript, Node.js, Java e Python. Engenharia de Software na PUC-Campinas.",
     ogLocale: "pt_BR",
     ogTagline: "Engenharia de Software, PUC-Campinas",
   },
@@ -38,17 +38,18 @@ export const pt = {
     emailCopied: "E-mail copiado",
   },
   hero: {
-    status: "Disponível para estágio à tarde, das 12h às 18h",
+    status: "Disponível para oportunidades",
     intro:
-      "Estudante de Engenharia de Software na PUC-Campinas, em busca de estágio em desenvolvimento back-end e front-end. Trabalho com Python, Java e JavaScript, e desenvolvo APIs em Node.js e TypeScript integradas a bancos SQL.",
+      "Desenvolvo aplicações web, APIs e análises de dados com TypeScript, Node.js, Java e Python. Como freelancer, entreguei um sistema de análise geoespacial que gera mais de 50 visualizações e relatórios técnicos em PDF. Curso Engenharia de Software na PUC-Campinas.",
     primaryCta: "Ver projetos",
     resumeCta: "Baixar currículo",
+    contactCta: "Contato",
   },
   home: {
     projects: {
       title: "Projetos selecionados.",
       description:
-        "Uma seleção de soluções que desenvolvi, explorando engenharia, design e tecnologia.",
+        "Três projetos, cada um com estudo de caso completo: dois sites para clientes, em validação, e uma aplicação full stack.",
       viewAll: "Ver todos os {count} projetos",
     },
     about: {
@@ -76,30 +77,29 @@ export const pt = {
   stack: {
     areas: {
       frontend: {
-        title: "Front-end",
-        text: "Telas em HTML, CSS e JavaScript. No Fluxo, React e Next.js com TypeScript e Tailwind.",
+        title: "Front-end e mobile",
+        text: "Interfaces em React e Next.js com TypeScript e Tailwind, telas em HTML, CSS e JavaScript e um app Android em Kotlin.",
       },
       backend: {
         title: "Back-end",
-        text: "APIs em Node.js, Express e NestJS, sistemas em Java e análise de dados em Python.",
+        text: "APIs REST em NestJS, Express e FastAPI, e aplicações em Java com Spring Boot.",
+      },
+      databases: {
+        title: "Bancos de dados",
+        text: "Modelagem relacional em PostgreSQL, MySQL, SQLite e Oracle, Prisma como ORM e Firebase em tempo real.",
       },
       data: {
-        title: "Banco de dados",
-        text: "Modelagem relacional em MySQL e PostgreSQL, Prisma como ORM e Firebase em tempo real.",
+        title: "Dados e IA",
+        text: "Estatística espacial e geoestatística em Python com Pandas, PySAL e PyKrige, e um assistente que responde a partir de documentos, com busca BM25 e modelo de linguagem opcional.",
       },
       engineering: {
-        title: "Engenharia de software",
-        text: "Clean Architecture e DDD, MVC com DAO, testes com JUnit e trabalho em equipe com pull requests.",
+        title: "Arquitetura e engenharia",
+        text: "Clean Architecture e DDD no Fluxo, e testes automatizados com Jest e pytest.",
       },
-    },
-    levels: {
-      intermediate: "Intermediário",
-      basic: "Básico",
-    },
-    categories: {
-      backend: "Back-end",
-      frontend: "Front-end",
-      tools: "Ferramentas",
+      tools: {
+        title: "Ferramentas e infraestrutura",
+        text: "Git e GitHub em equipe, CI no GitHub Actions, Docker, Turborepo e Maven.",
+      },
     },
   },
   timeline: {
@@ -117,37 +117,30 @@ export const pt = {
   projects: {
     title: "Projetos.",
     intro:
-      "Trabalho freelance, projetos acadêmicos em equipe e projetos pessoais. Cada um tem um estudo de caso com problema, solução e aprendizados.",
-    filterLabel: "Filtrar projetos por origem",
-    all: "Todos",
-    filters: {
-      personal: "Pessoais",
-      freelance: "Freelance",
-      academic: "Acadêmicos",
-    },
-    categories: {
-      personal: "Projeto pessoal",
-      freelance: "Freelance",
-      academic: "Projeto acadêmico",
-    },
+      "Cada projeto tem um estudo de caso com problema, solução e aprendizados.",
+    moreTech: "+{count}",
+    moreTechLabel: "e mais {count} no estudo de caso",
     status: {
       completed: "Concluído",
       "in-progress": "Em desenvolvimento",
+      "in-validation": "Em validação",
       archived: "Arquivado",
     },
-    empty: "Nenhum projeto nesta categoria por enquanto.",
-    emptyAction: "Mostrar todos os projetos",
-    resultCount: "{count} de {total} projetos",
     caseStudy: "Ler estudo de caso",
     repository: "Código-fonte",
+    privateSource: "Código-fonte privado por confidencialidade do cliente.",
     demo: "Demonstração",
     illustration: "Ilustração",
+    synthetic: "Dados sintéticos",
     noImages: "Sem imagens publicadas",
     diagram: "Diagrama",
     diagramNote:
       "Diagrama montado a partir das responsabilidades descritas: não é uma captura do sistema.",
+    videoNote: "Vídeo de {seconds} s, sem áudio. Gravado no app rodando localmente, com dados fictícios.",
     illustrationNote:
       "Imagem ilustrativa: não é uma captura do sistema em funcionamento.",
+    syntheticNote:
+      "Captura do sistema real rodando com uma base de demonstração sintética: dados gerados, sem dados, coordenadas ou informações de cliente.",
     back: "Todos os projetos",
     next: "Próximo projeto",
     sections: {
@@ -163,11 +156,12 @@ export const pt = {
       challenges: "Desafios",
       results: "Resultados",
       learnings: "Aprendizados",
+      nextSteps: "Próximos passos",
       technologies: "Tecnologias",
       gallery: "Galeria",
+      demo: "Demonstração",
     },
     facts: {
-      category: "Origem",
       year: "Ano",
       status: "Status",
       links: "Links",
@@ -180,21 +174,23 @@ export const pt = {
   about: {
     title: "Sobre.",
     description:
-      "Henrique Pella: formação, trajetória, idiomas e tecnologias. Estudante de Engenharia de Software na PUC-Campinas.",
+      "Henrique Pella: trajetória, experiência freelance em desenvolvimento web e análise de dados, intercâmbio na Califórnia e formação em Engenharia de Software na PUC-Campinas.",
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
-      "Sou estudante de Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Antes da graduação, cursei um ano de ensino médio na Lassen High School, na Califórnia.",
-      "Busco um estágio em desenvolvimento back-end e front-end. Tenho conhecimento intermediário em Python, Java, HTML, CSS e JavaScript. No Projeto Integrador, desenvolvi rotas de API em Node.js e TypeScript integradas a um banco SQL, além de telas em HTML, CSS e JavaScript.",
+      "Sou desenvolvedor de software e curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho do banco de dados à interface, com TypeScript, Python e Java.",
+      "Em 2025, como freelancer, desenvolvi para um cliente um sistema em Python que transforma planilhas de dados georreferenciados em análises espaciais, mapas e relatórios técnicos em PDF. Em 2026, também como freelancer, desenvolvi o site da Aquacultura Brasil e o site com painel administrativo da LP Veículos, os dois em validação com os clientes. Na faculdade, desenvolvo em equipe nos projetos integradores, com branches e pull requests: no DemandaTrack, fiz as rotas de detalhes, comentários e edição de demandas.",
+      "Antes da graduação, cursei o último ano do ensino médio na Lassen High School, na Califórnia, e me formei lá. Estudar e conviver em inglês todos os dias me deixou à vontade para ler documentação, escrever e conversar sobre trabalho técnico nesse idioma.",
+      "Busco oportunidades em desenvolvimento de software, no back-end, no front-end ou em dados.",
     ],
     facts: {
       education: "Formação",
-      educationValue: "Engenharia de Software, PUC-Campinas, 2024–2027",
+      educationValue: "Engenharia de Software, PUC-Campinas, 2024 a 2027",
       location: "Base",
       languages: "Idiomas",
       languagesValue: "Português nativo, inglês avançado",
       availability: "Disponibilidade",
       availabilityValue:
-        "Estágio de 6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
+        "6h por dia, das 12h às 18h. Remoto, híbrido ou presencial em Campinas e região.",
     },
     journey: "Trajetória.",
     languagesTitle: "Idiomas.",
@@ -206,9 +202,6 @@ export const pt = {
         note: "Um ano de ensino médio na Califórnia, EUA, e curso de inglês de 2017 a 2021.",
       },
     ],
-    stackTitle: "Tecnologias.",
-    stackDescription:
-      "O nível de cada uma é a minha própria avaliação, a mesma do currículo.",
     github: {
       title: "No GitHub.",
       description:
@@ -244,7 +237,7 @@ export const pt = {
       message: "Mensagem",
       namePlaceholder: "Seu nome",
       emailPlaceholder: "voce@empresa.com",
-      subjectPlaceholder: "Vaga de estágio, projeto, dúvida…",
+      subjectPlaceholder: "Oportunidade profissional, projeto, dúvida…",
       messagePlaceholder: "Conte um pouco sobre a oportunidade ou o projeto.",
       required: "Todos os campos são obrigatórios.",
       send: "Enviar mensagem",

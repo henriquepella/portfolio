@@ -32,9 +32,8 @@ Copie este modelo para o fim do array `projects`:
     pt: "…",
     en: "…",
   },
-  category: "personal",                // "personal" | "freelance" | "academic"
   year: 2026,                          // opcional
-  status: "completed",                 // "completed" | "in-progress" | "archived"
+  status: "completed",                 // "completed" | "in-progress" | "in-validation" (pronto, em validação com o cliente) | "archived"
   visibility: "public",                // "draft" esconde o projeto do site inteiro
   featured: false,                     // true para aparecer na home (só os 3 primeiros por `order`)
   order: 8,                            // posição na listagem, crescente
@@ -52,6 +51,7 @@ Copie este modelo para o fim do array `projects`:
     },
   ],
   repositoryUrl: "https://github.com/henriquepella/meu-projeto",  // opcional, só se for público
+  privateSource: true,                 // opcional: projeto de cliente com código privado; o estudo de caso avisa
   demoUrl: "https://…",                                            // opcional
 },
 ```

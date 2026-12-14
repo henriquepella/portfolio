@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { publicProjects } from "@/content/projects";
 
 const pages = ["/pt", "/pt/projects", "/pt/projects/fluxo", "/en/about", "/pt/contact"];
-const widths = [320, 375, 390, 768, 1024, 1440, 1920];
+const widths = [320, 360, 375, 390, 768, 1024, 1366, 1440, 1920, 2560];
 
 test.describe("responsive layout", () => {
   for (const width of widths) {

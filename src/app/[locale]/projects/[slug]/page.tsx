@@ -8,6 +8,7 @@ import { ExternalLink } from "@/components/shared/external-link";
 import { Lightbox } from "@/components/shared/lightbox";
 import { PageTransition } from "@/components/shared/page-transition";
 import { getNextProject, getProject, publicProjects } from "@/content/projects";
+import { siteConfig } from "@/content/site";
 import { fill, getDictionary, isLocale, locales } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -75,6 +76,35 @@ function textBlocks(project: Project, locale: Locale) {
   return { paragraphs, lists };
 }
 
+/** Breadcrumbs for search results, plus the source code when it is public. */
+function caseStudyJsonLd(project: Project, locale: Locale) {
+  const dict = getDictionary(locale);
+  const base = `${siteConfig.url}/${locale}`;
+  const url = `${base}/projects/${project.slug}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: dict.nav.home, item: base },
+        { "@type": "ListItem", position: 2, name: dict.nav.projects, item: `${base}/projects` },
+        { "@type": "ListItem", position: 3, name: project.title[locale], item: url },
+      ],
+    },
+  ];
+  if (project.repositoryUrl) {
+    graph.push({
+      "@type": "SoftwareSourceCode",
+      name: project.title[locale],
+      description: project.summary[locale],
+      url,
+      codeRepository: project.repositoryUrl,
+      keywords: project.technologies.join(", "),
+      author: { "@id": `${siteConfig.url}/#person` },
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
 export default async function CaseStudyPage({ params }: Props) {
   const { locale, slug } = await params;
   const project = getProject(slug);
@@ -88,7 +118,6 @@ export default async function CaseStudyPage({ params }: Props) {
   const gallery = project.gallery;
 
   const facts = [
-    { term: t.facts.category, value: t.categories[project.category] },
     project.year ? { term: t.facts.year, value: String(project.year) } : null,
     { term: t.facts.status, value: t.status[project.status] },
   ].filter((fact) => fact !== null);
@@ -106,7 +135,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </div>
       <div className="container-page">
         <Link
-          href={localePath(locale, "/projects")}
+          href={`${localePath(locale, "/projects")}#${project.slug}`}
           className="group inline-flex items-center gap-2 text-caption text-muted transition-colors hover:text-foreground"
         >
           <ArrowLeft
@@ -126,7 +155,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
         </header>
 
-        <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-4 md:mt-14">
+        <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-3 md:mt-14">
           {facts.map((fact, index) => (
             <div key={fact.term} className="border-b border-border py-4 pr-4">
               <dt className="text-label text-faint">{fact.term}</dt>
@@ -156,6 +185,9 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
           ) : null}
         </dl>
+        {project.privateSource ? (
+          <p className="mt-3 text-label text-faint">{t.privateSource}</p>
+        ) : null}
 
         <div className="mt-10 md:mt-14">
           <ProjectMedia
@@ -167,6 +199,8 @@ export default async function CaseStudyPage({ params }: Props) {
           />
           {project.cover?.illustration ? (
             <p className="mt-3 text-label text-faint">{t.illustrationNote}</p>
+          ) : project.cover?.synthetic ? (
+            <p className="mt-3 text-label text-faint">{t.syntheticNote}</p>
           ) : !project.cover && project.diagram ? (
             <p className="mt-3 text-label text-faint">{t.diagramNote}</p>
           ) : null}
@@ -176,6 +210,35 @@ export default async function CaseStudyPage({ params }: Props) {
           <Block title={t.sections.overview}>
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
+
+          {project.video ? (
+            <section className="border-t border-border py-8 md:py-10" aria-labelledby="demo-title">
+              <h2 id="demo-title" className="text-lead font-medium">
+                {t.sections.demo}
+              </h2>
+              <figure className="mt-6">
+                {/* No autoplay and preload="none": nothing downloads until play. */}
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={project.video.poster}
+                  width={project.video.width}
+                  height={project.video.height}
+                  aria-describedby="demo-description"
+                  className="project-panel h-auto w-full rounded-md border border-border"
+                >
+                  <source src={project.video.src} type="video/mp4" />
+                </video>
+                <figcaption className="mt-3 max-w-[68ch] text-caption text-muted">
+                  <span id="demo-description">{project.video.description[locale]}</span>{" "}
+                  <span className="text-faint">
+                    {fill(t.videoNote, { seconds: project.video.duration })}
+                  </span>
+                </figcaption>
+              </figure>
+            </section>
+          ) : null}
 
           {project.contribution ? (
             <Block title={t.sections.contribution}>
@@ -220,6 +283,16 @@ export default async function CaseStudyPage({ params }: Props) {
             </Block>
           ) : null}
 
+          {project.nextSteps && project.nextSteps[locale].length > 0 ? (
+            <Block title={t.sections.nextSteps}>
+              <ul>
+                {project.nextSteps[locale].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Block>
+          ) : null}
+
           <Block title={t.sections.technologies}>
             <ul className="!list-none !pl-0 flex flex-wrap gap-x-5 gap-y-1 font-mono text-tech text-foreground [&>li]:!mt-0">
               {project.technologies.map((tech) => (
@@ -255,6 +328,9 @@ export default async function CaseStudyPage({ params }: Props) {
                     </Lightbox>
                     <figcaption className="mt-3 text-caption text-muted">
                       {(image.caption ?? image.alt)[locale]}
+                      {image.synthetic ? (
+                        <span className="mt-1 block text-label text-faint">{t.synthetic}</span>
+                      ) : null}
                     </figcaption>
                   </figure>
                 </li>
@@ -289,6 +365,12 @@ export default async function CaseStudyPage({ params }: Props) {
           </Link>
         </nav>
       ) : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(caseStudyJsonLd(project, locale)).replace(/</g, "\\u003c"),
+        }}
+      />
     </article>
     </PageTransition>
   );

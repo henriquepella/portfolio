@@ -1,9 +1,12 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
 import { featuredProjects, projects, publicProjects } from "@/content/projects";
 import { HONEYPOT_FIELD, contactLimits, validateContact } from "@/lib/contact";
 import { getGithubProfile } from "@/lib/github";
+import { siteConfig } from "@/content/site";
+import { timeline } from "@/content/timeline";
+import { getDictionary } from "@/content/translations";
 
 // Pure logic, no browser: content invariants, the shared contact validator
 // and the GitHub fallback (its fetch runs on the server, out of reach of
@@ -43,10 +46,20 @@ test.describe("project content", () => {
     }
   });
 
+  test("every referenced video and poster exists in /public", () => {
+    for (const p of projects.filter((p) => p.video)) {
+      for (const src of [p.video!.src, p.video!.poster]) {
+        expect(existsSync(join(process.cwd(), "public", src)), `${p.slug}: ${src}`).toBe(true);
+      }
+      expect(p.video!.description.pt && p.video!.description.en, `${p.slug}: video description`).toBeTruthy();
+    }
+  });
+
   test("every file in public/projects is used by a project", () => {
-    const used = new Set(
-      projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
-    );
+    const used = new Set([
+      ...projects.flatMap((p) => [p.cover, ...p.gallery]).flatMap((image) => (image ? [image.src] : [])),
+      ...projects.flatMap((p) => (p.video ? [p.video.src, p.video.poster] : [])),
+    ]);
     const dir = join(process.cwd(), "public", "projects");
     const files = readdirSync(dir, { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
@@ -55,11 +68,66 @@ test.describe("project content", () => {
   });
 });
 
+test.describe("résumés", () => {
+  // Chromium writes link annotations uncompressed, so the raw bytes are enough.
+  for (const [locale, file] of Object.entries(siteConfig.cv)) {
+    test(`${locale} résumé is one page, links its own locale and carries no share token`, () => {
+      const pdf = readFileSync(join("public", file)).toString("latin1");
+      expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+      const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
+      expect(uris).toEqual(expect.arrayContaining([siteConfig.links.linkedin, siteConfig.links.github, `mailto:${siteConfig.email}`]));
+      const projectLinks = uris.filter((u) => u.includes("/projects/"));
+      expect(projectLinks.length).toBeGreaterThan(0);
+      for (const u of projectLinks) expect(u).toContain(`/${locale}/projects/`);
+      expect(pdf).not.toMatch(/_vercel_share|x-vercel-protection-bypass/);
+    });
+  }
+});
+
+// Owner's request: no em/en dashes or spaced hyphens as punctuation in any
+// visible text, site or résumés. Hyphens inside words are fine.
+test("visible text uses no dash punctuation", () => {
+  const site = JSON.stringify([projects, timeline, getDictionary("pt"), getDictionary("en"), siteConfig]);
+  const resume = readFileSync(join("resume", "content.mjs"), "utf8");
+  const dash = /.{0,30}(?:[\u2013\u2014]| - ).{0,30}/g;
+  expect(site.match(dash)).toBeNull();
+  expect(resume.match(dash)).toBeNull();
+});
+
+test.describe("résumés, client experience", () => {
+  for (const [locale, file] of Object.entries(siteConfig.cv)) {
+    test(`${locale} résumé links both client case studies`, () => {
+      const pdf = readFileSync(join("public", file)).toString("latin1");
+      const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
+      for (const slug of ["aquacultura-brasil", "lp-veiculos"]) {
+        expect(uris.some((u) => u.endsWith(`/${locale}/projects/${slug}`)), slug).toBe(true);
+      }
+      expect(pdf).not.toMatch(/henriquepella\/(lp-veiculos|aquacultura-brasil)/);
+    });
+  }
+});
+
+test.describe("client bundle", () => {
+  // Runs against the build the suite already requires (npm run build).
+  test("ships no source maps and no server-only variable names", () => {
+    const dir = join(process.cwd(), ".next", "static");
+    const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile());
+    expect(files.filter((e) => e.name.endsWith(".map")).map((e) => e.name)).toEqual([]);
+    const leaks = files
+      .filter((e) => e.name.endsWith(".js"))
+      .filter((e) =>
+        /GITHUB_TOKEN|FORMSUBMIT_ID|sourceMappingURL/.test(readFileSync(join(e.parentPath, e.name), "utf8")),
+      )
+      .map((e) => e.name);
+    expect(leaks).toEqual([]);
+  });
+});
+
 test.describe("contact validation", () => {
   const valid = {
     name: "Ana Souza",
     email: "ana@empresa.com",
-    subject: "Vaga de estágio",
+    subject: "Vaga de desenvolvimento",
     message: "Olá, gostaria de conversar sobre uma vaga.",
   };
 

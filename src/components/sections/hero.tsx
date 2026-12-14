@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { ArrowDown, Download, GraduationCap, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
 import { getDictionary } from "@/content/translations";
+import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/types/content";
 
 /** Corner registration marks around the portrait, like a print proof. */
@@ -44,7 +46,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="md:col-span-7">
           <p
             className="enter inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 px-3.5 py-1.5 text-label backdrop-blur-sm"
-            style={{ "--delay": "300ms" } as React.CSSProperties}
+            style={{ "--delay": "120ms" } as React.CSSProperties}
           >
             <span
               aria-hidden="true"
@@ -70,7 +72,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
           <div
             className="enter mt-8 md:mt-10"
-            style={{ "--delay": "420ms" } as React.CSSProperties}
+            style={{ "--delay": "200ms" } as React.CSSProperties}
           >
             <p className="text-h3">{siteConfig.role[locale]}</p>
             <p className="mt-2 inline-flex items-center gap-1.5 text-caption text-muted">
@@ -82,7 +84,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
           <div
             className="enter mt-8 flex flex-wrap items-center gap-3"
-            style={{ "--delay": "520ms" } as React.CSSProperties}
+            style={{ "--delay": "280ms" } as React.CSSProperties}
           >
             <Button asChild>
               <a href="#projetos">
@@ -104,8 +106,20 @@ export function Hero({ locale }: { locale: Locale }) {
 
           <ul
             className="enter mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption"
-            style={{ "--delay": "600ms" } as React.CSSProperties}
+            style={{ "--delay": "340ms" } as React.CSSProperties}
           >
+            <li>
+              <Link
+                href={localePath(locale, "/contact")}
+                className="group inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
+              >
+                {dict.hero.contactCta}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </li>
             <li>
               <ExternalLink
                 href={siteConfig.links.github}
@@ -146,14 +160,14 @@ export function Hero({ locale }: { locale: Locale }) {
           ))}
 
           <figure className="photo-in group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-subtle shadow-[var(--frame-shadow)]">
-            {/* Source is a 640px square: the frame stays at most 416px wide. */}
+            {/* Source is 959×980: enough for the 416px frame at 2x. */}
             <Image
               src="/avatar.jpg"
               alt={dict.about.portraitAlt}
               fill
               preload
               sizes="(min-width: 768px) 416px, 288px"
-              className="object-cover grayscale-[0.85] transition-[filter] duration-700 group-hover:grayscale-0"
+              className="object-cover"
             />
             <div
               aria-hidden="true"

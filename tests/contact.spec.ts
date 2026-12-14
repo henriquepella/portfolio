@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
 const message = {
   name: "Ana Souza",
   email: "ana@empresa.com",
-  subject: "Vaga de estágio",
+  subject: "Vaga de desenvolvimento",
   message: "Olá, gostaria de conversar sobre uma vaga.",
 };
 

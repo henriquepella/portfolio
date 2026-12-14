@@ -3,10 +3,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GithubEvidence } from "@/components/sections/github-evidence";
 import { ProfileFacts } from "@/components/sections/profile-facts";
-import { TechStack } from "@/components/sections/tech-stack";
 import { TimelineList } from "@/components/sections/timeline-list";
 import { PageTransition } from "@/components/shared/page-transition";
 import { SectionHeader } from "@/components/shared/section-header";
+import { siteConfig } from "@/content/site";
 import { timeline } from "@/content/timeline";
 import { getDictionary, isLocale } from "@/content/translations";
 import { pageMetadata } from "@/lib/metadata";
@@ -53,7 +53,11 @@ export default async function AboutPage({ params }: Props) {
 
         <div className="md:col-span-8 lg:col-span-7 lg:col-start-6">
           <p className="max-w-[60ch] text-lead">{dict.paragraphs[0]}</p>
-          <p className="mt-5 max-w-[60ch] text-muted">{dict.paragraphs[1]}</p>
+          {dict.paragraphs.slice(1).map((paragraph) => (
+            <p key={paragraph} className="mt-5 max-w-[60ch] text-muted">
+              {paragraph}
+            </p>
+          ))}
           <ProfileFacts locale={locale} className="mt-10" />
         </div>
       </div>
@@ -90,17 +94,20 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <div className="mt-20 md:mt-28">
-        <TechStack
-          locale={locale}
-          id="stack"
-          title={dict.stackTitle}
-          description={dict.stackDescription}
-        />
-      </div>
-
-      <div className="mt-20 md:mt-28">
         <GithubEvidence locale={locale} />
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            url: `${siteConfig.url}/${locale}/about`,
+            name: dict.title.replace(/\.$/, ""),
+            mainEntity: { "@id": `${siteConfig.url}/#person` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
     </PageTransition>
   );
 }

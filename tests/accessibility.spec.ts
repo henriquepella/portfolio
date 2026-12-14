@@ -7,6 +7,8 @@ const pages = [
   "/pt/projects",
   "/pt/projects/fluxo",
   "/pt/projects/demandatrack",
+  "/pt/projects/aquacultura-brasil",
+  "/en/projects/lp-veiculos",
   "/en/about",
   "/pt/contact",
   "/pt/nao-existe",

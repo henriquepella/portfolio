@@ -83,6 +83,30 @@ export function TimelineList({
                 <p className="mt-3 max-w-[60ch] text-muted">{item.description[locale]}</p>
               ) : null}
 
+              {item.highlights ? (
+                <ul className="mt-3 max-w-[60ch] list-disc space-y-1.5 pl-5 text-muted marker:text-faint">
+                  {item.highlights[locale].map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {item.stack ? (
+                <ul
+                  aria-label={dict.projects.sections.technologies}
+                  className="mt-4 flex flex-wrap gap-1.5"
+                >
+                  {item.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-mono text-tech text-muted"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
               {item.image || item.projectSlug ? (
                 <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                   {item.projectSlug ? (
