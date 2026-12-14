@@ -49,7 +49,7 @@ export const pt = {
     projects: {
       title: "Projetos selecionados.",
       description:
-        "Três frentes diferentes, cada uma com estudo de caso completo: uma aplicação full stack, um sistema de análise de dados e um assistente com agentes.",
+        "Três projetos, cada um com estudo de caso completo: dois sites para clientes, em validação, e uma aplicação full stack.",
       viewAll: "Ver todos os {count} projetos",
     },
     about: {
@@ -174,7 +174,7 @@ export const pt = {
   about: {
     title: "Sobre.",
     description:
-      "Henrique Pella: trajetória, experiência freelance em análise de dados, intercâmbio na Califórnia e formação em Engenharia de Software na PUC-Campinas.",
+      "Henrique Pella: trajetória, experiência freelance em desenvolvimento web e análise de dados, intercâmbio na Califórnia e formação em Engenharia de Software na PUC-Campinas.",
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
       "Sou desenvolvedor de software e curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho do banco de dados à interface, com TypeScript, Python e Java.",

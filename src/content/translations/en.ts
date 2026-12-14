@@ -46,7 +46,7 @@ export const en: Dictionary = {
     projects: {
       title: "Selected work.",
       description:
-        "Three different fronts, each with a full case study: a full-stack application, a data analysis system and an agent-based assistant.",
+        "Three projects, each with a full case study: two client websites, now in client review, and a full-stack application.",
       viewAll: "View all {count} projects",
     },
     about: {
@@ -170,7 +170,7 @@ export const en: Dictionary = {
   about: {
     title: "About.",
     description:
-      "Henrique Pella: background, freelance data analysis work, a high school year in California and a Software Engineering degree at PUC-Campinas.",
+      "Henrique Pella: background, freelance web development and data analysis work, a high school year in California and a Software Engineering degree at PUC-Campinas.",
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
       "I'm a software developer studying Software Engineering at PUC-Campinas, expected to graduate in December 2027. I work from the database to the interface, with TypeScript, Python and Java.",
