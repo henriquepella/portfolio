@@ -67,8 +67,8 @@ test("theme toggle switches and persists", async ({ page }) => {
 
 test("résumé downloads in the page language", async ({ page }) => {
   for (const [path, file] of [
-    ["/pt", "Curriculo_Henrique_Pella_PT.pdf"],
-    ["/en", "Resume_Henrique_Pella_EN.pdf"],
+    ["/pt", "Curriculo_Henrique_Pella.pdf"],
+    ["/en", "Resume_Henrique_Pella.pdf"],
   ] as const) {
     await page.goto(path);
     const link = page.locator("header").getByRole("link", { name: /Currículo|Resume/ });

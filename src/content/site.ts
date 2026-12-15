@@ -37,8 +37,8 @@ export const siteConfig = {
   },
   whatsappDisplay: "+55 19 99737-8470",
   cv: {
-    pt: "/cv/Curriculo_Henrique_Pella_PT.pdf",
-    en: "/cv/Resume_Henrique_Pella_EN.pdf",
+    pt: "/cv/Curriculo_Henrique_Pella.pdf",
+    en: "/cv/Resume_Henrique_Pella.pdf",
   } satisfies Record<Locale, string>,
 } as const;
 
