@@ -72,6 +72,9 @@ const nextConfig: NextConfig = {
         destination: "/projects/geoespacial/:file",
         permanent: true,
       },
+      // The résumés were renamed; links to the old files keep working.
+      { source: "/cv/Curriculo_Henrique_Pella_PT.pdf", destination: "/cv/Curriculo_Henrique_Pella.pdf", permanent: true },
+      { source: "/cv/Resume_Henrique_Pella_EN.pdf", destination: "/cv/Resume_Henrique_Pella.pdf", permanent: true },
     ];
   },
   async headers() {

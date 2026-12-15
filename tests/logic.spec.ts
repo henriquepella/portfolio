@@ -76,9 +76,10 @@ test.describe("résumés", () => {
       expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
       const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
       expect(uris).toEqual(expect.arrayContaining([siteConfig.links.linkedin, siteConfig.links.github, `mailto:${siteConfig.email}`]));
-      const projectLinks = uris.filter((u) => u.includes("/projects/"));
-      expect(projectLinks.length).toBeGreaterThan(0);
-      for (const u of projectLinks) expect(u).toContain(`/${locale}/projects/`);
+      // The owner's résumés (2026-12-15) link the portfolio home, not each project.
+      const portfolio = uris.filter((u) => u.includes("henriquepella.com.br"));
+      expect(portfolio.length).toBeGreaterThan(0);
+      for (const u of portfolio) expect(/\/en\/?$/.test(u)).toBe(locale === "en");
       expect(pdf).not.toMatch(/_vercel_share|x-vercel-protection-bypass/);
     });
   }
@@ -96,12 +97,8 @@ test("visible text uses no dash punctuation", () => {
 
 test.describe("résumés, client experience", () => {
   for (const [locale, file] of Object.entries(siteConfig.cv)) {
-    test(`${locale} résumé links both client case studies`, () => {
+    test(`${locale} résumé does not link the private client repositories`, () => {
       const pdf = readFileSync(join("public", file)).toString("latin1");
-      const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
-      for (const slug of ["aquacultura-brasil", "lp-veiculos"]) {
-        expect(uris.some((u) => u.endsWith(`/${locale}/projects/${slug}`)), slug).toBe(true);
-      }
       expect(pdf).not.toMatch(/henriquepella\/(lp-veiculos|aquacultura-brasil)/);
     });
   }
