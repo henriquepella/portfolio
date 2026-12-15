@@ -40,33 +40,21 @@ export function ProjectCard({
   const hiddenTech = project.technologies.length - shownTech.length;
 
   return (
+    // Phones read title, media, then the rest. From md the grid puts the media
+    // back on top (stacked) or beside the text (row), spaced as before.
     <article
       style={{ "--project": project.accent } as React.CSSProperties}
       className={cn(
-        "group grid grid-cols-1 gap-6",
+        "group grid grid-cols-1 gap-6 md:gap-y-0",
         row && "md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-14",
       )}
     >
-      {/* Duplicate of the title link, so it stays out of the tab order. */}
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className={cn("block", row && "md:col-span-7", row && reverse && "md:order-last")}
+      <div
+        className={cn(
+          row ? "md:col-span-5 md:row-start-1 md:self-end" : "md:row-start-2 md:mt-6",
+          row && (reverse ? "md:col-start-1" : "md:col-start-8"),
+        )}
       >
-        <ProjectMedia
-          project={project}
-          locale={locale}
-          preload={preload}
-          sizes={
-            row
-              ? "(min-width: 1360px) 700px, (min-width: 768px) 55vw, 100vw"
-              : "(min-width: 1360px) 560px, (min-width: 768px) 45vw, 90vw"
-          }
-        />
-      </Link>
-
-      <div className={cn("flex flex-col", row && "md:col-span-5")}>
         <div className="flex items-center justify-between gap-4 text-label text-faint">
           <span className="inline-flex items-center gap-2 tabular-nums">
             <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
@@ -90,8 +78,39 @@ export function ProjectCard({
             </span>
           </p>
         ) : null}
+      </div>
 
-        <p className={cn("mt-3 max-w-[50ch] text-muted", row && "md:text-lead")}>
+      {/* Duplicate of the title link, so it stays out of the tab order. */}
+      <Link
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={cn(
+          "block md:row-start-1",
+          row && "md:col-span-7 md:row-span-2",
+          row && (reverse ? "md:col-start-6" : "md:col-start-1"),
+        )}
+      >
+        <ProjectMedia
+          project={project}
+          locale={locale}
+          preload={preload}
+          sizes={
+            row
+              ? "(min-width: 1360px) 700px, (min-width: 768px) 55vw, 100vw"
+              : "(min-width: 1360px) 560px, (min-width: 768px) 45vw, 90vw"
+          }
+        />
+      </Link>
+
+      <div
+        className={cn(
+          "flex flex-col md:mt-3",
+          row ? "md:col-span-5 md:row-start-2 md:self-start" : "md:row-start-3",
+          row && (reverse ? "md:col-start-1" : "md:col-start-8"),
+        )}
+      >
+        <p className={cn("max-w-[50ch] text-muted", row && "md:text-lead")}>
           {project.summary[locale]}
         </p>
 

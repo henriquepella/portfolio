@@ -9,8 +9,8 @@ export const projects: Project[] = [
   {
     slug: "aquacultura-brasil",
     title: {
-      pt: "Aquacultura Brasil · Site institucional e catálogo de 36 espécies",
-      en: "Aquacultura Brasil · Company website and 36-species catalog",
+      pt: "Aquacultura Brasil: Site institucional e catálogo de 36 espécies",
+      en: "Aquacultura Brasil: Company website and 36-species catalog",
     },
     summary: {
       pt: "Site de uma piscicultura com catálogo de 36 espécies, busca e filtros, pedido de alevinos pelo WhatsApp e formulário de proposta técnica para serviços ambientais.",
@@ -181,8 +181,8 @@ export const projects: Project[] = [
   {
     slug: "lp-veiculos",
     title: {
-      pt: "LP Veículos · Site de revenda com painel de estoque",
-      en: "LP Veículos · Dealership website and inventory dashboard",
+      pt: "LP Veículos: Site de revenda com painel de estoque",
+      en: "LP Veículos: Dealership website and inventory dashboard",
     },
     summary: {
       pt: "Site de uma revenda de veículos com estoque filtrável, página de cada veículo com galeria de fotos e painel para a loja cadastrar, publicar e marcar veículos como vendidos.",
