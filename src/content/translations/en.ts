@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "Henrique Pella, software developer",
     description:
-      "Software developer in Campinas, Brazil: web apps, APIs and data analysis with TypeScript, React, Node.js and Python. Software Engineering at PUC-Campinas.",
+      "Software developer in Campinas, Brazil: web apps, APIs and data analysis with JavaScript, Java, Node.js and Python. Software Engineering at PUC-Campinas.",
     ogLocale: "en_US",
     ogTagline: "Software Engineering, PUC-Campinas",
   },
@@ -37,7 +37,7 @@ export const en: Dictionary = {
   hero: {
     status: "Open to internships and junior roles",
     intro:
-      "I study Software Engineering at PUC-Campinas. I built websites for LP Veículos and Aquacultura Brasil and a Python tool that turns spreadsheets into maps and reports.",
+      "I study Software Engineering at PUC-Campinas. My experience includes team projects at university and reviewing websites and a data analysis tool for clients.",
     primaryCta: "View projects",
     resumeCta: "Download resume",
     contactCta: "Contact",
@@ -66,35 +66,35 @@ export const en: Dictionary = {
     contact: {
       title: "Let's build something together?",
       description:
-        "I’m available for internships and junior software development roles from noon to 6 pm BRT.",
+        "I’m open to internships and available for full-time junior software development roles.",
       form: "Send a message",
     },
   },
   stack: {
     areas: {
       frontend: {
-        title: "Front end and mobile",
-        text: "React and Next.js interfaces, the Aquacultura Brasil website in Astro and an Android app in Kotlin.",
+        title: "Front end",
+        text: "Pages, filters and forms with HTML, CSS and JavaScript.",
       },
       backend: {
         title: "Back end",
-        text: "REST APIs in NestJS, Express and FastAPI, and Java applications with Spring Boot.",
+        text: "Node.js routes and academic projects in Java.",
       },
       databases: {
         title: "Databases",
-        text: "Relational modeling in PostgreSQL, MySQL, SQLite and Oracle, Prisma as the ORM and real-time Firebase.",
+        text: "SQL queries and relational database design with MySQL.",
       },
       data: {
         title: "Data and AI",
-        text: "Spatial statistics and geostatistics in Python with Pandas, PySAL and PyKrige, and an assistant that answers from documents, with BM25 search and an optional language model.",
+        text: "Python for reading and checking spreadsheet data.",
       },
       engineering: {
         title: "Architecture and engineering",
-        text: "Jest tests for Fluxo, pytest for Python and Playwright for the Aquacultura Brasil website.",
+        text: "Requirements, code review and feature validation.",
       },
       tools: {
         title: "Tools and infrastructure",
-        text: "Git and GitHub in teams, CI on GitHub Actions, Docker, Turborepo and Maven.",
+        text: "Git and GitHub for teamwork. I learned to deploy my projects on Vercel independently.",
       },
     },
   },
@@ -173,8 +173,8 @@ export const en: Dictionary = {
       "Henrique Pella: background, freelance web development and data analysis work, a high school year in California and a Software Engineering degree at PUC-Campinas.",
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
-      "I study Software Engineering at PUC-Campinas and expect to graduate in December 2027. I work with TypeScript, React and Node.js on web applications and use Python for data analysis.",
-      "For LP Veículos, I built a dashboard so the dealer can update listings. For Aquacultura Brasil, I connected a catalog of 36 fish species to WhatsApp quote requests. At university, I worked on permissions and change history for DemandaTrack and built report filters and PDF export for Fut360.",
+      "I study Software Engineering at PUC-Campinas and expect to graduate in December 2027. I work with JavaScript, Java and Node.js on web applications and use Python for data analysis.",
+      "I reviewed the LP Veículos inventory dashboard and the Aquacultura Brasil catalog of 36 species. At university, I worked on DemandaTrack routes and Fut360 PDF reports.",
       "Before university, I spent my senior year of high school at Lassen High School in California and graduated there. Studying and living in English every day left me comfortable reading documentation, writing and talking about technical work in English.",
       "I’m looking for an internship or a junior software developer position in the Campinas area or on a remote team.",
     ],
@@ -186,7 +186,7 @@ export const en: Dictionary = {
       languagesValue: "Portuguese (native), English (advanced)",
       availability: "Availability",
       availabilityValue:
-        "Noon to 6 pm BRT for internships and junior roles. Campinas area or remote.",
+        "Available full-time. Campinas area or remote.",
     },
     journey: "Background.",
     languagesTitle: "Languages.",
@@ -213,7 +213,7 @@ export const en: Dictionary = {
   contact: {
     title: "Let's build something together?",
     description:
-      "I’m available for internships and junior software development roles from noon to 6 pm BRT. Pick the channel you prefer or send a message through the form.",
+      "I’m open to internships and available for full-time junior software development roles. Pick the channel you prefer or send a message through the form.",
     metaDescription:
       "Contact Henrique Pella: email, LinkedIn, GitHub, resume and contact form.",
     channels: "Direct channels",

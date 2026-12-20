@@ -7,7 +7,7 @@ export const pt = {
   meta: {
     title: "Henrique Pella, desenvolvedor de software",
     description:
-      "Desenvolvedor de software em Campinas: aplicações web, APIs e análise de dados com TypeScript, React, Node.js e Python. Engenharia de Software na PUC-Campinas.",
+      "Desenvolvedor de software em Campinas: aplicações web, APIs e análise de dados com JavaScript, Java, Node.js e Python. Engenharia de Software na PUC-Campinas.",
     ogLocale: "pt_BR",
     ogTagline: "Engenharia de Software, PUC-Campinas",
   },
@@ -40,7 +40,7 @@ export const pt = {
   hero: {
     status: "Busco estágio ou vaga júnior",
     intro:
-      "Curso Engenharia de Software na PUC-Campinas. Desenvolvi sites para a LP Veículos e a Aquacultura Brasil e uma ferramenta em Python que transforma planilhas em mapas e relatórios.",
+      "Sou estudante de Engenharia de Software na PUC-Campinas. Trabalhei em projetos acadêmicos em equipe e participei da revisão de sites e de uma ferramenta de análise de dados para clientes.",
     primaryCta: "Ver projetos",
     resumeCta: "Baixar currículo",
     contactCta: "Contato",
@@ -70,35 +70,35 @@ export const pt = {
     contact: {
       title: "Vamos construir algo juntos?",
       description:
-        "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade das 12h às 18h.",
+        "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade para trabalhar em tempo integral.",
       form: "Enviar uma mensagem",
     },
   },
   stack: {
     areas: {
       frontend: {
-        title: "Front-end e mobile",
-        text: "Interfaces em React e Next.js, o site da Aquacultura Brasil em Astro e um aplicativo Android em Kotlin.",
+        title: "Front-end",
+        text: "Páginas, filtros e formulários com HTML, CSS e JavaScript.",
       },
       backend: {
         title: "Back-end",
-        text: "APIs REST em NestJS, Express e FastAPI, e aplicações em Java com Spring Boot.",
+        text: "Rotas em Node.js e aplicações acadêmicas em Java.",
       },
       databases: {
         title: "Bancos de dados",
-        text: "Modelagem relacional em PostgreSQL, MySQL, SQLite e Oracle, Prisma como ORM e Firebase em tempo real.",
+        text: "Consultas SQL e modelagem de bancos relacionais com MySQL.",
       },
       data: {
         title: "Dados e IA",
-        text: "Estatística espacial e geoestatística em Python com Pandas, PySAL e PyKrige, e um assistente que responde a partir de documentos, com busca BM25 e modelo de linguagem opcional.",
+        text: "Python para leitura e verificação de dados em planilhas.",
       },
       engineering: {
         title: "Arquitetura e engenharia",
-        text: "Testes com Jest no Fluxo, pytest em Python e Playwright no site da Aquacultura Brasil.",
+        text: "Requisitos, revisão de código e validação de funcionalidades.",
       },
       tools: {
         title: "Ferramentas e infraestrutura",
-        text: "Git e GitHub em equipe, CI no GitHub Actions, Docker, Turborepo e Maven.",
+        text: "Git e GitHub em equipe. Aprendi a publicar meus projetos na Vercel por conta própria.",
       },
     },
   },
@@ -177,8 +177,8 @@ export const pt = {
       "Henrique Pella: trajetória, experiência freelance em desenvolvimento web e análise de dados, intercâmbio na Califórnia e formação em Engenharia de Software na PUC-Campinas.",
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
-      "Curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho com TypeScript, React e Node.js em aplicações web e uso Python para analisar dados.",
-      "Na LP Veículos, criei um painel para o vendedor atualizar os anúncios. Na Aquacultura Brasil, integrei um catálogo de 36 espécies aos pedidos de cotação pelo WhatsApp. Na faculdade, implementei permissões e histórico de alterações no DemandaTrack e desenvolvi filtros e relatórios em PDF no Fut360.",
+      "Curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho com JavaScript, Java e Node.js em aplicações web e uso Python para analisar dados.",
+      "Revisei o painel de estoque da LP Veículos e o catálogo de 36 espécies da Aquacultura Brasil. Na faculdade, trabalhei nas rotas do DemandaTrack e nos relatórios em PDF do Fut360.",
       "Antes da graduação, cursei o último ano do ensino médio na Lassen High School, na Califórnia, e me formei lá. Estudar e conviver em inglês todos os dias me deixou à vontade para ler documentação, escrever e conversar sobre trabalho técnico nesse idioma.",
       "Busco estágio ou uma vaga efetiva de desenvolvedor júnior em Campinas e região ou em equipe remota.",
     ],
@@ -190,7 +190,7 @@ export const pt = {
       languagesValue: "Português nativo, inglês avançado",
       availability: "Disponibilidade",
       availabilityValue:
-        "Das 12h às 18h para estágio ou vaga efetiva. Campinas e região ou trabalho remoto.",
+        "Disponibilidade em tempo integral. Campinas e região ou trabalho remoto.",
     },
     journey: "Trajetória.",
     languagesTitle: "Idiomas.",
@@ -217,7 +217,7 @@ export const pt = {
   contact: {
     title: "Vamos construir algo juntos?",
     description:
-      "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade das 12h às 18h. Escolha o canal que preferir ou envie uma mensagem pelo formulário.",
+      "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade para trabalhar em tempo integral. Escolha o canal que preferir ou envie uma mensagem pelo formulário.",
     metaDescription:
       "Contato com Henrique Pella: e-mail, LinkedIn, GitHub, currículo e formulário.",
     channels: "Canais diretos",
