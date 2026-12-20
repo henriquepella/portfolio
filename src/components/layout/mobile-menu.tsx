@@ -26,7 +26,8 @@ export function MobileMenu({
   labels,
 }: {
   items: NavItem[];
-  resume: { href: string; label: string; note: string };
+  /** Both résumés, rendered on the server (ResumeLinks). */
+  resume: { label: string; links: React.ReactNode };
   labels: { open: string; close: string; title: string };
 }) {
   const [open, setOpen] = useState(false);
@@ -78,14 +79,10 @@ export function MobileMenu({
               );
             })}
           </ul>
-          <a
-            href={resume.href}
-            download
-            className="mt-8 inline-flex items-baseline gap-2 text-lead link"
-          >
-            {resume.label}
-            <span className="text-label text-faint">{resume.note}</span>
-          </a>
+          <div className="mt-8">
+            <p className="text-label text-faint">{resume.label}</p>
+            {resume.links}
+          </div>
         </nav>
       </DialogContent>
     </Dialog>

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { publicProjects } from "@/content/projects";
 
 const pages = ["/pt", "/pt/projects", "/pt/projects/fluxo", "/en/about", "/pt/contact"];
-const widths = [320, 360, 375, 390, 768, 1024, 1366, 1440, 1920, 2560];
+const widths = [320, 360, 375, 390, 430, 768, 1024, 1366, 1440, 1920, 2560];
 
 test.describe("responsive layout", () => {
   for (const width of widths) {
@@ -67,7 +67,7 @@ test.describe("motion", () => {
     const page = await context.newPage();
     await page.goto("/pt");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator("#projetos article")).toHaveCount(3);
+    await expect(page.locator("#projetos article")).toHaveCount(6);
     await expect(page.getByRole("link", { name: "henriquepella34@gmail.com" }).first()).toBeVisible();
     await context.close();
   });

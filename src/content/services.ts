@@ -1,56 +1,40 @@
 import type { Service } from "@/types/content";
 
 /**
- * Kept from V1, moved off the home page: shown as a secondary list on
- * /contact. The site positions Henrique as a developer, not an agency.
+ * Shown on /contact as "Where I can contribute". Only the skills in
+ * skills.ts: the site presents a student looking for a first role.
  */
 export const services: Service[] = [
   {
     id: "web",
     title: { pt: "Desenvolvimento web", en: "Web development" },
     description: {
-      pt: "Interfaces em React e Next.js com TypeScript, como as do Fluxo e do projeto geoespacial.",
-      en: "React and Next.js interfaces in TypeScript, like the ones in Fluxo and the geospatial project.",
+      pt: "Páginas, formulários e filtros com HTML, CSS e JavaScript, e rotas simples em Node.js.",
+      en: "Pages, forms and filters with HTML, CSS and JavaScript, and simple routes in Node.js.",
     },
   },
   {
-    id: "apis",
-    title: { pt: "APIs REST", en: "REST APIs" },
+    id: "programming",
+    title: { pt: "Programação em Java e Python", en: "Programming in Java and Python" },
     description: {
-      pt: "APIs REST em NestJS, Express e FastAPI, com validação de entrada e testes de integração.",
-      en: "REST APIs in NestJS, Express and FastAPI, with input validation and integration tests.",
-    },
-  },
-  {
-    id: "java",
-    title: { pt: "Java e Spring Boot", en: "Java and Spring Boot" },
-    description: {
-      pt: "Aplicações web em Spring Boot com JPA e MySQL, como o Fut360, onde fiz os relatórios exportados em PDF.",
-      en: "Spring Boot web applications with JPA and MySQL, like Fut360, where I built the reports exported to PDF.",
+      pt: "Orientação a objetos, algoritmos e estruturas de dados aplicados nos projetos da graduação.",
+      en: "Object orientation, algorithms and data structures, applied in my university projects.",
     },
   },
   {
     id: "databases",
     title: { pt: "Banco de dados", en: "Databases" },
     description: {
-      pt: "Modelagem relacional e SQL em Oracle, MySQL, PostgreSQL e SQLite, e acesso por ORM com Prisma.",
-      en: "Relational modeling and SQL in Oracle, MySQL, PostgreSQL and SQLite, plus ORM access with Prisma.",
+      pt: "Modelagem relacional e consultas SQL em MySQL, como nos relatórios do Fut360.",
+      en: "Relational modeling and SQL queries in MySQL, as in the Fut360 reports.",
     },
   },
   {
-    id: "qa",
-    title: { pt: "QA e testes", en: "QA and testing" },
+    id: "requirements",
+    title: { pt: "Requisitos e validação", en: "Requirements and validation" },
     description: {
-      pt: "Testes automatizados com Jest, Supertest e pytest, executados em CI no GitHub Actions.",
-      en: "Automated tests with Jest, Supertest and pytest, run in CI on GitHub Actions.",
-    },
-  },
-  {
-    id: "automation",
-    title: { pt: "Automações", en: "Automation" },
-    description: {
-      pt: "Scripts em Python que leem planilhas, validam os dados e geram relatórios, como no projeto geoespacial.",
-      en: "Python scripts that read spreadsheets, validate the data and generate reports, as in the geospatial project.",
+      pt: "Levantamento de requisitos com quem vai usar o sistema e revisão das funcionalidades antes da entrega, como nos projetos para clientes.",
+      en: "Gathering requirements with the people who will use the system and reviewing features before delivery, as in my client projects.",
     },
   },
 ];

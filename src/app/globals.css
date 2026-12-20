@@ -217,61 +217,6 @@
   }
 }
 
-/* Card spotlight: a soft light that follows the pointer, and the border
-   lighting up under it. --spot-x/--spot-y come from PointerEffects; until
-   the pointer moves the light sits at the top left. */
-@utility spotlight {
-  position: relative;
-  isolation: isolate;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 400ms ease;
-    background: radial-gradient(
-      var(--spot-size, 22rem) circle at var(--spot-x, 0%) var(--spot-y, 0%),
-      var(--spot-color, var(--glow)),
-      transparent 70%
-    );
-  }
-
-  &::before {
-    z-index: -1;
-  }
-
-  /* Same light, masked to a 1px ring: the border glows where the pointer is. */
-  &::after {
-    padding: 1px;
-    --spot-color: color-mix(in oklab, var(--accent) 70%, transparent);
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-  }
-
-  @media (hover: hover) {
-    &:hover::before,
-    &:hover::after {
-      opacity: 1;
-    }
-  }
-}
-
-/* Stack tiles: pointing at a project link (PointerEffects) dims the
-   technologies that project did not use. */
-[data-relating] [data-for] {
-  opacity: 0.4;
-}
-
-[data-relating] [data-for][data-related] {
-  opacity: 1;
-  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
-}
-
 /* ------------------------------------------------------------------ */
 /* Motion: everything below is opt-in. With reduced motion, or in a     */
 /* browser without these features, content is simply static and fully  */

@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { PointerEffects } from "@/components/shared/pointer-effects";
 import { isIndexable, siteConfig } from "@/content/site";
 import {
   getDictionary,
@@ -72,6 +71,8 @@ export default async function LocaleLayout({
     name: siteConfig.fullName,
     alternateName: siteConfig.name,
     jobTitle: siteConfig.role[locale],
+    // Carries the availability: internships and junior roles, full-time.
+    description: dict.meta.description,
     url: `${siteConfig.url}/${locale}`,
     email: `mailto:${siteConfig.email}`,
     image: `${siteConfig.url}/avatar.jpg`,
@@ -82,19 +83,23 @@ export default async function LocaleLayout({
       addressCountry: "BR",
     },
     affiliation: { "@type": "CollegeOrUniversity", name: "PUC-Campinas" },
+    alumniOf: { "@type": "HighSchool", name: "Lassen High School" },
     knowsLanguage: ["pt-BR", "en"],
+    // The skills section's technologies (src/content/skills.ts), nothing more.
     knowsAbout: [
-      "TypeScript",
-      "JavaScript",
-      "React",
-      "Next.js",
-      "Node.js",
-      "NestJS",
       "Python",
-      "FastAPI",
       "Java",
+      "C",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Node.js",
       "SQL",
-      "Geospatial analysis",
+      "MySQL",
+      "Git",
+      "Software engineering",
+      "Requirements engineering",
+      "Software testing",
     ],
     sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
   };
@@ -132,7 +137,6 @@ export default async function LocaleLayout({
             {children}
           </main>
           <Footer locale={locale} />
-          <PointerEffects />
         </ThemeProvider>
         <script
           type="application/ld+json"

@@ -5,11 +5,11 @@
  */
 export const pt = {
   meta: {
-    title: "Henrique Pella, desenvolvedor de software",
+    title: "Henrique Pella | Engenharia de Software e Desenvolvimento Web",
     description:
-      "Desenvolvedor de software em Campinas: aplicações web, APIs e análise de dados com JavaScript, Java, Node.js e Python. Engenharia de Software na PUC-Campinas.",
+      "Estudante de Engenharia de Software na PUC-Campinas, com conhecimentos em Python, Java, JavaScript, Node.js e MySQL. Disponível para estágio e oportunidades júnior.",
     ogLocale: "pt_BR",
-    ogTagline: "Engenharia de Software, PUC-Campinas",
+    ogTagline: "PUC-Campinas. Disponível para estágio e oportunidades júnior.",
   },
   nav: {
     home: "Início",
@@ -37,19 +37,31 @@ export const pt = {
     copyEmail: "Copiar e-mail",
     emailCopied: "E-mail copiado",
   },
+  resume: {
+    title: "Currículo",
+    versions: { pt: "Português", en: "Inglês" },
+    versionLabel: { pt: "currículo em português", en: "currículo em inglês" },
+    view: "Visualizar",
+    download: "Baixar",
+    /** The other language's résumé, next to the main button. */
+    alternate: "Currículo em inglês",
+  },
   hero: {
-    status: "Busco estágio ou vaga júnior",
-    intro:
-      "Sou estudante de Engenharia de Software na PUC-Campinas. Trabalhei em projetos acadêmicos em equipe e participei da revisão de sites e de uma ferramenta de análise de dados para clientes.",
+    status: "Disponível para estágio e oportunidades júnior",
+    intro: [
+      "Curso Engenharia de Software na PUC-Campinas. Na graduação, trabalhei em projetos de desenvolvimento web, programação orientada a objetos e bancos de dados.",
+      "Também participei de projetos para empresas reais, do levantamento de requisitos à revisão e validação das funcionalidades.",
+    ],
+    facts: ["Campinas, SP", "Disponibilidade integral", "Inglês avançado"],
     primaryCta: "Ver projetos",
     resumeCta: "Baixar currículo",
-    contactCta: "Contato",
+    contactCta: "Entrar em contato",
   },
   home: {
     projects: {
       title: "Projetos selecionados.",
       description:
-        "Dois sites que desenvolvi para clientes e o Fluxo, meu projeto de finanças pessoais.",
+        "Dois projetos acadêmicos, dois para clientes e dois pessoais. Cada página separa o que a aplicação faz da minha contribuição.",
       viewAll: "Ver todos os {count} projetos",
     },
     about: {
@@ -58,48 +70,37 @@ export const pt = {
     },
     experience: {
       title: "Trajetória.",
-      description: "Experiência e formação, da mais recente para a mais antiga.",
+      description: "Formação na PUC-Campinas, intercâmbio nos Estados Unidos e projetos para clientes.",
       more: "Ver trajetória completa",
     },
-    stack: {
-      title: "Tecnologias.",
-      description:
-        "Agrupadas por área, com os projetos em que cada uma foi usada.",
-      usedIn: "Usado em",
+    skills: {
+      title: "Habilidades.",
+      description: "As tecnologias que uso e o que já aprendi na graduação.",
     },
     contact: {
-      title: "Vamos construir algo juntos?",
+      title: "Vamos conversar?",
       description:
-        "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade para trabalhar em tempo integral.",
+        "Busco estágio ou vaga júnior em desenvolvimento de software, com disponibilidade em tempo integral.",
       form: "Enviar uma mensagem",
     },
   },
-  stack: {
+  skills: {
+    used: "Tecnologias que uso",
+    learned: "O que aprendi na graduação",
+    learnedNote: "Seis semestres concluídos de Engenharia de Software na PUC-Campinas.",
+    groups: {
+      languages: "Linguagens",
+      web: "Desenvolvimento web",
+      databases: "Banco de dados",
+      tools: "Ferramentas",
+    },
     areas: {
-      frontend: {
-        title: "Front-end",
-        text: "Páginas, filtros e formulários com HTML, CSS e JavaScript.",
-      },
-      backend: {
-        title: "Back-end",
-        text: "Rotas em Node.js e aplicações acadêmicas em Java.",
-      },
-      databases: {
-        title: "Bancos de dados",
-        text: "Consultas SQL e modelagem de bancos relacionais com MySQL.",
-      },
-      data: {
-        title: "Dados e IA",
-        text: "Python para leitura e verificação de dados em planilhas.",
-      },
-      engineering: {
-        title: "Arquitetura e engenharia",
-        text: "Requisitos, revisão de código e validação de funcionalidades.",
-      },
-      tools: {
-        title: "Ferramentas e infraestrutura",
-        text: "Git e GitHub em equipe. Aprendi a publicar meus projetos na Vercel por conta própria.",
-      },
+      programming: "Programação e algoritmos",
+      computing: "Matemática e infraestrutura",
+      data: "Dados e interfaces",
+      engineering: "Engenharia e processos",
+      quality: "Qualidade e arquitetura",
+      management: "Gestão e inovação",
     },
   },
   timeline: {
@@ -107,17 +108,30 @@ export const pt = {
     viewDiploma: "Ver diploma",
     viewProject: "Ver o projeto",
     kinds: {
-      freelance: "Freelance",
       degree: "Graduação",
       exchange: "Intercâmbio",
       school: "Ensino médio",
-      course: "Curso",
+      academic: "Projeto acadêmico",
+      client: "Projeto para cliente",
+      personal: "Projeto pessoal",
+    },
+    groups: {
+      education: "Formação acadêmica",
+      exchange: "Intercâmbio internacional",
+      academic: "Projetos acadêmicos",
+      client: "Projetos para clientes",
+      personal: "Projetos pessoais",
     },
   },
   projects: {
     title: "Projetos.",
     intro:
-      "Cada projeto tem um estudo de caso com problema, solução e aprendizados.",
+      "Projetos acadêmicos, para clientes e pessoais. Cada página mostra o contexto, a minha contribuição e as tecnologias que a aplicação usa.",
+    groupIntros: {
+      academic: "Feitos na graduação em Engenharia de Software da PUC-Campinas.",
+      client: "Sites e ferramentas feitos para empresas.",
+      personal: "Feitos por conta própria, fora da faculdade.",
+    },
     moreTech: "+{count}",
     moreTechLabel: "e mais {count} no estudo de caso",
     status: {
@@ -135,7 +149,7 @@ export const pt = {
     noImages: "Sem imagens publicadas",
     diagram: "Diagrama",
     diagramNote:
-      "Diagrama montado a partir das responsabilidades descritas: não é uma captura do sistema.",
+      "Diagrama montado a partir das funcionalidades descritas: não é uma captura do sistema.",
     videoNote: "Vídeo de {seconds} s, sem áudio. Gravado no app rodando localmente, com dados fictícios.",
     illustrationNote:
       "Imagem ilustrativa: não é uma captura do sistema em funcionamento.",
@@ -146,23 +160,24 @@ export const pt = {
     sections: {
       overview: "Visão geral",
       context: "Contexto",
-      role: "Responsabilidades",
       contribution: "Minha contribuição",
       problem: "Problema",
-      solution: "Solução",
+      objective: "Objetivo",
+      solution: "Como funciona",
       architecture: "Arquitetura",
       features: "Funcionalidades",
-      decisions: "Decisões técnicas",
+      decisions: "Detalhes técnicos",
       challenges: "Desafios",
       results: "Resultados",
       learnings: "Aprendizados",
       nextSteps: "Próximos passos",
-      technologies: "Tecnologias",
+      technologies: "Tecnologias utilizadas",
       gallery: "Galeria",
       demo: "Demonstração",
     },
     facts: {
-      year: "Ano",
+      category: "Categoria",
+      period: "Período",
       status: "Status",
       links: "Links",
     },
@@ -174,23 +189,25 @@ export const pt = {
   about: {
     title: "Sobre.",
     description:
-      "Henrique Pella: trajetória, experiência freelance em desenvolvimento web e análise de dados, intercâmbio na Califórnia e formação em Engenharia de Software na PUC-Campinas.",
+      "Henrique Pella, estudante de Engenharia de Software na PUC-Campinas: formação, intercâmbio na Califórnia, projetos acadêmicos e para clientes e disponibilidade para estágio ou vaga júnior.",
     portraitAlt: "Retrato de Henrique Pella",
     paragraphs: [
-      "Curso Engenharia de Software na PUC-Campinas, com conclusão prevista para dezembro de 2027. Trabalho com JavaScript, Java e Node.js em aplicações web e uso Python para analisar dados.",
-      "Revisei o painel de estoque da LP Veículos e o catálogo de 36 espécies da Aquacultura Brasil. Na faculdade, trabalhei nas rotas do DemandaTrack e nos relatórios em PDF do Fut360.",
-      "Antes da graduação, cursei o último ano do ensino médio na Lassen High School, na Califórnia, e me formei lá. Estudar e conviver em inglês todos os dias me deixou à vontade para ler documentação, escrever e conversar sobre trabalho técnico nesse idioma.",
-      "Busco estágio ou uma vaga efetiva de desenvolvedor júnior em Campinas e região ou em equipe remota.",
+      "Sou estudante de Engenharia de Software na PUC-Campinas, com seis semestres concluídos e formatura prevista para dezembro de 2027.",
+      "Na graduação, aprendi programação, estruturas de dados, orientação a objetos, bancos de dados e desenvolvimento web. Também trabalhei em projetos em equipe, da análise de requisitos à construção de sistemas para contextos diferentes, como a gestão de demandas de desenvolvimento e a de um clube de futebol.",
+      "Fora da faculdade, participei de projetos para empresas reais: acompanhei as necessidades dos clientes, revisei funcionalidades e contribuí para a entrega das aplicações.",
+      "Entre 2022 e 2023, fiz intercâmbio na Lassen High School, na Califórnia. Lá desenvolvi minha comunicação em inglês e aprendi a me adaptar a um ambiente diferente.",
+      "Hoje busco um estágio ou uma vaga júnior em desenvolvimento de software, com disponibilidade em tempo integral.",
     ],
     facts: {
       education: "Formação",
-      educationValue: "Engenharia de Software, PUC-Campinas, 2024 a 2027 (previsão)",
+      educationValue: "Engenharia de Software, PUC-Campinas",
+      educationPeriod: "2024 a 2027",
+      educationStatus: "Seis semestres concluídos, formatura prevista para dezembro de 2027",
       location: "Base",
       languages: "Idiomas",
       languagesValue: "Português nativo, inglês avançado",
       availability: "Disponibilidade",
-      availabilityValue:
-        "Disponibilidade em tempo integral. Campinas e região ou trabalho remoto.",
+      availabilityValue: "Tempo integral, presencial, híbrido ou remoto",
     },
     journey: "Trajetória.",
     languagesTitle: "Idiomas.",
@@ -199,7 +216,7 @@ export const pt = {
       {
         name: "Inglês",
         level: "Avançado",
-        note: "Um ano de ensino médio na Califórnia, EUA, e curso de inglês de 2017 a 2021.",
+        note: "Um ano de ensino médio na Califórnia, EUA, e curso de inglês de 2017 a 2021 na America, em São João da Boa Vista.",
       },
     ],
     github: {
@@ -215,11 +232,11 @@ export const pt = {
     },
   },
   contact: {
-    title: "Vamos construir algo juntos?",
+    title: "Vamos conversar?",
     description:
-      "Busco estágio ou vaga júnior em desenvolvimento de software. Tenho disponibilidade para trabalhar em tempo integral. Escolha o canal que preferir ou envie uma mensagem pelo formulário.",
+      "Busco estágio ou vaga júnior em desenvolvimento de software, com disponibilidade em tempo integral, presencial, híbrida ou remota. Escolha o canal que preferir ou envie uma mensagem pelo formulário.",
     metaDescription:
-      "Contato com Henrique Pella: e-mail, LinkedIn, GitHub, currículo e formulário.",
+      "Contato com Henrique Pella: e-mail, LinkedIn, GitHub, currículo em português e inglês e formulário.",
     channels: "Canais diretos",
     labels: {
       email: "E-mail",
@@ -237,8 +254,8 @@ export const pt = {
       message: "Mensagem",
       namePlaceholder: "Seu nome",
       emailPlaceholder: "voce@empresa.com",
-      subjectPlaceholder: "Oportunidade profissional, projeto, dúvida…",
-      messagePlaceholder: "Conte um pouco sobre a oportunidade ou o projeto.",
+      subjectPlaceholder: "Estágio, vaga júnior, dúvida…",
+      messagePlaceholder: "Conte um pouco sobre a vaga ou o assunto.",
       required: "Todos os campos são obrigatórios.",
       send: "Enviar mensagem",
       sending: "Enviando…",

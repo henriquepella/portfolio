@@ -4,7 +4,7 @@ import { ContactCta } from "@/components/sections/contact-cta";
 import { Experience } from "@/components/sections/experience";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Hero } from "@/components/sections/hero";
-import { TechBento } from "@/components/sections/tech-bento";
+import { Skills } from "@/components/sections/skills";
 import { PageTransition } from "@/components/shared/page-transition";
 import { getDictionary, isLocale } from "@/content/translations";
 import { pageMetadata } from "@/lib/metadata";
@@ -32,7 +32,7 @@ export default async function HomePage({ params }: Props) {
       <FeaturedProjects locale={locale} />
       <AboutPreview locale={locale} />
       <Experience locale={locale} />
-      <TechBento locale={locale} />
+      <Skills locale={locale} />
       <ContactCta locale={locale} />
     </PageTransition>
   );

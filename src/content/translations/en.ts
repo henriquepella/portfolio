@@ -2,11 +2,11 @@ import type { Dictionary } from ".";
 
 export const en: Dictionary = {
   meta: {
-    title: "Henrique Pella, software developer",
+    title: "Henrique Pella | Software Engineering and Web Development",
     description:
-      "Software developer in Campinas, Brazil: web apps, APIs and data analysis with JavaScript, Java, Node.js and Python. Software Engineering at PUC-Campinas.",
+      "Software Engineering student at PUC-Campinas with knowledge of Python, Java, JavaScript, Node.js and MySQL. Available for internships and junior roles.",
     ogLocale: "en_US",
-    ogTagline: "Software Engineering, PUC-Campinas",
+    ogTagline: "PUC-Campinas. Available for internships and junior roles.",
   },
   nav: {
     home: "Home",
@@ -34,19 +34,30 @@ export const en: Dictionary = {
     copyEmail: "Copy email",
     emailCopied: "Email copied",
   },
+  resume: {
+    title: "Resume",
+    versions: { pt: "Portuguese", en: "English" },
+    versionLabel: { pt: "resume in Portuguese", en: "resume in English" },
+    view: "View",
+    download: "Download",
+    alternate: "Resume in Portuguese",
+  },
   hero: {
-    status: "Open to internships and junior roles",
-    intro:
-      "I study Software Engineering at PUC-Campinas. My experience includes team projects at university and reviewing websites and a data analysis tool for clients.",
+    status: "Available for internships and junior roles",
+    intro: [
+      "I study Software Engineering at PUC-Campinas. At university, I've worked on projects in web development, object-oriented programming and databases.",
+      "I've also worked on projects for real companies, from gathering requirements to reviewing and validating features.",
+    ],
+    facts: ["Campinas, SP, Brazil", "Available full-time", "Advanced English"],
     primaryCta: "View projects",
     resumeCta: "Download resume",
-    contactCta: "Contact",
+    contactCta: "Get in touch",
   },
   home: {
     projects: {
       title: "Selected work.",
       description:
-        "Two websites I built for clients and Fluxo, my personal finance app.",
+        "Two academic, two client and two personal projects. Each page separates what the application does from my own contribution.",
       viewAll: "View all {count} projects",
     },
     about: {
@@ -55,47 +66,37 @@ export const en: Dictionary = {
     },
     experience: {
       title: "Background.",
-      description: "Experience and education, most recent first.",
+      description: "My degree at PUC-Campinas, an exchange year in the United States and client projects.",
       more: "See the full background",
     },
-    stack: {
-      title: "Technologies.",
-      description: "Grouped by area, with the projects where each one was used.",
-      usedIn: "Used in",
+    skills: {
+      title: "Skills.",
+      description: "The technologies I use and what I've learned at university so far.",
     },
     contact: {
-      title: "Let's build something together?",
+      title: "Let's talk.",
       description:
-        "I’m open to internships and available for full-time junior software development roles.",
+        "I'm looking for an internship or a junior software development role, and I'm available full-time.",
       form: "Send a message",
     },
   },
-  stack: {
+  skills: {
+    used: "Technologies I use",
+    learned: "What I've learned at university",
+    learnedNote: "Six completed semesters of Software Engineering at PUC-Campinas.",
+    groups: {
+      languages: "Languages",
+      web: "Web development",
+      databases: "Databases",
+      tools: "Tools",
+    },
     areas: {
-      frontend: {
-        title: "Front end",
-        text: "Pages, filters and forms with HTML, CSS and JavaScript.",
-      },
-      backend: {
-        title: "Back end",
-        text: "Node.js routes and academic projects in Java.",
-      },
-      databases: {
-        title: "Databases",
-        text: "SQL queries and relational database design with MySQL.",
-      },
-      data: {
-        title: "Data and AI",
-        text: "Python for reading and checking spreadsheet data.",
-      },
-      engineering: {
-        title: "Architecture and engineering",
-        text: "Requirements, code review and feature validation.",
-      },
-      tools: {
-        title: "Tools and infrastructure",
-        text: "Git and GitHub for teamwork. I learned to deploy my projects on Vercel independently.",
-      },
+      programming: "Programming and algorithms",
+      computing: "Mathematics and infrastructure",
+      data: "Data and interfaces",
+      engineering: "Engineering and processes",
+      quality: "Quality and architecture",
+      management: "Management and innovation",
     },
   },
   timeline: {
@@ -103,17 +104,30 @@ export const en: Dictionary = {
     viewDiploma: "View diploma",
     viewProject: "View the project",
     kinds: {
-      freelance: "Freelance",
       degree: "Degree",
       exchange: "Exchange",
       school: "High school",
-      course: "Course",
+      academic: "Academic project",
+      client: "Client project",
+      personal: "Personal project",
+    },
+    groups: {
+      education: "Education",
+      exchange: "International exchange",
+      academic: "Academic projects",
+      client: "Client projects",
+      personal: "Personal projects",
     },
   },
   projects: {
     title: "Projects.",
     intro:
-      "Each project has a case study covering the problem, the solution and what I learned.",
+      "Academic, client and personal projects. Each page shows the context, my contribution and the technologies the application uses.",
+    groupIntros: {
+      academic: "Built during my Software Engineering degree at PUC-Campinas.",
+      client: "Websites and tools built for companies.",
+      personal: "Done on my own, outside university.",
+    },
     moreTech: "+{count}",
     moreTechLabel: "and {count} more in the case study",
     status: {
@@ -131,7 +145,7 @@ export const en: Dictionary = {
     noImages: "No images published yet",
     diagram: "Diagram",
     diagramNote:
-      "Diagram drawn from the responsibilities described: not a capture of the running system.",
+      "Diagram drawn from the features described: not a capture of the running system.",
     videoNote: "{seconds}-second video, no audio. Recorded from the app running locally, with fictitious data.",
     illustrationNote:
       "Illustrative image: not a capture of the running software.",
@@ -142,23 +156,24 @@ export const en: Dictionary = {
     sections: {
       overview: "Overview",
       context: "Context",
-      role: "Responsibilities",
       contribution: "My contribution",
       problem: "Problem",
-      solution: "Solution",
+      objective: "Goal",
+      solution: "How it works",
       architecture: "Architecture",
       features: "Features",
-      decisions: "Technical decisions",
+      decisions: "Technical details",
       challenges: "Challenges",
       results: "Results",
-      learnings: "Learnings",
+      learnings: "What I learned",
       nextSteps: "Next steps",
-      technologies: "Technologies",
+      technologies: "Technologies used",
       gallery: "Gallery",
       demo: "Demo",
     },
     facts: {
-      year: "Year",
+      category: "Category",
+      period: "Period",
       status: "Status",
       links: "Links",
     },
@@ -170,23 +185,25 @@ export const en: Dictionary = {
   about: {
     title: "About.",
     description:
-      "Henrique Pella: background, freelance web development and data analysis work, a high school year in California and a Software Engineering degree at PUC-Campinas.",
+      "Henrique Pella, Software Engineering student at PUC-Campinas: education, an exchange year in California, academic and client projects, and availability for internships or junior roles.",
     portraitAlt: "Portrait of Henrique Pella",
     paragraphs: [
-      "I study Software Engineering at PUC-Campinas and expect to graduate in December 2027. I work with JavaScript, Java and Node.js on web applications and use Python for data analysis.",
-      "I reviewed the LP Veículos inventory dashboard and the Aquacultura Brasil catalog of 36 species. At university, I worked on DemandaTrack routes and Fut360 PDF reports.",
-      "Before university, I spent my senior year of high school at Lassen High School in California and graduated there. Studying and living in English every day left me comfortable reading documentation, writing and talking about technical work in English.",
-      "I’m looking for an internship or a junior software developer position in the Campinas area or on a remote team.",
+      "I'm a Software Engineering student at PUC-Campinas. I have completed six semesters and expect to graduate in December 2027.",
+      "At university, I've learned programming, data structures, object-oriented programming, databases and web development. I've also worked on team projects, from requirements analysis to building systems for different settings, such as tracking software development requests and managing a soccer club.",
+      "Outside university, I've worked on projects for real companies: I followed the clients' needs, reviewed features and helped deliver the applications.",
+      "From 2022 to 2023, I was an exchange student at Lassen High School in California, where I built up my English communication and learned to adapt to a different environment.",
+      "I'm now looking for an internship or a junior software development role, and I'm available full-time.",
     ],
     facts: {
       education: "Education",
-      educationValue: "Software Engineering, PUC-Campinas, 2024 to 2027 (expected)",
+      educationValue: "Software Engineering, PUC-Campinas",
+      educationPeriod: "2024 to 2027",
+      educationStatus: "Six semesters completed, graduating in December 2027",
       location: "Based in",
       languages: "Languages",
       languagesValue: "Portuguese (native), English (advanced)",
       availability: "Availability",
-      availabilityValue:
-        "Available full-time. Campinas area or remote.",
+      availabilityValue: "Full-time, on-site, hybrid or remote",
     },
     journey: "Background.",
     languagesTitle: "Languages.",
@@ -195,7 +212,7 @@ export const en: Dictionary = {
       {
         name: "English",
         level: "Advanced",
-        note: "One year of high school in California, USA, and an English course from 2017 to 2021.",
+        note: "One year of high school in California, USA, and an English course from 2017 to 2021 at America, in São João da Boa Vista.",
       },
     ],
     github: {
@@ -211,11 +228,11 @@ export const en: Dictionary = {
     },
   },
   contact: {
-    title: "Let's build something together?",
+    title: "Let's talk.",
     description:
-      "I’m open to internships and available for full-time junior software development roles. Pick the channel you prefer or send a message through the form.",
+      "I'm looking for an internship or a junior software development role, available full-time, on-site, hybrid or remote. Pick the channel you prefer or send a message through the form.",
     metaDescription:
-      "Contact Henrique Pella: email, LinkedIn, GitHub, resume and contact form.",
+      "Contact Henrique Pella: email, LinkedIn, GitHub, resume in Portuguese and English, and a contact form.",
     channels: "Direct channels",
     labels: {
       email: "Email",
@@ -233,8 +250,8 @@ export const en: Dictionary = {
       message: "Message",
       namePlaceholder: "Your name",
       emailPlaceholder: "you@company.com",
-      subjectPlaceholder: "Professional opportunity, project, question…",
-      messagePlaceholder: "Tell me a little about the opportunity or the project.",
+      subjectPlaceholder: "Internship, junior role, question…",
+      messagePlaceholder: "Tell me a little about the role or the subject.",
       required: "All fields are required.",
       send: "Send message",
       sending: "Sending…",

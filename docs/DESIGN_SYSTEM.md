@@ -92,14 +92,13 @@ Monograma "HP." (`src/components/brand/monogram.tsx`): letras desenhadas numa gr
 | SectionHeader | `shared/section-header.tsx` | Título 7 colunas, descrição 5; linha fina no fundo da página, `rule={false}` dentro de faixas |
 | ExternalLink | `shared/external-link.tsx` | `target="_blank"`, `rel="noopener noreferrer"`, seta e aviso para leitor de tela |
 | Lightbox | `shared/lightbox.tsx` | Ampliação em tela cheia; devolve o foco ao fechar |
-| ProjectCard | `projects/project-card.tsx` | Layout `stacked` ou `row` (7/5, `reverse` alterna o lado); status só quando não concluído |
+| ProjectCard | `projects/project-card.tsx` | Mídia em cima, período e (na home) categoria, título, resumo, quatro tecnologias; status só quando não concluído |
 | ProjectMedia | `projects/project-media.tsx` | Painel 16:9 na cor do projeto, captura em moldura que sangra pela borda inferior, ancorada no canto superior esquerdo; no hover, luz na cor do projeto e zoom de 2%; rótulos "Ilustração" e "Diagrama"; placeholder quando não há nada |
 | ArchitectureDiagram | `projects/architecture-diagram.tsx` | Diagrama em HTML montado só com os dados do projeto; detalhes aparecem conforme a largura (container queries) |
-| TechBento | `sections/tech-bento.tsx` | Home: 4 áreas, ícones (react-icons/si) em caixa fixa de 16px, links para os projetos onde cada área foi usada, sem níveis. Passar o ponteiro ou o foco num projeto destaca as tecnologias dele no bloco (`data-for`/`data-related`) |
+| Skills | `sections/skills.tsx` | Home, em duas partes com painéis de linhas finas: "Tecnologias que uso" (quatro grupos de chips com ícone, react-icons/si) e "O que aprendi na graduação" (seis áreas em lista, `courseAreas`). Sem níveis, porcentagens ou barras |
+| ResumeLinks | `shared/resume-links.tsx` | Os dois currículos, o do idioma da página primeiro, cada um com Visualizar (nova aba) e Baixar. Cabeçalho móvel, Sobre, Contato e rodapé |
 | CopyEmail | `shared/copy-email.tsx` | Botão ao lado do e-mail (contato da home e página Contato): copia, troca o ícone por um check por 2s e anuncia "E-mail copiado" em `aria-live` |
-| PointerEffects | `shared/pointer-effects.tsx` | Um ouvinte no documento para o `spotlight` e o destaque de tecnologias; não renderiza nada |
-| TechStack | `sections/tech-stack.tsx` | Página Sobre: mesmas tecnologias com os níveis do currículo |
-| TimelineList | `sections/timeline-list.tsx` | Trilho vertical com ícone por tipo, período, descrição, link para o projeto |
+| TimelineList | `sections/timeline-list.tsx` | Grupos (formação, intercâmbio, projetos acadêmicos, de clientes e pessoais), cada um com trilho vertical, ícone por tipo, período, descrição e link para o projeto |
 | PageTransition | `shared/page-transition.tsx` | `ViewTransition` do React em volta de cada página |
 | ProfileFacts | `sections/profile-facts.tsx` | Formação, base, idiomas, disponibilidade; `wide` em 4 colunas |
 

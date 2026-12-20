@@ -4,65 +4,52 @@ import { ProjectMedia } from "@/components/projects/project-media";
 import { ExternalLink } from "@/components/shared/external-link";
 import { fill, getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 import type { Locale, Project } from "@/types/content";
 
 /**
- * A project as a product showcase: the framed media in the project's own
- * color, then year, title, one-line summary, the main stack (the
- * rest is on the case study) and links. `row`
- * sets media and text side by side (home page); `reverse` mirrors it so
- * consecutive rows alternate.
+ * A project as a product showcase: period (and, where the page does not
+ * group by it, the category), title, the framed media in the project's own
+ * color, the one-line summary, the main stack (the rest is on the case
+ * study) and links.
  */
 export function ProjectCard({
   project,
   locale,
-  layout = "stacked",
-  reverse = false,
   headingLevel = "h3",
   preload = false,
+  showCategory = false,
 }: {
   project: Project;
   locale: Locale;
-  layout?: "stacked" | "row";
-  reverse?: boolean;
   headingLevel?: "h2" | "h3";
   preload?: boolean;
+  showCategory?: boolean;
 }) {
-  const dict = getDictionary(locale).projects;
-  const common = getDictionary(locale).common;
+  const dictionary = getDictionary(locale);
+  const dict = dictionary.projects;
   const href = localePath(locale, `/projects/${project.slug}`);
   const Heading = headingLevel;
   const title = project.title[locale];
-  const row = layout === "row";
   // Four is enough to place a project; the case study lists the rest.
   const shownTech = project.technologies.slice(0, 4);
   const hiddenTech = project.technologies.length - shownTech.length;
 
   return (
-    // Phones read title, media, then the rest. From md the grid puts the media
-    // back on top (stacked) or beside the text (row), spaced as before.
+    // Phones read title, media, then the rest. From md the media goes back on top.
     <article
       style={{ "--project": project.accent } as React.CSSProperties}
-      className={cn(
-        "group grid grid-cols-1 gap-6 md:gap-y-0",
-        row && "md:grid-cols-12 md:items-center md:gap-x-8 lg:gap-x-14",
-      )}
+      className="group grid grid-cols-1 gap-6 md:gap-y-0"
     >
-      <div
-        className={cn(
-          row ? "md:col-span-5 md:row-start-1 md:self-end" : "md:row-start-2 md:mt-6",
-          row && (reverse ? "md:col-start-1" : "md:col-start-8"),
-        )}
-      >
-        <div className="flex items-center justify-between gap-4 text-label text-faint">
+      <div className="md:row-start-2 md:mt-6">
+        <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-label text-faint">
           <span className="inline-flex items-center gap-2 tabular-nums">
             <span aria-hidden="true" className="project-dot size-2 rounded-[1px]" />
-            {project.year}
+            {project.period[locale]}
           </span>
-        </div>
+          {showCategory ? <span>{dictionary.timeline.kinds[project.category]}</span> : null}
+        </p>
 
-        <Heading className={cn("mt-3", row ? "text-h2" : "text-h3")}>
+        <Heading className="mt-3 text-h3">
           <Link
             href={href}
             className="rounded-sm transition-colors duration-200 hover:text-accent"
@@ -81,38 +68,17 @@ export function ProjectCard({
       </div>
 
       {/* Duplicate of the title link, so it stays out of the tab order. */}
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className={cn(
-          "block md:row-start-1",
-          row && "md:col-span-7 md:row-span-2",
-          row && (reverse ? "md:col-start-6" : "md:col-start-1"),
-        )}
-      >
+      <Link href={href} tabIndex={-1} aria-hidden="true" className="block md:row-start-1">
         <ProjectMedia
           project={project}
           locale={locale}
           preload={preload}
-          sizes={
-            row
-              ? "(min-width: 1360px) 700px, (min-width: 768px) 55vw, 100vw"
-              : "(min-width: 1360px) 560px, (min-width: 768px) 45vw, 90vw"
-          }
+          sizes="(min-width: 1360px) 620px, (min-width: 768px) 45vw, 90vw"
         />
       </Link>
 
-      <div
-        className={cn(
-          "flex flex-col md:mt-3",
-          row ? "md:col-span-5 md:row-start-2 md:self-start" : "md:row-start-3",
-          row && (reverse ? "md:col-start-1" : "md:col-start-8"),
-        )}
-      >
-        <p className={cn("max-w-[50ch] text-muted", row && "md:text-lead")}>
-          {project.summary[locale]}
-        </p>
+      <div className="flex flex-col md:row-start-3 md:mt-3">
+        <p className="max-w-[50ch] text-muted">{project.summary[locale]}</p>
 
         <ul aria-label={dict.sections.technologies} className="mt-5 flex flex-wrap gap-1.5">
           {shownTech.map((tech) => (
@@ -143,7 +109,7 @@ export function ProjectCard({
           {project.repositoryUrl ? (
             <ExternalLink
               href={project.repositoryUrl}
-              newTabLabel={common.newTab}
+              newTabLabel={dictionary.common.newTab}
               className="text-muted transition-colors hover:text-foreground"
             >
               {dict.repository}
@@ -153,7 +119,7 @@ export function ProjectCard({
           {project.demoUrl ? (
             <ExternalLink
               href={project.demoUrl}
-              newTabLabel={common.newTab}
+              newTabLabel={dictionary.common.newTab}
               className="text-muted transition-colors hover:text-foreground"
             >
               {dict.demo}

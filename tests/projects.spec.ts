@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
-import { featuredProjects, getNextProject, publicProjects } from "@/content/projects";
+import { featuredProjects, getNextProject, projectsIn, publicProjects } from "@/content/projects";
 import { timeline } from "@/content/timeline";
 import { fill, getDictionary } from "@/content/translations";
+import { projectCategories } from "@/types/content";
 
 const cards = (page: Page) => page.locator("main article");
-// Projects are not labelled by origin or type (owner's decision).
-const classification = /\b(Freelancer|Acadêmico|Pessoal|Projeto de estudo|Tipo|IA aplicada)\b/;
+// Projects are grouped as academic, client or personal (owner's brief,
+// 2026-12-19). These labels were dropped and must not come back.
+const oldLabels = /\b(Freelancer|Freelance|Projeto de estudo|Tipo|IA aplicada)\b/;
 
 test("project list works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -19,7 +21,11 @@ for (const project of publicProjects) {
   test(`case study renders: ${project.slug}`, async ({ page }) => {
     await page.goto(`/pt/projects/${project.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(project.title.pt);
-    await expect(page.locator("main dl").first()).not.toContainText(classification);
+    const facts = page.locator("main dl").first();
+    await expect(facts).toContainText(getDictionary("pt").timeline.kinds[project.category]);
+    await expect(facts).toContainText(project.period.pt);
+    await expect(facts).not.toContainText(oldLabels);
+    await expect(page.getByRole("heading", { name: "Minha contribuição" })).toBeVisible();
 
     // Bring each lazy image into view (Firefox only loads them close to the
     // viewport), then require every image to have decoded.
@@ -67,7 +73,7 @@ test("the Fluxo demo video is described and downloads nothing until played", asy
 });
 
 for (const locale of ["pt", "en"] as const) {
-  test(`geospatial case study labels synthetic captures and names no client: ${locale}`, async ({ page, request }) => {
+  test(`geospatial case study labels synthetic captures and links no repository: ${locale}`, async ({ page, request }) => {
     const t = getDictionary(locale).projects;
     const project = publicProjects.find((p) => p.slug === "geoespacial")!;
     // Every capture of this project runs on the synthetic demo dataset.
@@ -76,8 +82,9 @@ for (const locale of ["pt", "en"] as const) {
     // The repository stays unlinked until its exposure is reviewed.
     expect(project.repositoryUrl).toBeUndefined();
 
+    // Named as the owner's résumés name it; the repository itself stays unlinked.
     const html = await (await request.get(`/${locale}/projects/geoespacial`)).text();
-    expect(html).not.toMatch(/aldino/i);
+    expect(html).not.toMatch(/github\.com\/henriquepella\/aldino/i);
 
     await page.goto(`/${locale}/projects/geoespacial`);
     await expect(page.getByText(t.syntheticNote)).toBeVisible();
@@ -92,13 +99,19 @@ for (const locale of ["pt", "en"] as const) {
   });
 }
 
-test("cards show year and the main stack, with no project classification", async ({ page }) => {
-  const dict = getDictionary("pt").projects;
+test("the list groups projects by category, each card with its period and main stack", async ({ page }) => {
+  const dictionary = getDictionary("pt");
+  const dict = dictionary.projects;
   await page.goto("/pt/projects");
+  for (const category of projectCategories) {
+    const section = page.locator(`main section[aria-labelledby="${category}-title"]`);
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(dictionary.timeline.groups[category]);
+    await expect(section.locator("article")).toHaveCount(projectsIn(category).length);
+  }
   for (const project of publicProjects) {
-    const card = cards(page).filter({ has: page.getByRole("heading", { name: project.title.pt }) });
-    await expect(card, project.slug).not.toContainText(classification);
-    if (project.year) await expect(card, project.slug).toContainText(String(project.year));
+    const card = cards(page).filter({ has: page.getByRole("heading", { name: project.title.pt, exact: true }) });
+    await expect(card, project.slug).not.toContainText(oldLabels);
+    await expect(card, project.slug).toContainText(project.period.pt);
     const techs = card.getByRole("list", { name: dict.sections.technologies }).getByRole("listitem");
     const hidden = project.technologies.length - 4;
     await expect(techs, project.slug).toHaveCount(Math.min(project.technologies.length, 4) + (hidden > 0 ? 1 : 0));
@@ -162,7 +175,7 @@ for (const locale of ["pt", "en"] as const) {
     await page.goto(`/${locale}/about`);
     for (const slug of clientSlugs) {
       const item = timeline.find((i) => i.projectSlug === slug)!;
-      expect(item.kind, slug).toBe("freelance");
+      expect(item.kind, slug).toBe("client");
       const link = page.locator(`main a[href="/${locale}/projects/${slug}"]`, { hasText: dict.timeline.viewProject });
       await expect(link, slug).toHaveCount(1);
       await expect(page.locator("main")).toContainText(item.place[locale]);
@@ -172,12 +185,15 @@ for (const locale of ["pt", "en"] as const) {
   });
 }
 
-test("home features the client projects first and every earlier project stays listed", async ({ page }) => {
-  expect(featuredProjects.map((p) => p.slug)).toEqual(["aquacultura-brasil", "lp-veiculos", "fluxo"]);
+test("home features six projects with their category and every project stays listed", async ({ page }) => {
+  const kinds = getDictionary("pt").timeline.kinds;
   await page.goto("/pt");
   const featured = page.locator("#projetos article");
-  await expect(featured).toHaveCount(3);
-  for (const [i, project] of featuredProjects.entries()) await expect(featured.nth(i)).toContainText(project.title.pt);
+  await expect(featured).toHaveCount(6);
+  for (const [i, project] of featuredProjects.entries()) {
+    await expect(featured.nth(i)).toContainText(project.title.pt);
+    await expect(featured.nth(i)).toContainText(kinds[project.category]);
+  }
 
   await page.goto("/pt/projects");
   const earlier = ["fluxo", "demandatrack", "geoespacial", "fut360", "registro-riscos", "biblioteca-java", "aurora-assistente"];

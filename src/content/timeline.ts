@@ -1,71 +1,44 @@
-import type { TimelineItem } from "@/types/content";
+import type { TimelineGroup, TimelineItem } from "@/types/content";
 
-/** Reverse-chronological: most recent first. */
+/** Display order of the groups, on the home page and on About. */
+export const timelineGroups: TimelineGroup[] = ["education", "exchange", "academic", "client", "personal"];
+
+/**
+ * Most recent first inside each group. Projects are listed as projects,
+ * never as jobs; each one's period must match its case study (tested).
+ */
 export const timeline: TimelineItem[] = [
-  // Start months confirmed by the owner on 2026-12-14.
-  {
-    id: "aquacultura-brasil-freelance",
-    kind: "freelance",
-    period: { pt: "Dez 2026", en: "Dec 2026" },
-    title: { pt: "Desenvolvedor de Software · Freelance", en: "Freelance Software Developer" },
-    place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
-    description: {
-      pt: "Desenvolvi o site da Aquacultura Brasil para dois públicos. Quem cria peixes pode pesquisar 36 espécies por nome popular, origem, uso e clima e pedir uma cotação pelo WhatsApp. Para serviços ambientais, o formulário adapta as perguntas ao serviço escolhido e prepara a mensagem para o visitante revisar e enviar.",
-      en: "I built the Aquacultura Brasil website for two audiences. Fish farmers can search 36 species by common name, origin, use and climate and request a quote via WhatsApp. For environmental services, a form adapts its questions to the service and prepares a message for the visitor to review and send.",
-    },
-    stack: ["Astro", "TypeScript", "CSS", "Playwright"],
-    projectSlug: "aquacultura-brasil",
-  },
-  {
-    id: "lp-veiculos-freelance",
-    kind: "freelance",
-    period: { pt: "Ago 2026", en: "Aug 2026" },
-    title: { pt: "Desenvolvedor de Software · Freelance", en: "Freelance Software Developer" },
-    place: { pt: "LP Veículos", en: "LP Veículos" },
-    description: {
-      pt: "Depois de entender como a loja atualiza o estoque, criei um site com um painel para cadastrar veículos, organizar fotos e marcar anúncios como vendidos. O comprador pode filtrar o estoque, ampliar as fotos e abrir o WhatsApp com os dados do veículo já na mensagem.",
-      en: "After learning how the dealer manages inventory, I built a website with a dashboard for adding vehicles, arranging photos and marking listings as sold. Buyers can filter the inventory, zoom in on photos and open WhatsApp with the vehicle details already filled in.",
-    },
-    stack: ["JavaScript", "Node.js", "CSS"],
-    projectSlug: "lp-veiculos",
-  },
-  {
-    id: "geoespacial-freelance",
-    kind: "freelance",
-    period: { pt: "Fev a Mar 2025", en: "Feb to Mar 2025" },
-    title: {
-      pt: "Desenvolvedor de Software · Freelance",
-      en: "Freelance Software Developer",
-    },
-    place: {
-      pt: "Análise geoespacial · Remoto",
-      en: "Geospatial analysis · Remote",
-    },
-    description: {
-      pt: "Desenvolvi uma ferramenta em Python que identifica coordenadas inválidas, duplicidades e campos vazios em planilhas Excel e CSV antes de gerar os mapas. Automatizei a geração de relatórios em PDF e testei com pytest o caminho da planilha até o relatório.",
-      en: "I built a Python tool that flags invalid coordinates, duplicate rows and missing values in Excel and CSV files before plotting the data. I automated PDF reports and tested the workflow from spreadsheet to report with pytest.",
-    },
-    stack: ["Python", "FastAPI", "Next.js", "pandas", "pytest"],
-    projectSlug: "geoespacial",
-  },
   {
     id: "puc-campinas",
     kind: "degree",
+    group: "education",
     period: { pt: "2024 a 2027", en: "2024 to 2027" },
     title: {
       pt: "Bacharelado em Engenharia de Software",
       en: "B.Sc. in Software Engineering",
     },
-    place: { pt: "PUC-Campinas", en: "PUC-Campinas" },
+    place: { pt: "PUC-Campinas, Campinas, SP", en: "PUC-Campinas, Campinas, Brazil" },
     ongoing: true,
     description: {
-      pt: "Conclusão prevista para dezembro de 2027. Projetos integradores em equipe, entre eles DemandaTrack, Fut360 e Registro de Riscos.",
-      en: "Expected to finish in December 2027. Team integrative projects, including DemandaTrack, Fut360 and Risk Reporter.",
+      pt: "Seis semestres concluídos e conclusão prevista para dezembro de 2027. Estudo programação, estruturas de dados, orientação a objetos, bancos de dados, engenharia de requisitos e testes de software.",
+      en: "Six semesters completed, graduating in December 2027. Coursework in programming, data structures, object-oriented programming, databases, requirements engineering and software testing.",
+    },
+  },
+  {
+    id: "ensino-medio",
+    kind: "school",
+    group: "education",
+    period: { pt: "2019 a 2021", en: "2019 to 2021" },
+    title: { pt: "Ensino médio", en: "High school" },
+    place: {
+      pt: "Colégio Anglo, São João da Boa Vista",
+      en: "Colégio Anglo, São João da Boa Vista",
     },
   },
   {
     id: "intercambio-eua",
     kind: "exchange",
+    group: "exchange",
     period: { pt: "Jun 2022 a jun 2023", en: "Jun 2022 to Jun 2023" },
     title: {
       pt: "Intercâmbio e conclusão do ensino médio",
@@ -76,13 +49,13 @@ export const timeline: TimelineItem[] = [
       en: "Lassen High School, California, USA",
     },
     description: {
-      pt: "Um ano de ensino médio na Califórnia, concluído com o diploma da Lassen High School.",
-      en: "A year of high school in California, completed with a Lassen High School diploma.",
+      pt: "Um ano de ensino médio na Califórnia, concluído com o diploma da Lassen High School. Estudar e conviver em inglês todos os dias desenvolveu minha comunicação no idioma e minha adaptação a um ambiente novo.",
+      en: "A year of high school in California, completed with a Lassen High School diploma. Studying and living in English every day built up my communication in the language and my ability to adapt to a new environment.",
     },
     image: {
       src: "/timeline/lassen-diploma.jpg",
       alt: {
-        pt: "Diploma de conclusão do Lassen High School",
+        pt: "Diploma de conclusão da Lassen High School",
         en: "Lassen High School graduation diploma",
       },
       width: 1600,
@@ -90,28 +63,128 @@ export const timeline: TimelineItem[] = [
     },
   },
   {
-    id: "ensino-medio",
-    kind: "school",
-    period: { pt: "2019 a 2021", en: "2019 to 2021" },
-    title: { pt: "Ensino médio", en: "High school" },
-    place: {
-      pt: "Colégio Anglo, São João da Boa Vista",
-      en: "Colégio Anglo, São João da Boa Vista",
+    id: "demandatrack",
+    kind: "academic",
+    group: "academic",
+    period: { pt: "Ago a dez 2026", en: "Aug to Dec 2026" },
+    title: { pt: "DemandaTrack", en: "DemandaTrack" },
+    place: { pt: "Projeto Integrador II, PUC-Campinas", en: "Integrative Project II, PUC-Campinas" },
+    description: {
+      pt: "Em uma equipe de cinco estudantes, implementei as rotas de consulta, comentários e edição de demandas.",
+      en: "In a team of five students, I implemented the routes for viewing, commenting on and editing requests.",
     },
+    projectSlug: "demandatrack",
   },
   {
-    id: "curso-ingles",
-    kind: "course",
-    period: { pt: "2017 a 2021", en: "2017 to 2021" },
-    title: { pt: "Curso de inglês", en: "English course" },
-    place: {
-      pt: "America São João da Boa Vista",
-      en: "America São João da Boa Vista",
+    id: "biblioteca-java",
+    kind: "academic",
+    group: "academic",
+    period: { pt: "2026", en: "2026" },
+    title: { pt: "Biblioteca Java", en: "Biblioteca Java" },
+    place: { pt: "Projeto individual de estudo", en: "Individual study project" },
+    description: {
+      pt: "Sistema de console em Java e MySQL, em desenvolvimento, para praticar orientação a objetos e acesso a banco com JDBC.",
+      en: "A console system in Java and MySQL, under development, to practice object orientation and database access with JDBC.",
     },
+    projectSlug: "biblioteca-java",
+  },
+  {
+    id: "fut360",
+    kind: "academic",
+    group: "academic",
+    period: { pt: "2025", en: "2025" },
+    title: { pt: "Fut360", en: "Fut360" },
+    place: { pt: "Projeto Integrador, PUC-Campinas", en: "Integrative Project, PUC-Campinas" },
+    description: {
+      pt: "Trabalhei nos filtros e na geração de relatórios em PDF, com Java e MySQL.",
+      en: "I worked on the filters and the PDF reports, with Java and MySQL.",
+    },
+    projectSlug: "fut360",
+  },
+  {
+    id: "registro-riscos",
+    kind: "academic",
+    group: "academic",
+    period: { pt: "2025", en: "2025" },
+    title: { pt: "Registro de Riscos", en: "Risk Reporter" },
+    place: { pt: "Projeto Integrador, PUC-Campinas", en: "Integrative Project, PUC-Campinas" },
+    description: {
+      pt: "Trabalhei na tela de login do aplicativo Android, com Firebase Authentication.",
+      en: "I worked on the Android app's login screen, with Firebase Authentication.",
+    },
+    projectSlug: "registro-riscos",
+  },
+  {
+    id: "aquacultura-brasil",
+    kind: "client",
+    group: "client",
+    period: { pt: "Dez 2026", en: "Dec 2026" },
+    title: { pt: "Site institucional e catálogo de espécies", en: "Company website and species catalog" },
+    place: { pt: "Aquacultura Brasil", en: "Aquacultura Brasil" },
+    description: {
+      pt: "Ajudei a definir os requisitos de busca e filtragem de 36 espécies e o fluxo de cotação pelo WhatsApp, e participei da revisão das páginas.",
+      en: "I helped define the search and filtering requirements for 36 species and the WhatsApp quote flow, and took part in reviewing the pages.",
+    },
+    projectSlug: "aquacultura-brasil",
+  },
+  {
+    id: "lp-veiculos",
+    kind: "client",
+    group: "client",
+    period: { pt: "Ago 2026", en: "Aug 2026" },
+    title: { pt: "Site de revenda com painel de estoque", en: "Dealership website and inventory dashboard" },
+    place: { pt: "LP Veículos", en: "LP Veículos" },
+    description: {
+      pt: "Levantei com o vendedor como a loja atualiza o estoque e revisei a busca, o painel de veículos e o contato pelo WhatsApp.",
+      en: "I worked out with the seller how the store updates its inventory and reviewed the search, the vehicle dashboard and the WhatsApp contact.",
+    },
+    projectSlug: "lp-veiculos",
+  },
+  {
+    id: "aldino",
+    kind: "client",
+    group: "client",
+    period: { pt: "Fev a mar 2025", en: "Feb to Mar 2025" },
+    title: { pt: "Análise geoespacial de dados urbanos", en: "Geospatial analysis of urban data" },
+    place: { pt: "Projeto Aldino, trabalho remoto", en: "Aldino Project, remote" },
+    description: {
+      pt: "Participei da revisão das regras que identificam duplicidades e coordenadas inválidas em planilhas antes de gerar mapas e relatórios.",
+      en: "I helped review the rules that flag duplicate entries and invalid coordinates in spreadsheets before maps and reports are produced.",
+    },
+    projectSlug: "geoespacial",
+  },
+  {
+    id: "fluxo",
+    kind: "personal",
+    group: "personal",
+    period: { pt: "2026", en: "2026" },
+    title: { pt: "Fluxo", en: "Fluxo" },
+    place: { pt: "Gestão financeira pessoal", en: "Personal finance management" },
+    description: {
+      pt: "Defini o escopo e revisei e validei cada módulo de uma aplicação de finanças pessoais.",
+      en: "I defined the scope and reviewed and validated each module of a personal finance app.",
+    },
+    projectSlug: "fluxo",
+  },
+  {
+    id: "aurora",
+    kind: "personal",
+    group: "personal",
+    period: { pt: "2026", en: "2026" },
+    title: { pt: "Aurora", en: "Aurora" },
+    place: { pt: "Assistente de consulta a documentos", en: "Document question assistant" },
+    description: {
+      pt: "Defini o escopo e os agentes de um assistente que responde só com base em documentos e mostra as fontes.",
+      en: "I defined the scope and the agents of an assistant that answers only from documents and shows its sources.",
+    },
+    projectSlug: "aurora-assistente",
   },
 ];
 
-/** The home page shows only what a recruiter scans for first. */
+/**
+ * The home page shows the degree, the exchange and the client work; the
+ * academic and personal projects are already featured above it.
+ */
 export const timelineHighlights = timeline.filter((item) =>
-  ["freelance", "degree", "exchange", "school"].includes(item.kind),
+  ["degree", "exchange", "client"].includes(item.kind),
 );
