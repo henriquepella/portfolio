@@ -8,7 +8,7 @@ import type { CourseArea, SkillGroup } from "@/types/content";
 export const skillGroups: SkillGroup[] = [
   { id: "languages", items: ["Python", "Java", "C", "JavaScript"] },
   // JavaScript is listed once, under languages.
-  { id: "web", items: ["HTML5", "CSS3", "Node.js"] },
+  { id: "web", items: ["HTML5", "CSS3", "Node.js", "API REST"] },
   { id: "databases", items: ["SQL", "MySQL"] },
   { id: "tools", items: ["Git", "GitHub", "Vercel"] },
 ];
