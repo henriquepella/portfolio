@@ -11,6 +11,7 @@ import { getNextProject, getProject, publicProjects } from "@/content/projects";
 import { siteConfig } from "@/content/site";
 import { fill, getDictionary, isLocale, locales } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { pageMetadata } from "@/lib/metadata";
 import type { Locale, Localized, Project } from "@/types/content";
 
@@ -58,22 +59,46 @@ function Block({
   );
 }
 
+/** A paragraph, or a bullet list when the field holds several items. */
+function TextBlock({ title, value }: { title: string; value: string | string[] }) {
+  if (Array.isArray(value) && value.length === 0) return null;
+  return (
+    <Block title={title}>
+      {Array.isArray(value) ? (
+        <ul>
+          {value.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>{value}</p>
+      )}
+    </Block>
+  );
+}
+
+/**
+ * The case study's narrative, in the owner's reading order: context,
+ * problem and goal, then what Henrique did (rendered separately, with its
+ * links), the features, the stack, and how the application works.
+ */
 function textBlocks(project: Project, locale: Locale) {
   const dict = getDictionary(locale).projects.sections;
-  const paragraphs: [string, Localized | undefined][] = [
+  const before: [string, Localized | undefined][] = [
     [dict.context, project.context],
-    [dict.role, project.role],
     [dict.problem, project.problem],
+    [dict.objective, project.objective],
+  ];
+  const after: [string, Localized | Localized<string[]> | undefined][] = [
     [dict.solution, project.solution],
     [dict.architecture, project.architecture],
-  ];
-  const lists: [string, Localized<string[]> | undefined][] = [
-    [dict.features, project.features],
     [dict.decisions, project.decisions],
     [dict.challenges, project.challenges],
     [dict.results, project.results],
+    [dict.learnings, project.learnings],
+    [dict.nextSteps, project.nextSteps],
   ];
-  return { paragraphs, lists };
+  return { before, after };
 }
 
 /** Breadcrumbs for search results, plus the source code when it is public. */
@@ -114,13 +139,15 @@ export default async function CaseStudyPage({ params }: Props) {
   const t = dict.projects;
   const title = project.title[locale];
   const next = getNextProject(slug);
-  const { paragraphs, lists } = textBlocks(project, locale);
+  const { before, after } = textBlocks(project, locale);
   const gallery = project.gallery;
 
+  const hasLinks = Boolean(project.repositoryUrl || project.demoUrl);
   const facts = [
-    project.year ? { term: t.facts.year, value: String(project.year) } : null,
+    { term: t.facts.category, value: dict.timeline.kinds[project.category] },
+    { term: t.facts.period, value: project.period[locale] },
     { term: t.facts.status, value: t.status[project.status] },
-  ].filter((fact) => fact !== null);
+  ];
 
   return (
     <PageTransition>
@@ -155,7 +182,12 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
         </header>
 
-        <dl className="mt-10 grid grid-cols-2 border-t border-border sm:grid-cols-3 md:mt-14">
+        <dl
+          className={cn(
+            "mt-10 grid grid-cols-2 border-t border-border md:mt-14 [&>div:last-child:nth-child(odd)]:col-span-2 lg:[&>div:last-child:nth-child(odd)]:col-span-1",
+            hasLinks ? "lg:grid-cols-4" : "lg:grid-cols-3",
+          )}
+        >
           {facts.map((fact, index) => (
             <div key={fact.term} className="border-b border-border py-4 pr-4">
               <dt className="text-label text-faint">{fact.term}</dt>
@@ -167,7 +199,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </dd>
             </div>
           ))}
-          {project.repositoryUrl || project.demoUrl ? (
+          {hasLinks ? (
             <div className="border-b border-border py-4 pr-4">
               <dt className="text-label text-faint">{t.facts.links}</dt>
               <dd className="mt-1 flex flex-wrap gap-x-4 text-caption">
@@ -211,87 +243,24 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="text-lead text-foreground">{project.description[locale]}</p>
           </Block>
 
-          {project.video ? (
-            <section className="border-t border-border py-8 md:py-10" aria-labelledby="demo-title">
-              <h2 id="demo-title" className="text-lead font-medium">
-                {t.sections.demo}
-              </h2>
-              <figure className="mt-6">
-                {/* No autoplay and preload="none": nothing downloads until play. */}
-                <video
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={project.video.poster}
-                  width={project.video.width}
-                  height={project.video.height}
-                  aria-describedby="demo-description"
-                  className="project-panel h-auto w-full rounded-md border border-border"
-                >
-                  <source src={project.video.src} type="video/mp4" />
-                </video>
-                <figcaption className="mt-3 max-w-[68ch] text-caption text-muted">
-                  <span id="demo-description">{project.video.description[locale]}</span>{" "}
-                  <span className="text-faint">
-                    {fill(t.videoNote, { seconds: project.video.duration })}
-                  </span>
-                </figcaption>
-              </figure>
-            </section>
-          ) : null}
+          {before.map(([label, value]) => (value ? <TextBlock key={label} title={label} value={value[locale]} /> : null))}
 
-          {project.contribution ? (
-            <Block title={t.sections.contribution}>
-              <p>{project.contribution.description[locale]}</p>
-              {project.contribution.links?.length ? (
-                <ul className="mt-4">
-                  {project.contribution.links.map(({ href, label }) => (
-                    <li key={href}>
-                      <ExternalLink href={href} newTabLabel={dict.common.newTab} className="link">
-                        {label[locale]}
-                      </ExternalLink>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </Block>
-          ) : null}
-
-          {paragraphs.map(([label, value]) =>
-            value ? (
-              <Block key={label} title={label}>
-                <p>{value[locale]}</p>
-              </Block>
-            ) : null,
-          )}
-
-          {lists.map(([label, value]) =>
-            value && value[locale].length > 0 ? (
-              <Block key={label} title={label}>
-                <ul>
-                  {value[locale].map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Block>
-            ) : null,
-          )}
-
-          {project.learnings ? (
-            <Block title={t.sections.learnings}>
-              <p>{project.learnings[locale]}</p>
-            </Block>
-          ) : null}
-
-          {project.nextSteps && project.nextSteps[locale].length > 0 ? (
-            <Block title={t.sections.nextSteps}>
-              <ul>
-                {project.nextSteps[locale].map((item) => (
-                  <li key={item}>{item}</li>
+          <Block title={t.sections.contribution}>
+            <p className="text-foreground">{project.contribution.description[locale]}</p>
+            {project.contribution.links?.length ? (
+              <ul className="mt-4">
+                {project.contribution.links.map(({ href, label }) => (
+                  <li key={href}>
+                    <ExternalLink href={href} newTabLabel={dict.common.newTab} className="link">
+                      {label[locale]}
+                    </ExternalLink>
+                  </li>
                 ))}
               </ul>
-            </Block>
-          ) : null}
+            ) : null}
+          </Block>
+
+          {project.features ? <TextBlock title={t.sections.features} value={project.features[locale]} /> : null}
 
           <Block title={t.sections.technologies}>
             <ul className="!list-none !pl-0 flex flex-wrap gap-x-5 gap-y-1 font-mono text-tech text-foreground [&>li]:!mt-0">
@@ -300,6 +269,8 @@ export default async function CaseStudyPage({ params }: Props) {
               ))}
             </ul>
           </Block>
+
+          {after.map(([label, value]) => (value ? <TextBlock key={label} title={label} value={value[locale]} /> : null))}
         </div>
 
         {gallery.length > 0 ? (
@@ -336,6 +307,35 @@ export default async function CaseStudyPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {project.video ? (
+          <section className="mt-10 border-t border-border pt-8 md:mt-14 md:pt-10" aria-labelledby="demo-title">
+            <h2 id="demo-title" className="text-lead font-medium">
+              {t.sections.demo}
+            </h2>
+            <figure className="mt-6">
+              {/* No autoplay and preload="none": nothing downloads until play. */}
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={project.video.poster}
+                width={project.video.width}
+                height={project.video.height}
+                aria-describedby="demo-description"
+                className="project-panel h-auto w-full rounded-md border border-border"
+              >
+                <source src={project.video.src} type="video/mp4" />
+              </video>
+              <figcaption className="mt-3 max-w-[68ch] text-caption text-muted">
+                <span id="demo-description">{project.video.description[locale]}</span>{" "}
+                <span className="text-faint">
+                  {fill(t.videoNote, { seconds: project.video.duration })}
+                </span>
+              </figcaption>
+            </figure>
           </section>
         ) : null}
       </div>

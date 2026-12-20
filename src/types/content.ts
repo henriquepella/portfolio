@@ -7,11 +7,9 @@ export type Localized<T = string> = Record<Locale, T>;
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-/**
- * What kind of software it is, shown on cards and case studies. Never
- * where the work came from (personal, academic, freelance): the owner asked
- * for every project to be presented the same way.
- */
+/** Where the work came from: the projects page groups by it, in this order. */
+export const projectCategories = ["academic", "client", "personal"] as const;
+export type ProjectCategory = (typeof projectCategories)[number];
 
 /** in-validation: built, under review by the client, not published yet. */
 export type ProjectStatus = "completed" | "in-progress" | "in-validation" | "archived";
@@ -72,12 +70,15 @@ export interface Project {
   summary: Localized;
   /** Overview paragraph for the case study. */
   description: Localized;
+  /** Technologies of the application, not a claim of skill: see `contribution`. */
   technologies: string[];
-  /** Shown in "Selected work" on the home page (first three by `order`). */
+  category: ProjectCategory;
+  /** When the work happened, as written on the résumé: "Ago a dez 2026". */
+  period: Localized;
+  /** Shown in "Selected work" on the home page, in `order`. */
   featured: boolean;
-  /** Ascending sort order across the site. */
+  /** Ascending sort order across the site; keep each category contiguous. */
   order: number;
-  year?: number;
   status: ProjectStatus;
   /** `draft` hides the project from every public page, sitemap included. */
   visibility: "public" | "draft";
@@ -98,14 +99,15 @@ export interface Project {
   /** Client work whose source stays private: the case study says so, plainly. */
   privateSource?: boolean;
   demoUrl?: string;
-  /** Individual responsibilities. Matters most on team projects. */
-  role?: Localized;
-  contribution?: {
+  /** What Henrique himself did, apart from the team and the tooling. */
+  contribution: {
     description: Localized;
     links?: { href: string; label: Localized }[];
   };
   context?: Localized;
   problem?: Localized;
+  objective?: Localized;
+  /** How the application works, shown as "Como funciona". */
   solution?: Localized;
   architecture?: Localized;
   features?: Localized<string[]>;
@@ -122,33 +124,38 @@ export interface Project {
 /* Timeline, skills, services                                          */
 /* ------------------------------------------------------------------ */
 
-/** Keeps freelance work visibly apart from education. */
-export type TimelineKind = "freelance" | "degree" | "exchange" | "school" | "course";
+/** Projects use the project categories, so they are never read as jobs. */
+export type TimelineKind = "degree" | "exchange" | "school" | ProjectCategory;
+
+/** The timeline's groups, in display order. */
+export type TimelineGroup = "education" | "exchange" | ProjectCategory;
 
 export interface TimelineItem {
   id: string;
   kind: TimelineKind;
+  group: TimelineGroup;
   period: Localized;
   title: Localized;
   place: Localized;
   ongoing?: boolean;
   /** One or two plain sentences, taken from what the site already says. */
   description?: Localized;
-  /** Short bullets for a role worth detailing (the freelance work). */
-  highlights?: Localized<string[]>;
-  /** Technologies used in this role, shown under the bullets. */
-  stack?: string[];
   /** Case study that came out of this entry. */
   projectSlug?: string;
   /** Optional attached document (e.g. a diploma) opened in a lightbox. */
   image?: { src: string; alt: Localized; width: number; height: number };
 }
 
-/** One tile of the home page's technology overview. */
-export interface StackArea {
-  id: "frontend" | "backend" | "databases" | "data" | "engineering" | "tools";
-  /** Each technology with the slugs of the projects that used it. */
-  items: { name: string; projects: string[] }[];
+/** Technologies of the skills section, by group. Names stay as written. */
+export interface SkillGroup {
+  id: "languages" | "web" | "databases" | "tools";
+  items: string[];
+}
+
+/** What was learned at university, by subject area. */
+export interface CourseArea {
+  id: "programming" | "computing" | "data" | "engineering" | "quality" | "management";
+  items: Localized[];
 }
 
 export interface Service {

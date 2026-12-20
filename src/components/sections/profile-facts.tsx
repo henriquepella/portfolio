@@ -19,7 +19,12 @@ export function ProfileFacts({
 }) {
   const facts = getDictionary(locale).about.facts;
   const rows = [
-    { icon: GraduationCap, term: facts.education, value: facts.educationValue },
+    {
+      icon: GraduationCap,
+      term: facts.education,
+      value: facts.educationValue,
+      note: `${facts.educationStatus}.`,
+    },
     { icon: MapPin, term: facts.location, value: siteConfig.location[locale] },
     { icon: Languages, term: facts.languages, value: facts.languagesValue },
     { icon: Clock, term: facts.availability, value: facts.availabilityValue },
@@ -33,13 +38,16 @@ export function ProfileFacts({
         className,
       )}
     >
-      {rows.map(({ icon: Icon, term, value }) => (
+      {rows.map(({ icon: Icon, term, value, note }) => (
         <div key={term} className="border-b border-border py-5 sm:pr-6">
           <dt className="flex items-center gap-2 text-label text-faint">
             <Icon aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
             {term}
           </dt>
-          <dd className="mt-1.5 text-caption">{value}</dd>
+          <dd className="mt-1.5 text-caption">
+            {value}
+            {note ? <span className="mt-0.5 block text-muted">{note}</span> : null}
+          </dd>
         </div>
       ))}
     </dl>

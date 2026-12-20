@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock, Download, GraduationCap, Languages, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
-import { getDictionary } from "@/content/translations";
+import { getDictionary, locales } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/types/content";
+
+/** One icon per entry of hero.facts: place, availability, English. */
+const factIcons = [MapPin, Clock, Languages];
 
 /** Corner registration marks around the portrait, like a print proof. */
 const marks = [
@@ -17,7 +20,7 @@ const marks = [
 ];
 
 /**
- * First screen: who, what, and the two actions, next to a framed portrait.
+ * First screen: who, what, and the three actions, next to a framed portrait.
  * The name still rises out of its masks, the portrait settles in with a
  * transform only (it stays an LCP candidate), and with reduced motion all
  * of it is static. Everything fits the first screen on common desktops.
@@ -25,9 +28,8 @@ const marks = [
 export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const linkClass = "text-muted transition-colors hover:text-foreground";
-  // "Course, School, 2024–2027": the years go on their own, top right.
-  const education = dict.about.facts.educationValue;
-  const cut = education.lastIndexOf(", ");
+  const facts = dict.about.facts;
+  const otherLocale = locales.find((l) => l !== locale)!;
 
   return (
     <section
@@ -75,11 +77,22 @@ export function Hero({ locale }: { locale: Locale }) {
             style={{ "--delay": "200ms" } as React.CSSProperties}
           >
             <p className="text-h3">{siteConfig.role[locale]}</p>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-caption text-muted">
-              <MapPin aria-hidden="true" className="size-3.5" />
-              {siteConfig.location[locale]}
-            </p>
-            <p className="mt-5 max-w-[54ch] text-muted">{dict.hero.intro}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-caption text-muted">
+              {dict.hero.facts.map((fact, index) => {
+                const Icon = factIcons[index];
+                return (
+                  <li key={fact} className="inline-flex items-center gap-1.5">
+                    <Icon aria-hidden="true" className="size-3.5 shrink-0 text-accent" />
+                    {fact}
+                  </li>
+                );
+              })}
+            </ul>
+            {dict.hero.intro.map((paragraph, index) => (
+              <p key={paragraph} className={`max-w-[54ch] text-muted ${index === 0 ? "mt-5" : "mt-3"}`}>
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div
@@ -102,6 +115,15 @@ export function Hero({ locale }: { locale: Locale }) {
                 <span className="text-faint">{dict.common.pdf}</span>
               </a>
             </Button>
+            <Button asChild variant="secondary">
+              <Link href={localePath(locale, "/contact")}>
+                {dict.hero.contactCta}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover/button:translate-x-0.5"
+                />
+              </Link>
+            </Button>
           </div>
 
           <ul
@@ -109,16 +131,15 @@ export function Hero({ locale }: { locale: Locale }) {
             style={{ "--delay": "340ms" } as React.CSSProperties}
           >
             <li>
-              <Link
-                href={localePath(locale, "/contact")}
-                className="group inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-accent"
+              <a
+                href={siteConfig.cv[otherLocale]}
+                download
+                className={`inline-flex items-center gap-1.5 ${linkClass}`}
               >
-                {dict.hero.contactCta}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                />
-              </Link>
+                <Download aria-hidden="true" className="size-3.5" />
+                {dict.resume.alternate}
+                <span className="text-faint">{dict.common.pdf}</span>
+              </a>
             </li>
             <li>
               <ExternalLink
@@ -177,10 +198,10 @@ export function Hero({ locale }: { locale: Locale }) {
               <GraduationCap aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-white/75" />
               <span className="min-w-0 flex-1 text-caption leading-snug">
                 <span className="flex justify-between gap-3 text-label text-white/75">
-                  {dict.about.facts.education}
-                  <span className="tabular-nums">{education.slice(cut + 2)}</span>
+                  {facts.education}
+                  <span className="tabular-nums">{facts.educationPeriod}</span>
                 </span>
-                {education.slice(0, cut)}
+                {facts.educationValue}
               </span>
             </figcaption>
           </figure>

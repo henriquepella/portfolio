@@ -1,4 +1,4 @@
-import type { Project } from "@/types/content";
+import type { Project, ProjectCategory } from "@/types/content";
 
 /**
  * Single source for every project on the site. To add one, see
@@ -17,23 +17,44 @@ export const projects: Project[] = [
       en: "Website for a fish farm with a 36-species catalog, search and filters, fingerling requests over WhatsApp and a technical proposal form for environmental services.",
     },
     description: {
-      pt: "A Aquacultura Brasil produz alevinos e juvenis e presta serviços ambientais com peixes, como salvamento, repovoamento e monitoramento de ictiofauna, para usinas, prefeituras e empresas. O site separa os dois públicos: o produtor encontra a espécie no catálogo e abre uma conversa no WhatsApp com a espécie já escrita; usinas, prefeituras e consultorias descrevem a demanda num formulário de proposta técnica.",
-      en: "Aquacultura Brasil raises fingerlings and juvenile fish and provides fish-related environmental services, such as fish rescue, restocking and fish fauna monitoring, for power plants, city governments and companies. The site keeps the two audiences apart: farmers find the species in the catalog and open a WhatsApp chat with the species already written; power plants, city governments and consultancies describe their needs in a technical proposal form.",
+      pt: "Site institucional de uma empresa de piscicultura e serviços ambientais, com um catálogo de 36 espécies, filtros de pesquisa e canais de contato para pedir serviços e cotações. A empresa produz alevinos e juvenis e faz salvamento, repovoamento e monitoramento de peixes para usinas, prefeituras e empresas.",
+      en: "Company website for a fish farming and environmental services business, with a catalog of 36 species, search filters and contact channels for requesting services and quotes. The company raises fingerlings and juvenile fish and carries out fish rescue, restocking and monitoring for power plants, city governments and companies.",
     },
     accent: "#0ea5e9",
-    year: 2026,
+    category: "client",
+    period: { pt: "Dez 2026", en: "Dec 2026" },
     status: "completed",
     visibility: "public",
     featured: true,
-    order: 1,
+    order: 6,
     privateSource: true,
     context: {
-      pt: "Projeto freelance de 2026 para uma empresa de piscicultura e serviços ambientais. O novo site substitui o antigo, e os endereços antigos redirecionam para as páginas novas. Nas capturas abaixo, telefones, e-mail e endereço da empresa estão desfocados.",
-      en: "A 2026 freelance project for a fish farming and environmental services company. The new site replaces the old one, and the old addresses redirect to the new pages. In the captures below, the company's phone numbers, e-mail and address are blurred.",
+      pt: "Projeto para uma empresa de piscicultura e serviços ambientais, em 2026. O novo site substitui o antigo, e os endereços antigos redirecionam para as páginas novas. Nas capturas abaixo, telefones, e-mail e endereço da empresa estão desfocados.",
+      en: "A 2026 project for a fish farming and environmental services company. The new site replaces the old one, and the old addresses redirect to the new pages. In the captures below, the company's phone numbers, email and address are blurred.",
     },
-    role: {
-      pt: "Conduzi o projeto como freelancer: organizei com a empresa o conteúdo e as fotos, escrevi as especificações de cada etapa, integrei e revisei o código, validei as páginas com testes automatizados e no navegador e preparei a homologação para a direção da empresa.",
-      en: "I ran the project as a freelancer: I gathered the content and photos with the company, wrote the specification for each stage, integrated and reviewed the code, validated the pages with automated tests and in the browser, and prepared the acceptance review for the company's management.",
+    objective: {
+      pt: "Dar a cada público um caminho direto: o produtor encontra a espécie e pede a cotação pelo WhatsApp; usinas, prefeituras e consultorias descrevem a demanda em um pedido de proposta técnica.",
+      en: "Give each audience a direct path: farmers find the species and ask for a quote over WhatsApp; power plants, city governments and consultancies describe their needs in a technical proposal request.",
+    },
+    contribution: {
+      description: {
+        pt: "Participei do desenvolvimento do site. Ajudei a definir os requisitos de busca e filtragem do catálogo de 36 espécies e o fluxo para pedir uma cotação pelo WhatsApp com a espécie selecionada, e participei da revisão e da validação das páginas antes da entrega.",
+        en: "I took part in building the website. I helped define the search and filtering requirements for the 36-species catalog and the flow for requesting a quote over WhatsApp with the selected species, and I took part in reviewing and validating the pages before delivery.",
+      },
+    },
+    challenges: {
+      pt: [
+        "Atender no mesmo site dois públicos com necessidades diferentes, sem misturar as jornadas.",
+        "Mostrar todas as espécies antes de a empresa ter fotos próprias de cada uma: 10 aparecem com ilustração identificada até a empresa enviar as fotos.",
+      ],
+      en: [
+        "Serving two audiences with different needs on one site without mixing their journeys.",
+        "Showing every species before the company had its own photo of each one: 10 appear with a labeled illustration until the company sends the photos.",
+      ],
+    },
+    learnings: {
+      pt: "Partir das perguntas de cada público para definir busca, filtros e formulários, e conferir cada jornada no navegador antes da entrega.",
+      en: "Starting from each audience's questions to define search, filters and forms, and checking every journey in the browser before delivery.",
     },
     problem: {
       pt: "Apresentar duas frentes de negócio num mesmo site sem misturar os públicos: o produtor quer saber se há a espécie e como pedir; a usina ou a prefeitura precisa de segurança técnica e de um canal para descrever a demanda.",
@@ -189,23 +210,44 @@ export const projects: Project[] = [
       en: "Website for a vehicle dealership with a filterable inventory, a page per vehicle with a photo gallery and a panel where the store adds, publishes and marks vehicles as sold.",
     },
     description: {
-      pt: "A LP Veículos vende carros, SUVs, picapes, motos e embarcações. O site mostra o estoque com filtros, uma página por veículo com galeria, ficha técnica e opcionais, e leva o contato para o WhatsApp da loja com os dados do veículo na mensagem: não há venda online. Um painel administrativo permite que a própria loja cadastre veículos, envie e ordene as fotos, publique e marque como vendido.",
-      en: "LP Veículos sells cars, SUVs, pickups, motorcycles and watercraft. The site shows the inventory with filters, a page per vehicle with a gallery, specs and options, and sends contact to the store's WhatsApp with the vehicle details in the message: there is no online sale. An admin panel lets the store itself add vehicles, upload and order photos, publish them and mark them as sold.",
+      pt: "Plataforma para apresentar o estoque de uma revenda de carros, SUVs, picapes, motos e embarcações. O site mostra o estoque com filtros e uma página por veículo com galeria, ficha técnica e opcionais, e leva o contato para o WhatsApp da loja com os dados do veículo na mensagem: não há venda online. Um painel permite que a própria loja cadastre veículos, organize as fotos e marque anúncios como vendidos.",
+      en: "A platform that presents the inventory of a dealership selling cars, SUVs, pickups, motorcycles and watercraft. The site shows the inventory with filters and a page per vehicle with a gallery, specs and options, and sends contact to the store's WhatsApp with the vehicle details in the message: there is no online sale. A dashboard lets the store itself add vehicles, arrange photos and mark listings as sold.",
     },
     accent: "#ef4444",
-    year: 2026,
+    category: "client",
+    period: { pt: "Ago 2026", en: "Aug 2026" },
     status: "completed",
     visibility: "public",
     featured: true,
-    order: 2,
+    order: 5,
     privateSource: true,
     context: {
-      pt: "Projeto freelance de 2026 para uma revenda de veículos. As capturas vêm de uma cópia local do sistema, com veículos do estoque da loja; o nome e o telefone do proprietário ficaram de fora.",
-      en: "A 2026 freelance project for a vehicle dealership. The captures come from a local copy of the system, with vehicles from the store's inventory; the owner's name and phone number were left out.",
+      pt: "Projeto para uma revenda de veículos, em 2026. As capturas vêm de uma cópia local do sistema, com veículos do estoque da loja; o nome e o telefone do proprietário ficaram de fora.",
+      en: "A 2026 project for a vehicle dealership. The captures come from a local copy of the system, with vehicles from the store's inventory; the owner's name and phone number were left out.",
     },
-    role: {
-      pt: "Conduzi o projeto como freelancer: levantei com a loja o que o site e o painel precisavam fazer, escrevi as especificações de cada etapa, integrei e revisei o código, validei os fluxos com testes automatizados e no navegador.",
-      en: "I ran the project as a freelancer: I worked out with the store what the site and the panel had to do, wrote the specification for each stage, integrated and reviewed the code, validated the flows with automated tests and in the browser.",
+    objective: {
+      pt: "Apresentar o estoque com boas fotos e dar à loja um painel simples para manter os anúncios em dia.",
+      en: "Present the inventory with good photos and give the store a simple dashboard to keep its listings up to date.",
+    },
+    contribution: {
+      description: {
+        pt: "Participei da criação da plataforma. Levantei com o vendedor como a loja atualiza o estoque, ajudei a organizar os anúncios e revisei as funcionalidades de busca, gerenciamento de veículos e contato pelo WhatsApp. No painel, verifiquei a edição de anúncios, a ordem das fotos e a marcação de veículos vendidos.",
+        en: "I took part in building the platform. I worked out with the seller how the store updates its inventory, helped organize the listings and reviewed the search, vehicle management and WhatsApp contact features. In the dashboard, I checked listing edits, photo order and marking vehicles as sold.",
+      },
+    },
+    challenges: {
+      pt: [
+        "Fotos tiradas no celular, em tamanhos e orientações diferentes, precisavam aparecer leves e na posição certa no site.",
+        "O painel tinha de ser simples o bastante para o vendedor usar sem depender de um desenvolvedor.",
+      ],
+      en: [
+        "Photos taken on a phone, in different sizes and orientations, had to load quickly and appear the right way up on the site.",
+        "The dashboard had to be simple enough for the seller to use without relying on a developer.",
+      ],
+    },
+    learnings: {
+      pt: "Transformar a rotina do vendedor em requisitos de cadastro, fotos e status de venda, e revisar cada fluxo do ponto de vista de quem usa o painel no dia a dia.",
+      en: "Turning the seller's routine into requirements for listings, photos and sale status, and reviewing each flow from the point of view of the person who uses the dashboard every day.",
     },
     problem: {
       pt: "A loja precisava mostrar o estoque com boas fotos e manter os anúncios em dia sem depender de um desenvolvedor a cada veículo que entra ou é vendido.",
@@ -308,24 +350,39 @@ export const projects: Project[] = [
   },
   {
     slug: "fluxo",
-    title: { pt: "Fluxo", en: "Fluxo" },
+    title: { pt: "Fluxo: Gestão financeira pessoal", en: "Fluxo: Personal finance management" },
     summary: {
-      pt: "Aplicação full stack de finanças pessoais: contas, lançamentos, orçamentos por categoria e fluxo de caixa mês a mês.",
-      en: "Full-stack personal finance app: accounts, transactions, per-category budgets and month-by-month cash flow.",
+      pt: "Aplicação de finanças pessoais: contas, lançamentos, orçamentos por categoria e fluxo de caixa mês a mês.",
+      en: "Personal finance app: accounts, transactions, per-category budgets and month-by-month cash flow.",
     },
     description: {
-      pt: "Aplicação full-stack de finanças pessoais construída como monorepo (Next.js + NestJS): dashboard com gráficos de fluxo de caixa, lançamentos, orçamentos por categoria, múltiplas contas e exportação, tudo navegável por mês.",
-      en: "Full-stack personal finance app built as a monorepo (Next.js + NestJS): cash-flow dashboard with charts, transactions, per-category budgets, multiple accounts and export, all navigable by month.",
+      pt: "Aplicação de finanças pessoais com dashboard de fluxo de caixa, lançamentos, orçamentos por categoria, várias contas e exportação, tudo navegável por mês. O código fica em um monorepo, com o front-end em Next.js e a API em NestJS.",
+      en: "A personal finance app with a cash-flow dashboard, transactions, per-category budgets, multiple accounts and export, all navigable by month. The code lives in a monorepo, with a Next.js front end and a NestJS API.",
     },
     accent: "#10b981",
-    year: 2026,
+    category: "personal",
+    period: { pt: "2026", en: "2026" },
     status: "completed",
     visibility: "public",
     featured: true,
-    order: 3,
+    order: 8,
+    context: {
+      pt: "Projeto pessoal de 2026, feito fora da faculdade. O repositório é público.",
+      en: "A 2026 personal project, done outside university. The repository is public.",
+    },
     problem: {
-      pt: "Construir um controle financeiro completo e escalável (dashboard, lançamentos, orçamentos e contas), mantendo a lógica de negócio independente de framework e o código sustentável para evoluir por módulos.",
-      en: "Build a complete, scalable finance manager (dashboard, transactions, budgets and accounts) while keeping business logic framework-independent and the codebase maintainable to grow module by module.",
+      pt: "Receitas, despesas e orçamentos de várias contas ficam espalhados entre extratos e planilhas, e fica difícil ver quanto sobra em cada mês.",
+      en: "Income, expenses and budgets across several accounts end up scattered between statements and spreadsheets, which makes it hard to see what is left each month.",
+    },
+    objective: {
+      pt: "Reunir contas, lançamentos e orçamentos em uma aplicação e mostrar o fluxo de caixa mês a mês.",
+      en: "Bring accounts, transactions and budgets into one app and show cash flow month by month.",
+    },
+    contribution: {
+      description: {
+        pt: "Defini o escopo e as funcionalidades, revisei o código de cada módulo e validei o funcionamento no navegador e com os testes automatizados que rodam no CI.",
+        en: "I defined the scope and the features, reviewed the code of each module and validated the app in the browser and through the automated tests that run in CI.",
+      },
     },
     solution: {
       pt: "Monorepo com Turborepo separando frontend (Next.js 16, React 19, Tailwind) e backend (NestJS, Prisma, SQLite), organizado com Clean Architecture e DDD: camada de domínio isolada, casos de uso como unidades de primeira classe e repositórios com inversão de dependência.",
@@ -357,8 +414,8 @@ export const projects: Project[] = [
       ],
     },
     learnings: {
-      pt: "Clean Architecture e DDD na prática, organização de um monorepo com Turborepo, integração front-end/back-end tipada de ponta a ponta e modelagem de um domínio financeiro com contas, categorias e orçamentos.",
-      en: "Clean Architecture and DDD in practice, structuring a Turborepo monorepo, end-to-end typed front-end/back-end integration and modeling a financial domain with accounts, categories and budgets.",
+      pt: "Ler e revisar um código organizado em camadas, separar as regras de negócio da interface e acompanhar cada mudança pelos testes e pelo CI.",
+      en: "Reading and reviewing code organized in layers, keeping business rules apart from the interface, and following every change through the tests and CI.",
     },
     nextSteps: {
       pt: [
@@ -470,30 +527,59 @@ export const projects: Project[] = [
   },
   {
     slug: "demandatrack",
-    title: { pt: "DemandaTrack", en: "DemandaTrack" },
+    title: { pt: "DemandaTrack: Gestão de demandas", en: "DemandaTrack: Request tracking" },
     summary: {
-      pt: "Sistema web, feito em equipe, para registrar e acompanhar demandas de desenvolvimento, com comentários, histórico e permissões por perfil.",
-      en: "Team-built web system for logging and tracking development requests, with comments, history and role-based permissions.",
+      pt: "Sistema web feito em equipe para registrar e acompanhar demandas de desenvolvimento, com comentários, histórico e permissões por perfil.",
+      en: "Team-built web system for logging and tracking software development requests, with comments, history and role-based permissions.",
     },
     description: {
-      pt: "Sistema web de acompanhamento de demandas de desenvolvimento, criado em equipe no Projeto Integrador II da PUC-Campinas, com Node.js, TypeScript, Express, SQL, HTML, CSS e JavaScript.",
-      en: "Web system for tracking development requests, built as a team for Integrative Project II at PUC-Campinas, with Node.js, TypeScript, Express, SQL, HTML, CSS and JavaScript.",
+      pt: "Projeto acadêmico desenvolvido em uma equipe de cinco estudantes para gerenciar demandas de desenvolvimento. A aplicação registra cada demanda, aceita comentários e edições e guarda o histórico das alterações.",
+      en: "An academic project built by a team of five students to manage software development requests. The application records each request, takes comments and edits, and keeps a history of the changes.",
     },
     accent: "#3b82f6",
-    year: 2026,
-    // Aug–Dec 2026 per the résumé: still running at the time of writing.
-    status: "in-progress",
+    category: "academic",
+    period: { pt: "Ago a dez 2026", en: "Aug to Dec 2026" },
+    // A 6th-semester project; the owner reports the semester as completed.
+    status: "completed",
     visibility: "public",
-    featured: false,
-    order: 6,
+    featured: true,
+    order: 1,
     context: {
-      pt: "Projeto Integrador II, Engenharia de Software na PUC-Campinas, de agosto a dezembro de 2026. Trabalho em equipe organizado em branches, pull requests e GitHub Projects.",
-      en: "Integrative Project II, Software Engineering at PUC-Campinas, August to December 2026. Teamwork organized through branches, pull requests and GitHub Projects.",
+      pt: "Projeto Integrador II do curso de Engenharia de Software da PUC-Campinas, de agosto a dezembro de 2026. A equipe organizou o trabalho em branches, pull requests e GitHub Projects.",
+      en: "Integrative Project II of the Software Engineering degree at PUC-Campinas, August to December 2026. The team organized the work through branches, pull requests and GitHub Projects.",
+    },
+    problem: {
+      pt: "Sem um registro único, fica difícil saber em que situação está cada demanda de desenvolvimento, quem pode alterá-la e o que mudou desde a abertura.",
+      en: "Without a single record, it is hard to tell where each development request stands, who may change it and what has changed since it was opened.",
+    },
+    objective: {
+      pt: "Registrar as demandas em um só sistema e acompanhar cada uma com comentários, regras de status, permissões por perfil e histórico.",
+      en: "Record requests in one system and follow each one with comments, status rules, role-based permissions and history.",
+    },
+    features: {
+      pt: [
+        "Cadastro e consulta de demandas",
+        "Comentários em cada demanda",
+        "Edição com regras de status e permissões por perfil",
+        "Histórico automático das alterações",
+        "Validação de prazo com uma API de feriados",
+      ],
+      en: [
+        "Creating and viewing requests",
+        "Comments on each request",
+        "Editing with status rules and role-based permissions",
+        "An automatic history of changes",
+        "Deadline validation against a holidays API",
+      ],
+    },
+    learnings: {
+      pt: "Trabalho em equipe com branches e pull requests, e como uma API REST confere permissões e regras de status antes de gravar uma alteração.",
+      en: "Teamwork with branches and pull requests, and how a REST API checks permissions and status rules before saving a change.",
     },
     contribution: {
       description: {
-        pt: "Desenvolvi as rotas de detalhes, comentários e edição de demandas (GET e PATCH /demandas/:id), com permissões por perfil, regras de status e histórico automático no Oracle. Também implementei a validação de prazo com uma API externa de feriados e contribuí nas telas de login e cadastro.",
-        en: "I built the routes for request details, comments and editing (GET and PATCH /demandas/:id), with role-based permissions, status rules and automatic history in Oracle. I also implemented deadline validation using an external holidays API and contributed to the login and sign-up screens.",
+        pt: "Minha participação incluiu as rotas de consulta, comentários e edição de demandas (GET e PATCH /demandas/:id) e ajustes nas telas de login e cadastro. Os pull requests abaixo mostram essas alterações.",
+        en: "My part included the routes for viewing, commenting on and editing requests (GET and PATCH /demandas/:id), plus changes to the login and sign-up screens. The pull requests below show that work.",
       },
       links: [
         {
@@ -577,26 +663,45 @@ export const projects: Project[] = [
   {
     slug: "geoespacial",
     title: {
-      pt: "Plataforma de Análise Geoespacial e Geoestatística",
-      en: "Geospatial and Geostatistical Analysis Platform",
+      pt: "Projeto Aldino: Análise geoespacial",
+      en: "Aldino Project: Geospatial analysis",
     },
     summary: {
-      pt: "Plataforma em Python que processa dados georreferenciados, aplica estatística espacial e interpolação e gera mais de 50 visualizações e relatórios técnicos em PDF.",
-      en: "Python platform that processes georeferenced data, applies spatial statistics and interpolation, and produces 50+ visualizations and technical PDF reports.",
+      pt: "Aplicação em Python que verifica planilhas de pontos georreferenciados, aplica estatística espacial e interpolação e gera mapas e relatórios técnicos em PDF.",
+      en: "Python application that checks spreadsheets of georeferenced points, applies spatial statistics and interpolation, and produces maps and technical PDF reports.",
     },
     description: {
-      pt: "Solução para processamento, análise estatística espacial, interpolação geográfica, visualização de dados e geração automatizada de relatórios técnicos. O usuário envia uma planilha de pontos georreferenciados (Excel ou CSV) e confirma as colunas; o sistema valida a base, calcula a estatística espacial, interpola superfícies, compara os métodos por validação cruzada e gera mais de 50 visualizações analíticas e um relatório técnico em PDF.",
-      en: "A solution for processing, spatial statistical analysis, geographic interpolation, data visualization and automated technical reporting. The user uploads a spreadsheet of georeferenced points (Excel or CSV) and confirms the columns; the system validates the dataset, computes the spatial statistics, interpolates surfaces, compares the methods by cross-validation and produces 50+ analytical visualizations and a technical PDF report.",
+      pt: "Aplicação para análise de dados urbanos georreferenciados. O usuário envia uma planilha de pontos (Excel ou CSV) e confirma as colunas; a aplicação verifica a base, calcula a estatística espacial, interpola superfícies, compara os métodos por validação cruzada e gera mais de 50 visualizações e um relatório técnico em PDF.",
+      en: "An application for analyzing georeferenced urban data. The user uploads a spreadsheet of points (Excel or CSV) and confirms the columns; the application checks the dataset, computes the spatial statistics, interpolates surfaces, compares the methods by cross-validation and produces 50+ visualizations and a technical PDF report.",
     },
     accent: "#8b5cf6",
-    year: 2025,
+    category: "client",
+    period: { pt: "Fev a mar 2025", en: "Feb to Mar 2025" },
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 4,
-    role: {
-      pt: "Desenvolvi o sistema em trabalho remoto: importação e validação dos dados, motor de análise, API e geração dos relatórios.",
-      en: "I built the system, working remotely: data import and validation, the analysis engine, the API and report generation.",
+    order: 7,
+    context: {
+      pt: "Projeto para cliente, em trabalho remoto, de fevereiro a março de 2025. As capturas usam uma base de demonstração sintética, sem dados do cliente.",
+      en: "A client project, done remotely, from February to March 2025. The captures use a synthetic demo dataset, with no client data.",
+    },
+    objective: {
+      pt: "Gerar diagnósticos espaciais e relatórios técnicos reproduzíveis a partir de uma planilha, depois de confirmar que os dados de entrada são válidos.",
+      en: "Produce reproducible spatial diagnostics and technical reports from a spreadsheet, after confirming that the input data is valid.",
+    },
+    contribution: {
+      description: {
+        pt: "Participei da revisão das regras que a aplicação em Python usa para identificar duplicidades e coordenadas inválidas nas planilhas antes de gerar mapas e relatórios em PDF.",
+        en: "I helped review the rules the Python application uses to flag duplicate entries and invalid coordinates in spreadsheets before it produces maps and PDF reports.",
+      },
+    },
+    challenges: {
+      pt: [
+        "Planilhas reais chegam com linhas duplicadas, pontos coincidentes, coordenadas inválidas e valores ausentes, que precisam ser apontados antes de qualquer cálculo.",
+      ],
+      en: [
+        "Real spreadsheets arrive with duplicate rows, coincident points, invalid coordinates and missing values, which have to be flagged before any calculation.",
+      ],
     },
     problem: {
       pt: "Transformar bases de pontos georreferenciados com várias variáveis em diagnósticos espaciais confiáveis, com estatística espacial e resultados reproduzíveis em relatório técnico.",
@@ -631,8 +736,8 @@ export const projects: Project[] = [
       ],
     },
     learnings: {
-      pt: "Estatística espacial aplicada, interpolação geográfica, automação de relatórios e a prática de um projeto real: prazos, comunicação com cliente e entrega remota.",
-      en: "Applied spatial statistics, geographic interpolation, report automation and the practice of a real project: deadlines, client communication and remote delivery.",
+      pt: "Como regras de validação de dados evitam resultados errados mais adiante na análise, e a rotina de um projeto remoto para cliente: prazos e comunicação.",
+      en: "How data validation rules prevent wrong results further down the analysis, and the routine of a remote client project: deadlines and communication.",
     },
     technologies: [
       "Python",
@@ -771,41 +876,62 @@ export const projects: Project[] = [
   },
   {
     slug: "fut360",
-    title: { pt: "Fut360", en: "Fut360" },
+    title: { pt: "Fut360: Gestão de clube de futebol", en: "Fut360: Soccer club management" },
     summary: {
-      pt: "Gestão de clube de futebol que reúne atletas, desempenho em treinos, calendário de jogos e finanças.",
-      en: "Football club management that brings together athletes, training performance, the match calendar and finances.",
+      pt: "Sistema web feito em equipe para a gestão de um clube de futebol: atletas, treinos, calendário de jogos, finanças e relatórios em PDF.",
+      en: "Team-built web system for managing a soccer club: athletes, training, the match calendar, finances and PDF reports.",
     },
     description: {
-      pt: "Sistema web de gestão de um clube de futebol, desenvolvido em equipe no Projeto Integrador da PUC-Campinas: atletas, desempenho em treinos, calendário de eventos, finanças e relatórios em PDF.",
-      en: "A web system for managing a football club, built as a team for the Integrative Project at PUC-Campinas: athletes, training performance, the event calendar, finances and PDF reports.",
+      pt: "Sistema acadêmico desenvolvido em equipe para a gestão de um clube de futebol. Reúne atletas, desempenho em treinos, calendário de eventos, finanças e relatórios em PDF.",
+      en: "An academic system built as a team for managing a soccer club. It brings together athletes, training performance, the event calendar, finances and PDF reports.",
     },
     accent: "#f59e0b",
-    year: 2025,
+    category: "academic",
+    period: { pt: "2025", en: "2025" },
     status: "completed",
     visibility: "public",
-    featured: false,
-    order: 7,
+    featured: true,
+    order: 2,
     context: {
-      pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
-      en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
+      pt: "Projeto Integrador em equipe do curso de Engenharia de Software da PUC-Campinas, em 2025. O repositório da equipe é privado.",
+      en: "A team Integrative Project in the Software Engineering degree at PUC-Campinas, in 2025. The team's repository is private.",
     },
     problem: {
-      pt: "Centralizar a gestão de um clube de futebol (atletas, jogos, finanças e relatórios), que antes era feita de forma manual e descentralizada, garantindo consistência dos dados entre os módulos.",
-      en: "Centralize the management of a football club (athletes, matches, finances and reports), previously handled manually and in silos, while keeping data consistent across modules.",
+      pt: "Centralizar a gestão de um clube de futebol, com atletas, jogos, finanças e relatórios, mantendo os dados consistentes entre os módulos.",
+      en: "Centralize the management of a soccer club, with athletes, matches, finances and reports, while keeping data consistent across modules.",
+    },
+    objective: {
+      pt: "Reunir em um só sistema o elenco, os treinos, o calendário e as finanças do clube, com relatórios que a equipe possa filtrar e exportar.",
+      en: "Bring the squad, training, calendar and finances of the club into one system, with reports the staff can filter and export.",
     },
     solution: {
       pt: "Aplicação web em Java 21 com Spring Boot: páginas em Thymeleaf com JavaScript, persistência em MySQL com Spring Data JPA e módulos de dashboard, atletas e desempenho em treinos, calendário de eventos, financeiro e relatórios exportados em PDF com iText.",
       en: "A Java 21 web application with Spring Boot: Thymeleaf pages with JavaScript, MySQL persistence through Spring Data JPA, and modules for the dashboard, athletes and training performance, the event calendar, finances and reports exported to PDF with iText.",
     },
+    features: {
+      pt: [
+        "Elenco com busca e filtros por categoria e posição",
+        "Desempenho de cada atleta nos treinos",
+        "Calendário de jogos, treinos e reuniões",
+        "Controle financeiro com receitas, despesas e histórico",
+        "Relatórios com filtros por data e categoria, exportados em PDF",
+      ],
+      en: [
+        "A squad list with search and filters by category and position",
+        "Each athlete's training performance",
+        "A calendar of matches, training sessions and meetings",
+        "Finances with income, expenses and history",
+        "Reports filtered by date and category, exported to PDF",
+      ],
+    },
     learnings: {
-      pt: "Modelagem relacional, arquitetura em camadas com Spring Boot (controllers, services e repositories com JPA) e trabalho em equipe com branches de funcionalidade e merges em um projeto de ciclo completo.",
-      en: "Relational modeling, a layered Spring Boot architecture (controllers, services and JPA repositories) and teamwork with feature branches and merges on a full-cycle project.",
+      pt: "Consultas SQL com filtros combinados, geração de PDF a partir dos dados do banco e trabalho em equipe com branches de funcionalidade e merges.",
+      en: "SQL queries with combined filters, generating PDFs from database records, and teamwork with feature branches and merges.",
     },
     contribution: {
       description: {
-        pt: "Implementei relatórios de gestão esportiva com filtros por data e categoria e geração de PDF em Java e Spring Boot. Integrei as consultas ao banco de dados e desenvolvi a tela de relatórios para consultar e exportar os resultados.",
-        en: "I implemented sports management reports with date and category filters and PDF generation using Java and Spring Boot. I integrated the database queries and built the reporting screen for viewing and exporting the results.",
+        pt: "Trabalhei na implementação dos filtros e da geração de relatórios em PDF, com Java e MySQL, para que a equipe do clube pudesse escolher quais registros entram em cada relatório.",
+        en: "I worked on the filters and the PDF report generation, using Java and MySQL, so club staff could choose which records go into each report.",
       },
     },
     technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "Thymeleaf", "MySQL", "iText", "JavaScript", "Maven"],
@@ -869,29 +995,34 @@ export const projects: Project[] = [
   },
   {
     slug: "registro-riscos",
-    title: { pt: "Registro de Riscos", en: "Risk Reporter" },
+    title: { pt: "Registro de Riscos: Aplicativo Android", en: "Risk Reporter: Android app" },
     summary: {
-      pt: "App Android em Kotlin para registrar riscos urbanos com foto e localização e acompanhar o status de cada ocorrência.",
-      en: "Kotlin Android app for reporting urban risks with photo and location and tracking each report's status.",
+      pt: "Aplicativo Android feito em equipe para registrar riscos urbanos com foto e localização e acompanhar o status de cada ocorrência.",
+      en: "Team-built Android app for reporting urban risks with a photo and location and tracking each report's status.",
     },
     description: {
-      pt: "Aplicativo Android nativo em Kotlin para reporte de riscos urbanos com localização, desenvolvido em equipe como Projeto Integrador na PUC Campinas. O usuário registra ocorrências com tipo, descrição, foto e localização e acompanha o status de cada uma no histórico.",
-      en: "Native Android app built in Kotlin for reporting urban risks with location, developed as a team Integrative Project at PUC Campinas. Users register occurrences with type, description, photo and location, and track each report's status in the history.",
+      pt: "Aplicativo Android para registrar riscos urbanos com localização, desenvolvido em equipe como Projeto Integrador na PUC-Campinas. O usuário registra ocorrências com tipo, descrição, foto e localização e acompanha o status de cada uma no histórico.",
+      en: "An Android app for reporting urban risks with location, built as a team Integrative Project at PUC-Campinas. Users report occurrences with a type, description, photo and location, and track each report's status in the history.",
     },
     accent: "#f43f5e",
-    year: 2025,
+    category: "academic",
+    period: { pt: "2025", en: "2025" },
     status: "completed",
     visibility: "public",
     featured: false,
-    order: 9,
+    order: 4,
     context: {
-      pt: "Projeto Integrador em equipe, Engenharia de Software na PUC-Campinas.",
-      en: "Team Integrative Project, Software Engineering at PUC-Campinas.",
+      pt: "Projeto Integrador em equipe do curso de Engenharia de Software da PUC-Campinas, em 2025.",
+      en: "A team Integrative Project in the Software Engineering degree at PUC-Campinas, in 2025.",
+    },
+    objective: {
+      pt: "Permitir que qualquer pessoa registre um risco com foto e localização e acompanhe o status da ocorrência.",
+      en: "Let anyone report a risk with a photo and location and follow the status of the report.",
     },
     contribution: {
       description: {
-        pt: "Desenvolvi a tela de login em Kotlin com Firebase Authentication (layout e Activity) e passei o usuário autenticado para a tela de registro de risco.",
-        en: "I built the Kotlin login screen with Firebase Authentication (layout and Activity) and passed the signed-in user on to the risk report screen.",
+        pt: "Trabalhei na tela de login do aplicativo, com Firebase Authentication, e na passagem do usuário autenticado para a tela de registro de risco.",
+        en: "I worked on the app's login screen, with Firebase Authentication, and on passing the signed-in user on to the risk report screen.",
       },
       links: [
         {
@@ -901,16 +1032,16 @@ export const projects: Project[] = [
       ],
     },
     problem: {
-      pt: "Permitir que qualquer pessoa reporte riscos de forma rápida, com foto, localização e descrição, mantendo os dados sincronizados em tempo real entre os usuários e o status de cada ocorrência sempre atualizado.",
-      en: "Let anyone report risks quickly, with photo, location and description, while keeping data synchronized in real time across users and each report's status always up to date.",
+      pt: "Um risco urbano visto na rua precisa ser registrado rápido, com foto, localização e descrição, e quem registrou precisa saber depois em que situação a ocorrência está.",
+      en: "An urban risk spotted on the street needs to be reported quickly, with a photo, location and description, and the person who reported it needs to know its status later.",
     },
     solution: {
-      pt: "App Android nativo em Kotlin com ViewBinding, integrado ao Firebase: autenticação de usuários (Auth), sincronização das ocorrências em tempo real (Realtime Database), upload de fotos (Storage) e captura de localização via Google Play Services.",
-      en: "Native Android app in Kotlin with ViewBinding, integrated with Firebase: user authentication (Auth), real-time report synchronization (Realtime Database), photo uploads (Storage) and location capture via Google Play Services.",
+      pt: "Aplicativo Android nativo em Kotlin, integrado ao Firebase: autenticação de usuários (Auth), sincronização das ocorrências em tempo real (Realtime Database), envio de fotos (Storage) e captura de localização pelo Google Play Services.",
+      en: "A native Android app in Kotlin, integrated with Firebase: user authentication (Auth), real-time report sync (Realtime Database), photo uploads (Storage) and location capture through Google Play Services.",
     },
     learnings: {
-      pt: "Desenvolvimento Android nativo com Kotlin, integração de múltiplos serviços Firebase, uso de APIs de localização e colaboração em equipe com Git em um projeto de ciclo completo.",
-      en: "Native Android development with Kotlin, integrating multiple Firebase services, working with location APIs and team collaboration with Git on a full-cycle project.",
+      pt: "Trabalho em equipe com Git em um aplicativo Android e o primeiro contato com autenticação e banco de dados em tempo real no Firebase.",
+      en: "Teamwork with Git on an Android app, and a first contact with authentication and a real-time database in Firebase.",
     },
     technologies: [
       "Kotlin",
@@ -963,24 +1094,39 @@ export const projects: Project[] = [
   },
   {
     slug: "biblioteca-java",
-    title: { pt: "Sistema de Biblioteca", en: "Library System" },
+    title: { pt: "Biblioteca Java: Acervo e empréstimos", en: "Biblioteca Java: Catalog and loans" },
     summary: {
-      pt: "Gestão de acervo e empréstimos em Java 17 e MySQL. O modelo de domínio, a conexão JDBC e o banco estão prontos.",
-      en: "Catalog and loan management in Java 17 and MySQL. The domain model, the JDBC connection and the database are done.",
+      pt: "Sistema de console em Java e MySQL para gerenciar acervo, membros e empréstimos. O modelo de domínio, a conexão JDBC e o banco estão prontos.",
+      en: "Console system in Java and MySQL for managing a catalog, members and loans. The domain model, the JDBC connection and the database are done.",
     },
     description: {
-      pt: "Sistema de gerenciamento de biblioteca em Java 17, em desenvolvimento. Já tem o modelo de domínio, a conexão com o MySQL via JDBC puro e os scripts do banco. Os DAOs, os serviços e o menu de console são as próximas etapas.",
-      en: "A library management system in Java 17, under development. It already has the domain model, the MySQL connection through plain JDBC and the database scripts. The DAOs, the services and the console menu come next.",
+      pt: "Sistema de gerenciamento de biblioteca em Java 17, em desenvolvimento. Já tem o modelo de domínio, a conexão com o MySQL via JDBC e os scripts do banco. Os DAOs, os serviços e o menu de console são as próximas etapas.",
+      en: "A library management system in Java 17, under development. It already has the domain model, the MySQL connection through JDBC and the database scripts. The DAOs, the services and the console menu come next.",
     },
     accent: "#06b6d4",
-    year: 2026,
+    category: "academic",
+    period: { pt: "2026", en: "2026" },
     status: "in-progress",
     visibility: "public",
     featured: false,
-    order: 8,
+    order: 3,
+    context: {
+      pt: "Projeto individual de estudo da graduação, entregue camada por camada, para praticar programação orientada a objetos e acesso a banco de dados sem framework.",
+      en: "An individual study project from my degree, delivered one layer at a time, to practice object-oriented programming and database access without a framework.",
+    },
     problem: {
-      pt: "Construir um sistema completo e seguro sem framework, modelando um domínio real (funcionários, membros, acervo e empréstimos) e falando direto com o banco via JDBC, com regras de negócio e controle de acesso por perfil.",
-      en: "Build a complete, secure system without a framework, modeling a real domain (staff, members, catalog and loans) and talking directly to the database via JDBC, with business rules and role-based access control.",
+      pt: "Modelar um domínio com funcionários, membros, acervo e empréstimos e falar direto com o banco via JDBC, com regras de prazo, multa e permissões por perfil.",
+      en: "Model a domain with staff, members, a catalog and loans, and talk directly to the database through JDBC, with due-date, fine and role-permission rules.",
+    },
+    objective: {
+      pt: "Aplicar herança, polimorfismo, encapsulamento e abstração em um sistema completo, com persistência em MySQL.",
+      en: "Apply inheritance, polymorphism, encapsulation and abstraction in a complete system, with MySQL persistence.",
+    },
+    contribution: {
+      description: {
+        pt: "Projeto individual. Até aqui, fiz a estrutura do projeto com Maven, as entidades com herança e polimorfismo, os scripts do banco MySQL e a classe de conexão JDBC.",
+        en: "An individual project. So far, I have set up the Maven project, the entities with inheritance and polymorphism, the MySQL database scripts and the JDBC connection class.",
+      },
     },
     solution: {
       pt: "Arquitetura em camadas planejada como MVC + DAO e entregue camada por camada. A primeira está pronta: modelo de domínio com herança e polimorfismo (Pessoa → Funcionário → perfis; Membro), regras de prazo e multa por atraso em Emprestimo.java, conexão JDBC com configuração externa e o banco MySQL em schema.sql, com dados de exemplo em seed.sql.",
@@ -1061,21 +1207,36 @@ export const projects: Project[] = [
     // Replaces RPG Adventure. Every fact below comes from the repository's
     // README (github.com/henriquepella/aurora-assistente, 2026).
     slug: "aurora-assistente",
-    title: { pt: "Assistente Aurora", en: "Aurora Assistant" },
+    title: { pt: "Aurora: Assistente de consulta a documentos", en: "Aurora: Document question assistant" },
     summary: {
       pt: "Assistente que encaminha cada pergunta a um agente especializado e responde só com base em documentos, mostrando as fontes usadas.",
       en: "Assistant that routes each question to a specialized agent and answers only from documents, showing the sources it used.",
     },
     description: {
-      pt: "Aplicação web em que um orquestrador identifica o domínio de cada pergunta e a encaminha para um de três agentes, Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o domínio usado e as fontes consultadas. Todas as bases são sintéticas e descrevem uma empresa fictícia.",
-      en: "A web app where an orchestrator identifies the domain of each question and routes it to one of three agents, Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the domain used and the sources consulted. Every base is synthetic and describes a fictional company.",
+      pt: "Aplicação web em que um orquestrador identifica o assunto de cada pergunta e a encaminha para um de três agentes: Financeiro, Informações Internas ou Ouvidoria. As respostas vêm somente das bases de conhecimento e mostram o assunto identificado e as fontes consultadas.",
+      en: "A web app where an orchestrator identifies the subject of each question and routes it to one of three agents: Financial, Internal Information or Ombudsman. Answers come only from the knowledge bases and show the subject identified and the sources consulted.",
     },
     accent: "#84cc16",
-    year: 2026,
+    category: "personal",
+    period: { pt: "2026", en: "2026" },
     status: "completed",
     visibility: "public",
-    featured: false,
-    order: 5,
+    featured: true,
+    order: 9,
+    context: {
+      pt: "Projeto pessoal de 2026, com repositório público. Todas as bases de conhecimento são sintéticas e descrevem uma empresa fictícia.",
+      en: "A 2026 personal project with a public repository. Every knowledge base is synthetic and describes a fictional company.",
+    },
+    objective: {
+      pt: "Responder dúvidas internas somente com base nos documentos de cada área, mostrando as fontes de cada resposta.",
+      en: "Answer internal questions only from each department's documents, showing the sources behind every answer.",
+    },
+    contribution: {
+      description: {
+        pt: "Defini o escopo e os três agentes, revisei o código e acompanhei os testes automatizados e as avaliações de encaminhamento e de busca.",
+        en: "I defined the scope and the three agents, reviewed the code and followed the automated tests and the routing and search evaluations.",
+      },
+    },
     problem: {
       pt: "Em uma empresa, as dúvidas dos colaboradores se espalham por planilhas financeiras, políticas internas e registros de ouvidoria. Um chatbot genérico mistura essas fontes e pode inventar números, regras ou protocolos.",
       en: "In a company, employees' questions are spread across financial spreadsheets, internal policies and ombudsman records. A generic chatbot mixes those sources and can make up numbers, rules or case numbers.",
@@ -1250,9 +1411,12 @@ export const publicProjects: Project[] = projects
   .filter((project) => project.visibility === "public")
   .sort((a, b) => a.order - b.order);
 
-export const featuredProjects: Project[] = publicProjects
-  .filter((project) => project.featured)
-  .slice(0, 3);
+/** Home page: two academic, two client and two personal projects. */
+export const featuredProjects: Project[] = publicProjects.filter((project) => project.featured);
+
+export function projectsIn(category: ProjectCategory): Project[] {
+  return publicProjects.filter((project) => project.category === category);
+}
 
 export function getProject(slug: string): Project | undefined {
   return publicProjects.find((project) => project.slug === slug);

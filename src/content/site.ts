@@ -3,24 +3,22 @@ import type { Locale, Localized } from "@/types/content";
 /**
  * Canonical origin used by metadata, sitemap, robots and JSON-LD.
  * Order: explicit override → Vercel's production domain (exposed at build
- * time) → the current production URL. The previous hard-coded
- * henriquepella.vercel.app returned 404, so every canonical pointed at a
- * dead domain.
+ * time) → the custom domain.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit) return explicit.replace(/\/$/, "");
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return `https://${vercel}`;
-  return "https://portifolio-henrique-aguiar-de-souza-pellas-projects.vercel.app";
+  return "https://www.henriquepella.com.br";
 }
 
 export const siteConfig = {
   name: "Henrique Pella",
   fullName: "Henrique Aguiar de Souza Pella",
   role: {
-    pt: "Desenvolvedor de software",
-    en: "Software developer",
+    pt: "Estudante de Engenharia de Software",
+    en: "Software Engineering student",
   } satisfies Localized,
   location: {
     pt: "Campinas, SP, Brasil",

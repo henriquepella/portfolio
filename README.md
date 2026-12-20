@@ -77,7 +77,8 @@ Nenhum texto fica fixo nos componentes. Tudo está em `src/content/`:
 - **Textos da interface (PT/EN)**: `translations/pt.ts` e `translations/en.ts`. O inglês é tipado a partir do português, então uma chave faltando quebra o build.
 - **Projetos**: `projects.ts`. Passo a passo em [docs/ADDING_PROJECTS.md](docs/ADDING_PROJECTS.md).
 - **Trajetória**: `timeline.ts`
-- **Tecnologias**: `skills.ts` (espelha o currículo)
+- **Habilidades**: `skills.ts` (só o que foi estudado; as tecnologias de cada projeto ficam no estudo de caso)
+- **Currículos**: PDFs em `public/cv`, feitos à mão; substitua os arquivos mantendo os nomes
 - **Links, e-mail, currículos**: `site.ts`
 
 ## Documentação

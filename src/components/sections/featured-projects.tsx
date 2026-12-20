@@ -9,7 +9,8 @@ import type { Locale } from "@/types/content";
 
 /**
  * Second on the page, on purpose: work comes before biography. A tinted
- * band of alternating showcase rows, each in its project's color.
+ * band with two cards per row: the academic, the client and the personal
+ * pair, each card in its project's color and labelled with its category.
  */
 export function FeaturedProjects({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale).home.projects;
@@ -29,17 +30,13 @@ export function FeaturedProjects({ locale }: { locale: Locale }) {
           rule={false}
         />
 
-        <div className="mt-10 space-y-14 md:mt-14 md:space-y-20">
-          {featuredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              locale={locale}
-              layout="row"
-              reverse={index % 2 === 1}
-            />
+        <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-16 md:mt-14 md:grid-cols-2 md:gap-y-20">
+          {featuredProjects.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} locale={locale} showCategory />
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="mt-12 flex justify-end border-t border-border pt-6 md:mt-16">
           <Link

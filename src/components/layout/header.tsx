@@ -4,6 +4,7 @@ import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { NavLinks, type NavItem } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { ResumeLinks } from "@/components/shared/resume-links";
 import { navigation, siteConfig } from "@/content/site";
 import { getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
@@ -57,7 +58,10 @@ export function Header({ locale }: { locale: Locale }) {
           <ThemeToggle labels={dict.theme} />
           <MobileMenu
             items={items}
-            resume={resume}
+            resume={{
+              label: dict.resume.title,
+              links: <ResumeLinks locale={locale} className="mt-3 text-lead" />,
+            }}
             labels={{
               open: dict.nav.openMenu,
               close: dict.nav.closeMenu,

@@ -1,11 +1,13 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { expect, test } from "@playwright/test";
-import { featuredProjects, projects, publicProjects } from "@/content/projects";
+import { featuredProjects, projects, projectsIn, publicProjects } from "@/content/projects";
 import { HONEYPOT_FIELD, contactLimits, validateContact } from "@/lib/contact";
 import { getGithubProfile } from "@/lib/github";
 import { siteConfig } from "@/content/site";
-import { timeline } from "@/content/timeline";
+import { courseAreas, skillGroups } from "@/content/skills";
+import { timeline, timelineGroups } from "@/content/timeline";
+import { projectCategories } from "@/types/content";
 import { getDictionary } from "@/content/translations";
 
 // Pure logic, no browser: content invariants, the shared contact validator
@@ -30,10 +32,32 @@ test.describe("project content", () => {
     }
   });
 
-  test("drafts are hidden and the home page features three projects", () => {
+  test("drafts are hidden and the home page features two projects of each category", () => {
     expect(publicProjects.every((p) => p.visibility === "public")).toBe(true);
-    expect(featuredProjects).toHaveLength(3);
-    expect(featuredProjects.every((p) => p.featured)).toBe(true);
+    expect(featuredProjects.map((p) => p.slug)).toEqual([
+      "demandatrack",
+      "fut360",
+      "lp-veiculos",
+      "aquacultura-brasil",
+      "fluxo",
+      "aurora-assistente",
+    ]);
+    for (const category of projectCategories) {
+      expect(featuredProjects.filter((p) => p.category === category), category).toHaveLength(2);
+    }
+  });
+
+  test("every public project sits in exactly one category, each category is non-empty", () => {
+    const grouped = projectCategories.flatMap((category) => projectsIn(category));
+    expect(grouped.map((p) => p.slug).sort()).toEqual(publicProjects.map((p) => p.slug).sort());
+    for (const category of projectCategories) expect(projectsIn(category).length, category).toBeGreaterThan(0);
+  });
+
+  test("every case study says what Henrique did, separately from the stack", () => {
+    for (const p of publicProjects) {
+      expect(p.contribution.description.pt && p.contribution.description.en, p.slug).toBeTruthy();
+      expect(p.period.pt && p.period.en, `${p.slug} period`).toBeTruthy();
+    }
   });
 
   test("every referenced image exists in /public", () => {
@@ -75,24 +99,64 @@ test.describe("résumés", () => {
       const pdf = readFileSync(join("public", file)).toString("latin1");
       expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
       const uris = [...pdf.matchAll(/\/URI \(([^)]*)\)/g)].map((m) => m[1]);
-      expect(uris).toEqual(expect.arrayContaining([siteConfig.links.linkedin, siteConfig.links.github, `mailto:${siteConfig.email}`]));
-      // The owner's résumés (2026-12-15) link the portfolio home, not each project.
+      expect(uris).toEqual(expect.arrayContaining([siteConfig.links.linkedin, siteConfig.links.github]));
+      // The owner's résumés (2026-12-19) link the home and five case studies,
+      // all in the résumé's own language. Renaming a slug would break them.
       const portfolio = uris.filter((u) => u.includes("henriquepella.com.br"));
-      expect(portfolio.length).toBeGreaterThan(0);
-      for (const u of portfolio) expect(/\/en\/?$/.test(u)).toBe(locale === "en");
+      expect(portfolio).toContain(`https://www.henriquepella.com.br/${locale}`);
+      const slugs = new Set(publicProjects.map((p) => p.slug));
+      for (const u of portfolio) {
+        const path = new URL(u).pathname.split("/").filter(Boolean);
+        expect(path[0], u).toBe(locale);
+        if (path[1]) {
+          expect(path[1], u).toBe("projects");
+          expect(slugs.has(path[2]), u).toBe(true);
+        }
+      }
       expect(pdf).not.toMatch(/_vercel_share|x-vercel-protection-bypass/);
     });
   }
 });
 
+const siteText = () =>
+  JSON.stringify([projects, timeline, skillGroups, courseAreas, getDictionary("pt"), getDictionary("en"), siteConfig]);
+
 // Owner's request: no em/en dashes or spaced hyphens as punctuation in any
-// visible text, site or résumés. Hyphens inside words are fine.
+// visible text. Hyphens inside words are fine.
 test("visible text uses no dash punctuation", () => {
-  const site = JSON.stringify([projects, timeline, getDictionary("pt"), getDictionary("en"), siteConfig]);
-  const resume = readFileSync(join("resume", "content.mjs"), "utf8");
-  const dash = /.{0,30}(?:[\u2013\u2014]| - ).{0,30}/g;
-  expect(site.match(dash)).toBeNull();
-  expect(resume.match(dash)).toBeNull();
+  expect(siteText().match(/.{0,30}(?:[\u2013\u2014]| - ).{0,30}/g)).toBeNull();
+});
+
+// Henrique is available full-time since 2026-12; the old afternoon-only
+// availability must not come back anywhere, nor the freelancer title.
+test("text carries no old availability and no freelancer title", () => {
+  const text = siteText();
+  expect(text.match(/.{0,30}(?:12h|18h|12:00|18:00|noon|12 ?PM|6 ?PM|meio per[ií]odo|part-time|part time|freelanc).{0,30}/gi)).toBeNull();
+  for (const p of readdirSync("public/cv")) {
+    expect(readFileSync(join("public/cv", p)).toString("latin1"), p).not.toMatch(/12h às 18h|12 PM to 6 PM|noon to 6/);
+  }
+});
+
+test("skills list only what Henrique uses and studied, once each, in both languages", () => {
+  const items = skillGroups.flatMap((g) => g.items);
+  expect(new Set(items).size).toBe(items.length);
+  for (const locale of ["pt", "en"] as const) {
+    const learned = courseAreas.flatMap((a) => a.items.map((i) => i[locale]));
+    expect(learned.every(Boolean), locale).toBe(true);
+    expect(new Set(learned).size, locale).toBe(learned.length);
+  }
+  const removed = /^(React|Next\.js|TypeScript|Tailwind|Astro|NestJS|FastAPI|Prisma|Docker|PostgreSQL|SQLite|Oracle|Firebase|Kotlin|Spring Boot|PHP|R|Redis|GitHub Actions|Playwright|Jest|Pytest|Pandas|GeoPandas|NumPy|SciPy|PySAL|PyKrige)$/;
+  expect(items.filter((i) => removed.test(i))).toEqual([]);
+});
+
+test("timeline groups are all used and project periods match their case studies", () => {
+  expect(new Set(timeline.map((item) => item.group))).toEqual(new Set(timelineGroups));
+  for (const item of timeline.filter((i) => i.projectSlug)) {
+    const project = publicProjects.find((p) => p.slug === item.projectSlug);
+    expect(project, item.id).toBeTruthy();
+    expect(item.period, item.id).toEqual(project!.period);
+    expect(item.group, item.id).toBe(project!.category);
+  }
 });
 
 test.describe("résumés, client experience", () => {
