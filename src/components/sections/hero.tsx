@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Clock, Download, GraduationCap, Languages, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock, GraduationCap, Languages, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/shared/external-link";
 import { siteConfig } from "@/content/site";
-import { getDictionary, locales } from "@/content/translations";
+import { getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/types/content";
 
@@ -29,7 +29,6 @@ export function Hero({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const linkClass = "text-muted transition-colors hover:text-foreground";
   const facts = dict.about.facts;
-  const otherLocale = locales.find((l) => l !== locale)!;
 
   return (
     <section
@@ -109,13 +108,6 @@ export function Hero({ locale }: { locale: Locale }) {
               </a>
             </Button>
             <Button asChild variant="secondary">
-              <a href={siteConfig.cv[locale]} download>
-                <Download aria-hidden="true" />
-                {dict.hero.resumeCta}
-                <span className="text-faint">{dict.common.pdf}</span>
-              </a>
-            </Button>
-            <Button asChild variant="secondary">
               <Link href={localePath(locale, "/contact")}>
                 {dict.hero.contactCta}
                 <ArrowRight
@@ -130,17 +122,6 @@ export function Hero({ locale }: { locale: Locale }) {
             className="enter mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-caption"
             style={{ "--delay": "340ms" } as React.CSSProperties}
           >
-            <li>
-              <a
-                href={siteConfig.cv[otherLocale]}
-                download
-                className={`inline-flex items-center gap-1.5 ${linkClass}`}
-              >
-                <Download aria-hidden="true" className="size-3.5" />
-                {dict.resume.alternate}
-                <span className="text-faint">{dict.common.pdf}</span>
-              </a>
-            </li>
             <li>
               <ExternalLink
                 href={siteConfig.links.github}

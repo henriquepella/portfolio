@@ -22,12 +22,9 @@ import { cn } from "@/lib/utils";
  */
 export function MobileMenu({
   items,
-  resume,
   labels,
 }: {
   items: NavItem[];
-  /** Both résumés, rendered on the server (ResumeLinks). */
-  resume: { label: string; links: React.ReactNode };
   labels: { open: string; close: string; title: string };
 }) {
   const [open, setOpen] = useState(false);
@@ -79,10 +76,6 @@ export function MobileMenu({
               );
             })}
           </ul>
-          <div className="mt-8">
-            <p className="text-label text-faint">{resume.label}</p>
-            {resume.links}
-          </div>
         </nav>
       </DialogContent>
     </Dialog>

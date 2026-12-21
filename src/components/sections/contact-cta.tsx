@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CopyEmail } from "@/components/shared/copy-email";
 import { ExternalLink } from "@/components/shared/external-link";
@@ -63,13 +63,6 @@ export function ContactCta({ locale }: { locale: Locale }) {
                       className="transition-transform duration-300 group-hover/button:translate-x-0.5"
                     />
                   </Link>
-                </Button>
-                <Button asChild variant="secondary">
-                  <a href={siteConfig.cv[locale]} download>
-                    <Download aria-hidden="true" />
-                    {dict.nav.resume}
-                    <span className="text-faint">{dict.common.pdf}</span>
-                  </a>
                 </Button>
               </div>
 

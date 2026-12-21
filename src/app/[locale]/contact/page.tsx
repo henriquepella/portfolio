@@ -4,7 +4,6 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { CopyEmail } from "@/components/shared/copy-email";
 import { ExternalLink } from "@/components/shared/external-link";
 import { PageTransition } from "@/components/shared/page-transition";
-import { ResumeLinks } from "@/components/shared/resume-links";
 import { SectionHeader } from "@/components/shared/section-header";
 import { services } from "@/content/services";
 import { siteConfig } from "@/content/site";
@@ -71,10 +70,6 @@ export default async function ContactPage({ params }: Props) {
           {siteConfig.whatsappDisplay}
         </ExternalLink>
       ),
-    },
-    {
-      term: t.labels.resume,
-      node: <ResumeLinks locale={locale} className="text-lead" />,
     },
     { term: t.labels.location, node: <p className="text-lead">{siteConfig.location[locale]}</p> },
   ];

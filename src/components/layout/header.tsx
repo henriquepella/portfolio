@@ -4,7 +4,6 @@ import { LocaleSwitch } from "@/components/layout/locale-switch";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { NavLinks, type NavItem } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { ResumeLinks } from "@/components/shared/resume-links";
 import { navigation, siteConfig } from "@/content/site";
 import { getDictionary } from "@/content/translations";
 import { localePath } from "@/lib/i18n";
@@ -18,11 +17,6 @@ export function Header({ locale }: { locale: Locale }) {
     href: localePath(locale, item.href),
     label: dict.nav[item.id],
   }));
-  const resume = {
-    href: siteConfig.cv[locale],
-    label: dict.nav.resume,
-    note: dict.common.pdf,
-  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
@@ -43,14 +37,6 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="flex items-center gap-1">
-          <a
-            href={resume.href}
-            download
-            className="mr-1 hidden h-10 items-center gap-1.5 rounded-md px-3 text-caption text-muted transition-colors duration-200 hover:bg-subtle hover:text-foreground md:inline-flex"
-          >
-            {resume.label}
-            <span className="text-label text-faint">{resume.note}</span>
-          </a>
           <LocaleSwitch
             locale={locale}
             labels={{ group: dict.locale.label, switchTo: dict.locale.switchTo }}
@@ -58,10 +44,6 @@ export function Header({ locale }: { locale: Locale }) {
           <ThemeToggle labels={dict.theme} />
           <MobileMenu
             items={items}
-            resume={{
-              label: dict.resume.title,
-              links: <ResumeLinks locale={locale} className="mt-3 text-lead" />,
-            }}
             labels={{
               open: dict.nav.openMenu,
               close: dict.nav.closeMenu,

@@ -65,15 +65,10 @@ test("theme toggle switches and persists", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Ativar tema escuro" })).toBeVisible();
 });
 
-test("résumé downloads in the page language", async ({ page }) => {
-  for (const [path, file] of [
-    ["/pt", "Curriculo_Henrique_Pella.pdf"],
-    ["/en", "Resume_Henrique_Pella.pdf"],
-  ] as const) {
+test("résumé links are absent from public pages", async ({ page }) => {
+  for (const path of ["/pt", "/en", "/pt/about", "/en/about", "/pt/contact", "/en/contact"]) {
     await page.goto(path);
-    const link = page.locator("header").getByRole("link", { name: /Currículo|Resume/ });
-    const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-    expect(download.suggestedFilename()).toBe(file);
+    await expect(page.locator('a[href*="/cv/"]')).toHaveCount(0);
   }
 });
 

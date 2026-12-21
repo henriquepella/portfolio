@@ -5,7 +5,6 @@ import { GithubEvidence } from "@/components/sections/github-evidence";
 import { ProfileFacts } from "@/components/sections/profile-facts";
 import { TimelineList } from "@/components/sections/timeline-list";
 import { PageTransition } from "@/components/shared/page-transition";
-import { ResumeLinks } from "@/components/shared/resume-links";
 import { SectionHeader } from "@/components/shared/section-header";
 import { siteConfig } from "@/content/site";
 import { timeline } from "@/content/timeline";
@@ -60,10 +59,6 @@ export default async function AboutPage({ params }: Props) {
             </p>
           ))}
           <ProfileFacts locale={locale} className="mt-10" />
-          <div className="mt-8">
-            <p className="text-label text-faint">{getDictionary(locale).resume.title}</p>
-            <ResumeLinks locale={locale} className="mt-2 text-caption" />
-          </div>
         </div>
       </div>
 
