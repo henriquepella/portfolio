@@ -936,7 +936,7 @@ export const projects: Project[] = [
     },
     technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "Thymeleaf", "MySQL", "iText", "JavaScript", "Maven"],
     // A classmate's name and avatar were painted out of the header of every
-    // capture (docs/IMAGE_AUDIT_REPORT.md).
+    // capture.
     cover: {
       src: "/projects/fut360/cover.jpg",
       alt: {
