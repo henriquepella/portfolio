@@ -232,7 +232,7 @@ export const en: Dictionary = {
     description:
       "I'm looking for an internship or a junior software development role, available full-time, on-site, hybrid or remote. Pick the channel you prefer or send a message through the form.",
     metaDescription:
-      "Contact Henrique Pella: email, LinkedIn, GitHub, resume in Portuguese and English, and a contact form.",
+      "Contact Henrique Pella: email, LinkedIn, GitHub, WhatsApp and a contact form.",
     channels: "Direct channels",
     labels: {
       email: "Email",
