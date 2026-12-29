@@ -67,7 +67,7 @@ public/
   projects/           imagens dos projetos
   cv/                 currículos PT e EN
 tests/                Playwright
-docs/                 arquitetura, design system, testes, deploy, relatório
+docs/                 arquitetura, design system, testes, deploy
 ```
 
 ## Editando o conteúdo
@@ -88,7 +88,6 @@ Nenhum texto fica fixo nos componentes. Tudo está em `src/content/`:
 - [Adicionando projetos](docs/ADDING_PROJECTS.md)
 - [Testes](docs/TESTING.md)
 - [Deploy](docs/DEPLOYMENT.md)
-- [Relatório do redesign V2](docs/REDESIGN_REPORT.md)
 
 ## Licença
 
