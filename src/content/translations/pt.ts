@@ -236,7 +236,7 @@ export const pt = {
     description:
       "Busco estágio ou vaga júnior em desenvolvimento de software, com disponibilidade em tempo integral, presencial, híbrida ou remota. Escolha o canal que preferir ou envie uma mensagem pelo formulário.",
     metaDescription:
-      "Contato com Henrique Pella: e-mail, LinkedIn, GitHub, currículo em português e inglês e formulário.",
+      "Contato com Henrique Pella: e-mail, LinkedIn, GitHub, WhatsApp e formulário.",
     channels: "Canais diretos",
     labels: {
       email: "E-mail",
